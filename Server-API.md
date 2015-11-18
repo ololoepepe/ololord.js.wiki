@@ -2,13 +2,13 @@
 
 * [[Static data|Server API#static data]]
  + [[Get base site description|Server API#get base site description]]
- + [[Get all boards description|Server API#get all boards description]]
  + [[Get specific board description|Server API#get specific board description]]
+ + [[Get all boards description|Server API#get all boards description]]
  + [[Get UI translations|Server API#get ui translations]]
  + [[Get list of template partials|Server API#get list of template partials]]
 * [[Dynamic data|Server API#dynamic data]]
- + [[Get list of posts|Server API#get list of posts]]
  + [[Get specific post|Server API#get specific post]]
+ + [[Get list of posts|Server API#get list of posts]]
 * [[Pages and threads|Server API#pages and threads]]
  + [[Get JSON representation of a page|Server API#get json representation of a page]]
  + [[Get JSON representation of a thread|Server API#get json representation of a thread]]
@@ -112,31 +112,6 @@ Base site information: date format, supported captcha engines, etc.
 
 **Note:** see [[Get specific board description|Server API#get specific board description]] for ```{engine}``` object example.
 
-## Get all boards description
-
-### Request
-
-```
-/misc/boards.json
-```
-
-### Result
-
-Array of objects describing all available boards.
-
-### Result example
-
-```
-{
-    "boards": [
-        {board},
-        ...
-    ]
-}
-```
-
-**Note:** see [[Get specific board description|Server API#get specific board description]] for ```{board}``` object example.
-
 ## Get specific board description
 
 ### Request
@@ -192,6 +167,32 @@ Description of a specific board.
     }
 }
 ```
+
+## Get all boards description
+
+### Request
+
+```
+/misc/boards.json
+```
+
+### Result
+
+Array of objects describing all available boards.
+
+### Result example
+
+```
+{
+    "boards": [
+        {board},
+        ...
+    ]
+}
+```
+
+**Note:** see [[Get specific board description|Server API#get specific board description]] for ```{board}``` object example.
+
 ## Get UI translations
 
 ### Request
@@ -255,8 +256,6 @@ Array of all available template partials.
 ```
 
 # Dynamic data
-
-## Get list of posts
 
 ## Get specific post
 
@@ -351,6 +350,31 @@ An object representing the post.
 ### Error
 
 On any error (invalid board name or post number), null is returned. On an internal error, an error object is returned. See [[Error object|Server API#error object]] for details.
+
+## Get list of posts
+
+### Request
+
+```/api/posts.json?posts=<bn1>:<pn1>[&posts=<bn2>:<pn2>[...]]```
+
+### Result
+
+Array of objects representing the posts.
+
+### Result example
+
+```
+[
+    {post},
+    ...
+]
+```
+
+**Note:** see [[Get specific post|Server API#get specific post]] for ```{post}``` object example.
+
+### Error
+
+If a post does not exist, it is represented as ```null``` in the array. On an internal error, an error object is returned. See [[Error object|Server API#error object]] for details.
 
 # Pages and threads
 
