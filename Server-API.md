@@ -28,7 +28,7 @@
 
 JSON representation of a page.
 
-### Example result
+### Result example
 
 ```
 {
@@ -65,6 +65,48 @@ JSON representation of a page.
     "user": {
         "captchaQuota": 3
     },
+}
+```
+
+**Note:** see [[POST|POST]] for ```{post}``` object example, and [[board|board]] for ```{board}``` object example.
+
+
+## Get JSON representation of a thread
+
+### Request
+
+```
+/<bn>/res/<tn>.json
+```
+
+### Result
+
+JSON representation of a thread.
+
+### Result example
+
+```
+{
+    "thread": {
+        "number": 4,
+        "bumpLimit": 500,
+        "postLimit": 1000,
+        "bumpLimitReached": false,
+        "postLimitReached": false,
+        "closed": false,
+        "fixed": false,
+        "postCount": 5,
+        "postingEnabled": true,
+        "opPost": {post},
+        "posts": [
+            {post},
+            {...}
+        ]
+    },
+    "lastPostNumber": 60,
+    "title": "/int/ernational",
+    "includeBoardScripts": true,
+    "includeThreadScripts": true
 }
 ```
 
