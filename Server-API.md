@@ -25,6 +25,10 @@
  + [[Get JSON representation of a page|Server API#get json representation of a page]]
  + [[Get JSON representation of a thread|Server API#get json representation of a thread]]
  + [[Get JSON representation of a board catalog|Server API#get json representation of a board catalog]]
+* POST requests
+ + [[Log in|Server API#log in]]
+ + [[Log out|Server API#log out]]
+ + [[Redirect|Server API#redirect]]
 
 # Shortcuts
 
@@ -647,3 +651,19 @@ JSON representation of a board catalog.
     "errorDescription": "Invalid board instance"
 }
 ```
+
+# POST requests
+
+Body of all requests must be ```multipart/form-data```-encoded.
+
+## Log in
+
+.
+
+##Log out
+
+.
+
+##Redirect
+
+.
