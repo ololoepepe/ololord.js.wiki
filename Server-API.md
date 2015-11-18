@@ -112,5 +112,14 @@ JSON representation of a board catalog.
 ### Result example
 
 ```
-
+{
+    "threads": [
+        {thread},
+        ...
+    ],
+    "board": {board},
+    "sortMode": "date"
+}
 ```
+
+**Note:** see [[Get JSON representation of a thread|Server API#get json representation of a thread]] for ```{thread}``` object example, and [[board|board]] for ```{board}``` object example.
