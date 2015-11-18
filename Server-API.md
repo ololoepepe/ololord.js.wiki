@@ -189,6 +189,67 @@ Description of a specific board.
     }
 }
 ```
+## Get UI translations
+
+### Request
+
+```
+/misc/tr.json
+```
+
+### Result
+
+An object-map of UI translations.
+
+### Result example
+
+```
+{
+    "tr": {
+        "toPlaylistPageText": "Плей-лист",
+        "toMarkupPageText": "Разметка",
+        "toHomePageText": "На главную",
+        "framedVersionText": "Версия с фреймом",
+        ...
+    }
+}
+```
+
+## Get list of template partials
+
+### Request
+
+```
+/misc/partisls.json
+```
+
+### Result
+
+Array of all available template partials.
+
+### Result example
+
+```
+[
+    "addFilesForm",
+    "deleteFileForm",
+    "deletePostForm",
+    "editAudioTagsForm",
+    "editPostForm",
+    "favoritesElement",
+    "fileInputs",
+    "post",
+    "postFile",
+    "postFileThumb",
+    "postName",
+    "postReference",
+    "postReferringPosts",
+    "postSubject",
+    "setVotingOpenedForm",
+    "settingsTable",
+    "userBan"
+]
+```
 
 # Pages and threads
 
