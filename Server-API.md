@@ -318,29 +318,8 @@ An object representing the post.
         }
     ],
     "fileInfos": [
-        {
-            "boardName": "int",
-            "dimensions": {
-                "height": 360,
-                "width": 640
-            },
-            "extraData": null,
-            "hash": "f72e01f4522ad8c070d0577ea2ee12b367457baf",
-            "mimeType": "image/jpeg",
-            "name": "1424284975561.jpg",
-            "postNumber": 4,
-            "rating": "SFW",
-            "size": 28926,
-            "thumb": {
-                "dimensions": {
-                    "height": 112,
-                    "width": 200
-                },
-                "name": "1424284975561s.jpg"
-            },
-            "sizeKB": 28.248046875,
-            "sizeText": "28.25KB, 640x360"
-        }
+        {fileInfo},
+        ...
     ],
     "rawSubject": null,
     "isOp": true,
@@ -349,6 +328,8 @@ An object representing the post.
     "opIp": true
 }
 ```
+
+**Note:** see [[Get specific file information|Server API#get specific file information]] for ```{fileInfo}``` object example.
 
 ### Error
 
