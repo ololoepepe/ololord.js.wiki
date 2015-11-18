@@ -300,4 +300,4 @@ JSON representation of a board catalog.
 }
 ```
 
-**Note:** see [[Get JSON representation of a thread|Server API#get json representation of a thread]] for ```{thread}``` object example, and [[board|board]] for ```{board}``` object example.
+**Note:** see [[Get JSON representation of a thread|Server API#get json representation of a thread]] for ```{thread}``` object example, and [[Get specific board description|Server API#get specific board description]] for ```{board}``` object example.
