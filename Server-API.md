@@ -355,7 +355,9 @@ On any error (invalid board name or post number), null is returned. On an intern
 
 ### Request
 
-```/api/posts.json?posts=<bn1>:<pn1>[&posts=<bn2>:<pn2>[...]]```
+```
+/api/posts.json?posts=<bn1>:<pn1>[&posts=<bn2>:<pn2>[...]]
+```
 
 ### Result
 
