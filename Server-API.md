@@ -33,23 +33,8 @@ JSON representation of a page.
 ```
 {
     "threads": [
-        {
-            "opPost": {post},
-            "lastPosts": [
-                {post},
-                ...
-            ],
-            "postCount": 5,
-            "bumpLimit": 500,
-            "postLimit": 1000,
-            "bumpLimitReached": false,
-            "postLimitReached": false,
-            "closed": false,
-            "fixed": false,
-            "postingEnabled": true,
-            "omittedPosts": 1
-        },
-        {...}
+        {thread},
+        ...
     ],
     "pageCount": 1,
     "lastPostNumber": 60,
@@ -68,7 +53,7 @@ JSON representation of a page.
 }
 ```
 
-**Note:** see [[POST|POST]] for ```{post}``` object example, and [[board|board]] for ```{board}``` object example.
+**Note:** see [[Get JSON representation of a thread|Server API#get json representation of a thread]] for ```{thread}``` object example, and [[board|board]] for ```{board}``` object example.
 
 
 ## Get JSON representation of a thread
@@ -100,7 +85,7 @@ JSON representation of a thread.
         "opPost": {post},
         "posts": [
             {post},
-            {...}
+            ...
         ]
     },
     "lastPostNumber": 60,
@@ -111,3 +96,21 @@ JSON representation of a thread.
 ```
 
 **Note:** see [[POST|POST]] for ```{post}``` object example, and [[board|board]] for ```{board}``` object example.
+
+## Get JSON representation of a board catalog
+
+### Request
+
+```
+/<bn>/catalog.json
+```
+
+### Result
+
+JSON representation of a board catalog.
+
+### Result example
+
+```
+
+```
