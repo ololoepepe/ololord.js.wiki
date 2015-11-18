@@ -1,3 +1,10 @@
+# Request list
+
+* [[Pages and threads|Server API#pages and threads]]
+ + [[Get JSON representation of a page|Server API#get json representation of a page]]
+ + [[Get JSON representation of a thread|Server API#get json representation of a thread]]
+ + [[Get JSON representation of a board catalog|Server API#get json representation of a board catalog]]
+
 # Shortcuts
 
 * ```<bn>``` — board name
