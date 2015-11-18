@@ -1,5 +1,11 @@
 # Request list
 
+* [[Static data|Server API#static data]]
+ + [[Get base site description|Server API#get base site description]]
+ + [[Get all boards description|Server API#get all boards description]]
+ + [[Get specific board description|Server API#get specific board description]]
+ + [[Get UI translations|Server API#get ui translations]]
+ + [[Get list of template partials|Server API#get list of template partials]]
 * [[Pages and threads|Server API#pages and threads]]
  + [[Get JSON representation of a page|Server API#get json representation of a page]]
  + [[Get JSON representation of a thread|Server API#get json representation of a thread]]
