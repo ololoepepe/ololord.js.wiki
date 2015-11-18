@@ -101,12 +101,90 @@ Base site information: date format, supported captcha engines, etc.
         }
     ],
     "supportedCaptchaEngines": [
-        {
-            "id": "google-recaptcha",
-            "title": "Google reCAPTCHA"
-        },
+        {engine},
         ...
     ]
+}
+```
+
+**Note:** see [[Get specific board description|Server API#get specific board description]] for ```{engine}``` object example.
+
+## Get all boards description
+
+### Request
+
+```
+/misc/boards.json
+```
+
+### Result
+
+Array of objects describing all available boards.
+
+### Result example
+
+```
+{
+    "boards": [
+        {board},
+        ...
+    ]
+}
+```
+
+**Note:** see [[Get specific board description|Server API#get specific board description]] for ```{board}``` object example.
+
+## Get specific board description
+
+### Request
+
+```
+/misc/board/<bn>.json
+```
+
+### Result
+
+Description of a specific board.
+
+### Result example
+
+```
+{
+    "board": {
+        "name": "b",
+        "title": "/b/ратство",
+        "defaultUserName": "Аноним",
+        "showWhois": false,
+        "hidden": false,
+        "postingEnabled": true,
+        "draftsEnabled": true,
+        "captchaEnabled": true,
+        "maxEmailLength": 150,
+        "maxNameLength": 50,
+        "maxSubjectLength": 150,
+        "maxTextLength": 15000,
+        "maxPasswordLength": 50,
+        "maxFileCount": 1,
+        "maxFileSize": 20000000,
+        "maxLastPosts": 3,
+        "markupElements": [
+            "BOLD", "ITALICS", "STRIKED_OUT", "UNDERLINED", "SPOILER",
+            "QUOTATION", "SUBSCRIPT", "SUPERSCRIPT", "URL"
+        ],
+        "supportedFileTypes": [
+            "application/pdf", "audio/mpeg", "audio/ogg", "audio/wav", "image/gif",
+            "image/jpeg", "image/png", "video/mp4", "video/ogg", "video/webm"
+        ],
+        "supportedCaptchaEngines": [
+            {
+                "id": "google-recaptcha",
+                "title": "Google reCAPTCHA"
+            },
+            ...
+        ],
+        "bumpLimit": 500,
+        "postLimit": 1000
+    }
 }
 ```
 
