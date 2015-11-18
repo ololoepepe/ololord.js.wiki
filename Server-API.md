@@ -18,6 +18,98 @@
 * ```<tn>``` — thread number
 * ```<fn>``` — file name
 
+# Static data
+
+## Get base site description
+
+### Request
+
+```
+/misc/base.json
+```
+
+### Result
+
+Base site information: date format, supported captcha engines, etc.
+
+### Result example
+
+```
+{
+    "site": {
+        "protocol": "https",
+        "domain": "test.allchan.su",
+        "pathPrefix": "",
+        "locale": "ru",
+        "dateFormat": "DD/MM/YYYY ddd HH:mm:ss",
+        "timeOffset": 180,
+        "youtubeApiKey": "key"
+    },
+    "user": {
+        "ip": "your ip",
+        "level": "ADMIN",
+        "loggedIn": true
+    },
+    "modes": [
+        {
+            "name": "normal",
+            "title": "Нормальный"
+        },
+        {
+            "name": "ascetic",
+            "title": "Аскетичный"
+        }
+    ],
+    "styles": [
+        {
+            "name": "burichan",
+            "title": "Burichan"
+        },
+        ...
+    ],
+    "codeStyles": [
+        {
+            "name": "androidstudio",
+            "title": "Android Studio"
+        },
+        ...
+    ],
+    "deviceType": "desktop",
+    "availableCodeLangs": [
+        {
+            "id": "javascript",
+            "name": "JavaScript"
+        },
+        ...
+    ],
+    "markupModes": [
+        {
+            "name": "NONE",
+            "title": "No markup"
+        },
+        {
+            "name": "EXTENDED_WAKABA_MARK",
+            "title": "Extended WakabaMark only"
+        },
+        {
+            "name": "BB_CODE",
+            "title": "bbCode only"
+        },
+        {
+            "name": "EXTENDED_WAKABA_MARK,BB_CODE",
+            "title": "Extended WakabaMark and bbCode"
+        }
+    ],
+    "supportedCaptchaEngines": [
+        {
+            "id": "google-recaptcha",
+            "title": "Google reCAPTCHA"
+        },
+        ...
+    ]
+}
+```
+
 # Pages and threads
 
 ## Get JSON representation of a page
