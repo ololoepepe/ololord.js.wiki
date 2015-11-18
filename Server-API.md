@@ -9,6 +9,9 @@
 * [[Dynamic data|Server API#dynamic data]]
  + [[Get specific post|Server API#get specific post]]
  + [[Get list of posts|Server API#get list of posts]]
+ + [[Get thread information|Server API#get thread information]]
+ + [[Get specific file information|Server API#get specific file information]]
+ + [[Get multiple files information|Server API#get multiple files information]]
 * [[Pages and threads|Server API#pages and threads]]
  + [[Get JSON representation of a page|Server API#get json representation of a page]]
  + [[Get JSON representation of a thread|Server API#get json representation of a thread]]
@@ -377,6 +380,133 @@ Array of objects representing the posts.
 ### Error
 
 If a post does not exist, it is represented as ```null``` in the array. On an internal error, an error object is returned. See [[Error object|Server API#error object]] for details.
+
+## Get thread information
+
+### Request
+
+```
+/api/threadInfo.json?boardName=<bn>&threadNumber=<tn>
+```
+
+### Result
+
+Information about a thread *without* posts.
+
+### Result example
+
+```
+{
+    "number": 1,
+    "bumpLimit": 500,
+    "postLimit": 1000,
+    "bumpLimitReached": true,
+    "postLimitReached": false,
+    "closed": false,
+    "fixed": false,
+    "postCount": 547,
+    "postingEnabled": true
+}
+```
+
+### Error
+
+On any error, an error object is returned. See [[Error object|Server API#error object]] for details.
+
+## Get specific file information
+
+Get information about a file specified by file name or file hash.
+
+### Request
+
+```
+/api/fileInfos.json?fileName=<fn>
+```
+
+or
+
+```
+/api/fileInfos.json?fileHash=<hash>
+```
+
+### Result
+
+Information about the file.
+
+### Result example
+
+```
+{
+    "boardName": "b",
+    "dimensions": null,
+    "extraData": {
+        "album": "Instinctus Bestialis",
+        "artist": "Gorgoroth",
+        "bitrate": "331",
+        "duration": "00:05:44",
+        "title": "Ad Omnipotens Aeterne Diabolus",
+        "year": "2015"
+    },
+    "hash": "f21344991568a4bc629d82205c7cd9e5e852c9f8",
+    "mimeType": "audio/mpeg",
+    "name": "1445875397118.mp3",
+    "postNumber": 14391,
+    "rating": "SFW",
+    "size": 14261667,
+    "thumb": {
+        "dimensions": {
+            "height": 200,
+            "width": 200
+        },
+    "name": "1445875397118s.png"
+    }
+}
+```
+
+### Error
+
+On any error, an error object is returned. See [[Error object|Server API#error object]] for details.
+
+## Get multiple files information
+
+Get information about a list of files specified by file names or file hashes.
+
+### Request
+
+```
+/api/fileInfos.json?fileNames=<fn1>[&fileNames=<fn2>[...]]
+```
+
+or
+
+```
+/api/fileInfos.json?fileHashes=<hash1>[&fileHashes=<hash2>[...]]
+```
+
+or
+
+```
+/api/fileInfos.json?fileNames=<fn1>[&fileHashes=<hash1>[...]]
+```
+
+### Result
+
+Array of objects containing information about each of the specified files.
+
+### Result example
+
+```
+[
+    {fileInfo},
+    {...}
+]
+```
+
+**Note:** see [[Get specific file information|Server API#get specific file information]] for ```{fileInfo}``` object example.
+
+### Error
+
+If a file does not exist, it is represented as ```null``` in the array. On an internal error, an error object is returned. See [[Error object|Server API#error object]] for details.
 
 # Pages and threads
 
