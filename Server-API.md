@@ -168,12 +168,14 @@ Description of a specific board.
         "maxFileSize": 20000000,
         "maxLastPosts": 3,
         "markupElements": [
-            "BOLD", "ITALICS", "STRIKED_OUT", "UNDERLINED", "SPOILER",
-            "QUOTATION", "SUBSCRIPT", "SUPERSCRIPT", "URL"
+            "BOLD", "ITALICS", "STRIKED_OUT",
+            "UNDERLINED", "SPOILER", "QUOTATION",
+            "SUBSCRIPT", "SUPERSCRIPT", "URL"
         ],
         "supportedFileTypes": [
-            "application/pdf", "audio/mpeg", "audio/ogg", "audio/wav", "image/gif",
-            "image/jpeg", "image/png", "video/mp4", "video/ogg", "video/webm"
+            "application/pdf", "audio/mpeg", "audio/ogg",
+            "audio/wav", "image/gif", "image/jpeg", "image/png",
+            "video/mp4", "video/ogg", "video/webm"
         ],
         "supportedCaptchaEngines": [
             {
@@ -229,7 +231,7 @@ JSON representation of a page.
 }
 ```
 
-**Note:** see [[Get JSON representation of a thread|Server API#get json representation of a thread]] for ```{thread}``` object example, and [[board|board]] for ```{board}``` object example.
+**Note:** see [[Get JSON representation of a thread|Server API#get json representation of a thread]] for ```{thread}``` object example, and [[Get specific board description|Server API#get specific board description]] for ```{board}``` object example.
 
 
 ## Get JSON representation of a thread
@@ -271,7 +273,7 @@ JSON representation of a thread.
 }
 ```
 
-**Note:** see [[POST|POST]] for ```{post}``` object example, and [[board|board]] for ```{board}``` object example.
+**Note:** see [[POST|POST]] for ```{post}``` object example, and [[Get specific board description|Server API#get specific board description]] for ```{board}``` object example.
 
 ## Get JSON representation of a board catalog
 
