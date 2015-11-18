@@ -6,6 +6,9 @@
  + [[Get specific board description|Server API#get specific board description]]
  + [[Get UI translations|Server API#get ui translations]]
  + [[Get list of template partials|Server API#get list of template partials]]
+* [[Dynamic data|Server API#dynamic data]]
+ + [[Get list of posts|Server API#get list of posts]]
+ + [[Get specific post|Server API#get specific post]]
 * [[Pages and threads|Server API#pages and threads]]
  + [[Get JSON representation of a page|Server API#get json representation of a page]]
  + [[Get JSON representation of a thread|Server API#get json representation of a thread]]
@@ -251,6 +254,104 @@ Array of all available template partials.
 ]
 ```
 
+# Dynamic data
+
+## Get list of posts
+
+## Get specific post
+
+Get one post by it's board name and number.
+
+### Request
+
+```
+/api/post.json?boardName=<bn>&postNumber=<pn>
+```
+
+### Result
+
+An object representing the post.
+
+### Result example
+
+```
+{
+    "boardName": "int",
+    "createdAt": "2015-02-18T18:42:55.326Z",
+    "email": null,
+    "geolocation": {
+        "cityName": "Yekaterinburg",
+        "countryCode": "RU",
+        "countryName": "Russian Federation",
+        "flagName": "RU.png"
+    },
+    "markup": [
+        "EXTENDED_WAKABA_MARK",
+        "BB_CODE"
+    ],
+    "name": null,
+    "number": 4,
+    "options": {
+        "draft": false,
+        "rawHtml": false,
+        "showTripcode": false,
+        "signAsOp": false
+    },
+    "rawText": "курлык",
+    "subject": null,
+    "text": "курлык",
+    "threadNumber": 4,
+    "updatedAt": null,
+    "user": {
+        "level": null
+    },
+    "bannedFor": false,
+    "sequenceNumber": 1,
+    "referencedPosts": [],
+    "referringPosts": [
+        {
+            "boardName": "int",
+            "postNumber": 59,
+            "threadNumber": 4
+        }
+    ],
+    "fileInfos": [
+        {
+            "boardName": "int",
+            "dimensions": {
+                "height": 360,
+                "width": 640
+            },
+            "extraData": null,
+            "hash": "f72e01f4522ad8c070d0577ea2ee12b367457baf",
+            "mimeType": "image/jpeg",
+            "name": "1424284975561.jpg",
+            "postNumber": 4,
+            "rating": "SFW",
+            "size": 28926,
+            "thumb": {
+                "dimensions": {
+                    "height": 112,
+                    "width": 200
+                },
+                "name": "1424284975561s.jpg"
+            },
+            "sizeKB": 28.248046875,
+            "sizeText": "28.25KB, 640x360"
+        }
+    ],
+    "rawSubject": null,
+    "isOp": true,
+    "ownIp": false,
+    "ownHashpass": false,
+    "opIp": true
+}
+```
+
+### Error
+
+On any error (invalid board name or post number), null is returned. On an internal error, an error object is returned. See [[Error object|Server API#error object]] for details.
+
 # Pages and threads
 
 ## Get JSON representation of a page
@@ -334,7 +435,7 @@ JSON representation of a thread.
 }
 ```
 
-**Note:** see [[POST|POST]] for ```{post}``` object example, and [[Get specific board description|Server API#get specific board description]] for ```{board}``` object example.
+**Note:** see [[Get specific post|Server API#get specific post]] for ```{post}``` object example, and [[Get specific board description|Server API#get specific board description]] for ```{board}``` object example.
 
 ## Get JSON representation of a board catalog
 
@@ -362,3 +463,15 @@ JSON representation of a board catalog.
 ```
 
 **Note:** see [[Get JSON representation of a thread|Server API#get json representation of a thread]] for ```{thread}``` object example, and [[Get specific board description|Server API#get specific board description]] for ```{board}``` object example.
+
+# Error object
+
+## Example
+
+```
+{
+    "title": "Ошибка",
+    "errorMessage": "Ошибка",
+    "errorDescription": "Invalid board instance"
+}
+```
