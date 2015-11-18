@@ -12,6 +12,15 @@
  + [[Get thread information|Server API#get thread information]]
  + [[Get specific file information|Server API#get specific file information]]
  + [[Get multiple files information|Server API#get multiple files information]]
+ + [[Get last posts in a specific thread|Server API#get last posts in a specific thread]]
+ + [[Get last posts in multiple threads|Server API#get last posts in multiple threads]]
+ + [[Get last post number on a specific board|Server API#get last post number on a specific board]]
+ + [[Get last post numbers on multiple boards|Server API#get last post numbers on multiple boards]]
+ + [[Get captcha quota|Server API#get captcha quota]]
+ + [[Get ban information for a specific user|Server API#get ban information for a specific user]]
+ + [[Get ban information for multiple users|Server API#get ban information for multiple users]]
+ + [[Get Coub video metadata|Server API#get Coub video metadata]]
+ + [[Get headers for URL|Server API#get headers for URL]]
 * [[Pages and threads|Server API#pages and threads]]
  + [[Get JSON representation of a page|Server API#get json representation of a page]]
  + [[Get JSON representation of a thread|Server API#get json representation of a thread]]
@@ -488,6 +497,32 @@ Array of objects containing information about each of the specified files.
 ### Error
 
 If a file does not exist, it is represented as ```null``` in the array. On an internal error, an error object is returned. See [[Error object|Server API#error object]] for details.
+
+## Get last posts in a specific thread
+## Get last posts in multiple threads
+## Get last post number on a specific board
+## Get last post numbers on multiple boards
+## Get captcha quota
+## Get ban information for a specific user
+## Get ban information for multiple users
+## Get Coub video metadata
+## Get headers for URL
+
+### Request
+
+```
+```
+
+### Result
+
+### Result example
+
+```
+```
+
+### Error
+
+.
 
 # Pages and threads
 
