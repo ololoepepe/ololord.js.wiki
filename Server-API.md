@@ -1063,6 +1063,14 @@ This field is used to edit a post if ```hashpass``` is not specified (either for
 
 **Note:** users with access level ```MODER``` and higher may edit posts of the users with access level lower then their own.
 
+### Result
+
+Returns an object with short post description (```boardName``` and ```postNumber``` fields) in normal mode, or redirects to the thread page with a page hash set to the created post number in ascetic mode.
+
+### Error
+
+On any error returns an error object or an error page (ascetic mode). See [[Error object|Server API#error object]] for details.
+
 ## Add files
 ## Edit audio tags
 ## Delete post
