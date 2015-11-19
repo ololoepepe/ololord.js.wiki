@@ -1461,7 +1461,7 @@ Value: from ```-720``` to ```840```.
 
 #### captchaEngine
 
-Value: any captcha engine ID. See [[Captcha engines|Server API#capthca engines]] for a list of supported captcha engine IDs.
+Value: any captcha engine ID. See [[Captcha engines|Server API#captcha engines]] for a list of supported captcha engine IDs.
 
 #### maxAllowedRating
 
