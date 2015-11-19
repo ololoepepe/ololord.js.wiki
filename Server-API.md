@@ -503,10 +503,105 @@ Array of objects containing information about each of the specified files.
 If a file does not exist, it is represented as ```null``` in the array. On an internal error, an error object is returned. See [[Error object|Server API#error object]] for details.
 
 ## Get last posts in a specific thread
+
+### Request
+
+```
+/api/lastPosts.json?boardName=<bn>&threadNumber=<tn>[&lastPostNumber=<pn>]
+```
+
+### Result
+
+Last posts in the thread, begginning from the post next to the post with number ```<pn>```. If ```<pn>``` is not specified, returns all posts in the thread.
+
+### Result example
+
+```
+[
+    {post},
+    ...
+]
+```
+
+### Error
+
+On any error, an error object is returned. See [[Error object|Server API#error object]] for details.
+
 ## Get last posts in multiple threads
+
+```
+/api/lastPosts.json?threads=<bn1>:<tn1>[:<pn1>][&threads=<bn2>:<tn2>[:<pn2>][...]]
+```
+
+### Result
+
+Array of last posts in each of the specified threads, begginning from the post next to the post with number ```<pn>```. If ```<pn>``` is not specified, returns all posts in the thread.
+
+### Result example
+
+```
+[
+    [
+        {post},
+        ...
+    ],
+    ...
+]
+```
+
+### Error
+
+On any error, an error object is returned. See [[Error object|Server API#error object]] for details.
+
 ## Get last post number on a specific board
+
+### Request
+
+```
+/api/lastPostNumbers.json?boardName=<bn>
+```
+
+### Result
+
+Last post number on the specified board.
+
+### Result example
+
+```
+1573
+```
+
+### Error
+
+On any error, an error object is returned. See [[Error object|Server API#error object]] for details.
+
 ## Get last post numbers on multiple boards
+
+### Request
+
+```
+/api/lastPostNumber.json?boardNames=<bn1>[&boardNames=<bn2>[...]]
+```
+
+Object map of last post numbers on ecah of the specified boards. If ```<boardNames>``` is not specified, returns a map of last post numbers on each of the available boards.
+
+### Result example
+
+```
+{
+    "b": 1573,
+    ...
+}
+```
+
+### Error
+
+On any error, an error object is returned. See [[Error object|Server API#error object]] for details.
+
 ## Get captcha quota
+
+
+
 ## Get ban information for a specific user
 ## Get ban information for multiple users
 ## Get Coub video metadata
