@@ -1132,3 +1132,7 @@ Object with challenge and challenge URL fields.
     "url": "i.captcha.yandex.net/image?key=232E098Sq6UqARfoJde1SX3hzWWIhQSw"
 }
 ```
+
+### Error
+
+On any error returns an error object. See [[Error object|Server API#error object]] for details.
