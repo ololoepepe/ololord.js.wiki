@@ -32,6 +32,7 @@ Mode (normal or ascetic) is specified using the ```mode``` cookie. Example: ```m
 * [[POST requests|Server API#post requests]]
  + [[Create thread|Server API#create thread]]
  + [[Create post|Server API#create post]]
+ + [[Edit post|Server API#edit post]]
  + [[Log in|Server API#log in]]
  + [[Log out|Server API#log out]]
  + [[Redirect|Server API#redirect]]
@@ -1018,6 +1019,37 @@ Returns an object with short post description (```boardName``` and ```postNumber
 ### Error
 
 On any error returns an error object or an error page (ascetic mode). See [[Error object|Server API#error object]] for details.
+
+## Edit post
+
+```
+/action/editPost
+```
+
+See [[Create post|Server API#create post]] for details.
+
+### Additional fields compared to [[Create post|Server API#create post]]
+
+#### postNumber
+
+The number of a post to edit.
+
+### Removed fields compared to [[Create post|Server API#create post]]
+
+* ```file_<id>```
+* ```file_url_<id>```
+* ```file_<id>_rating```
+* ```fileHashes```
+* ```file```
+* ```captchaEngine```
+* ```signAsOp```
+* ```tripcode```
+
+#### password
+
+This field is used to edit a post if ```hashpass``` is not specified (either for the request or for the post).
+
+**Note:** users with access level ```MODER``` and higher may edit posts of the users with access level lower then their own.
 
 ## Log in
 
