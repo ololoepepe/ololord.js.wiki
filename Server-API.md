@@ -37,7 +37,7 @@ Mode (normal or ascetic) is specified using the ```mode``` cookie. Example: ```m
  + [[Redirect|Server API#redirect]]
 * [[Captcha engines|Server API#captcha engines]]
  + [[Google reCAPTCHA|Server API#google recaptcha]]
- + [[Google reCAPTCHA v1 (old)|Server API#google recaptcha v1 (old)]]
+ + [[Google reCAPTCHA v1 (old)|Server API#google recaptcha v1 old]]
  + [[Yandex captcha|Server API#yandex captcha]]
  + [[Codecha|Server API#codecha]]
 
