@@ -1000,6 +1000,8 @@ Returns an object with short thread description (```boardName``` and ```threadNu
 
 On any error returns an error object or an error page (ascetic mode). See [[Error object|Server API#error object]] for details.
 
+## Create post
+
 ### Request
 
 ```
