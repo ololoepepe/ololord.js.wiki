@@ -926,7 +926,7 @@ Identifier of captcha engine used to solve/check captcha. Optional if user captc
 
 #### \<captcha\>
 
-Actual field(s) name(s) depends on the captcha engine used. See [[Captcha engines|Sever API#captcha engines]] for details. Optional if user captcha quota is greater than 0 for the board.
+Actual field(s) name(s) depends on the captcha engine used. See [[Captcha engines|Server API#captcha engines]] for details. Optional if user captcha quota is greater than 0 for the board.
 
 #### fileHashes
 
