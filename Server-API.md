@@ -20,7 +20,7 @@
  + [[Get ban information for a specific user|Server API#get ban information for a specific user]]
  + [[Get ban information for multiple users|Server API#get ban information for multiple users]]
  + [[Get Coub video metadata|Server API#get coub video metadata]]
- + [[Get headers for URL|Server API#get headers for URL]]
+ + [[Get headers for URL|Server API#get headers for url]]
 * [[Pages and threads|Server API#pages and threads]]
  + [[Get JSON representation of a page|Server API#get json representation of a page]]
  + [[Get JSON representation of a thread|Server API#get json representation of a thread]]
