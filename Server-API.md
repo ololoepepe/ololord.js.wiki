@@ -600,10 +600,92 @@ On any error, an error object is returned. See [[Error object|Server API#error o
 
 ## Get captcha quota
 
+### Request
 
+```
+/api/captchaQuota.json?boardName=<bn>
+```
+
+### Result
+
+Captcha quota (number of posts a user may submit without solving a captcha) for the current user.
+
+## Result example
+
+```
+3
+```
+
+### Error
+
+On any error, an error object is returned. See [[Error object|Server API#error object]] for details.
 
 ## Get ban information for a specific user
+
+### Request
+
+```
+/api/bannedUser.json?ip=<ip>
+```
+
+### Result
+
+Information about a banned user.
+
+### Result example
+
+```
+{
+    "ip": "127.0.0.1",
+    "bans": {
+        "3dpd": {
+            "boardName": "3dpd",
+            "expiresAt": null,
+            "level": "READ_ONLY",
+            "reason": "",
+            "postNumber": null,
+            "createdAt": "2015-11-19T09:24:00.728Z"
+        },
+        ...
+    }
+}
+```
+
+### Error
+
+If no banned user with the specified IP is found, ```null``` is returned.
+
+On an internal error, an error object is returned. See [[Error object|Server API#error object]] for details.
+
 ## Get ban information for multiple users
+
+### Request
+
+```
+/api/bannedUsers.json?users=<ip1>[&users=<ip2>[...]]
+```
+
+### Result
+
+Information about each of the banned users with the specified IPs.
+
+### Result example
+
+```
+[
+    {ban},
+    ...
+]
+```
+
+**Note:** see [[Get ban information for a specific user|Server API#get ban information for a specific user]] for ```{ban}``` object example.
+
+### Error
+
+If no banned user with the specified IP is found, it is represented as ```null``` in the array.
+
+On an internal error, an error object is returned. See [[Error object|Server API#error object]] for details.
+
 ## Get Coub video metadata
 ## Get headers for URL
 
