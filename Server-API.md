@@ -36,6 +36,8 @@ Mode (normal or ascetic) is specified using the ```mode``` cookie. Example: ```m
  + [[Log out|Server API#log out]]
  + [[Redirect|Server API#redirect]]
 * [[Captcha engines|Server API#captcha engines]]
+ + [[Google reCAPTCHA|Server API#google recaptcha]]
+ + [[Google reCAPTCHA v1 (old)|Server API#google recaptcha v1 (old)]]
  + [[Yandex captcha|Server API#yandex captcha]]
  + [[Codecha|Server API#codecha]]
 
@@ -1137,6 +1139,40 @@ Object with challenge and challenge URL fields.
 ### Error
 
 On any error returns an error object. See [[Error object|Server API#error object]] for details.
+
+## Google reCAPTCHA
+
+See [Developer's Guide](https://developers.google.com/recaptcha/intro) for more details.
+
+### ID
+
+```
+google-recaptcha
+```
+
+### Fields
+
+#### g-recaptcha-response
+
+## Google reCAPTCHA v1 (old)
+
+See [Developer's Guide](https://developers.google.com/recaptcha/old/intro) for more details.
+
+### ID
+
+```
+google-recaptcha-v1
+```
+
+### Fields
+
+#### recaptcha_challenge_field
+
+The challenge.
+
+#### recaptcha_response_field
+
+The user response.
 
 ## Codecha
 
