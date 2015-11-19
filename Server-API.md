@@ -1,5 +1,7 @@
 **You should specify hashpass cookie (hex representation of a SHA-1 hash) for the server to be able to identify you as a registered user/moder/admin.** Example: ```hashpass=fddebfd492adb4d664b6631ca8c61070c8aaf720```.
 
+Mode (normal or ascetic) is specified using the ```mode``` cookie. Example: ```mode=ascetic```.
+
 # Request list
 
 * [[Static data|Server API#static data]]
@@ -28,6 +30,7 @@
  + [[Get JSON representation of a thread|Server API#get json representation of a thread]]
  + [[Get JSON representation of a board catalog|Server API#get json representation of a board catalog]]
 * [[POST requests|Server API#post requests]]
+ + [[Create thread|Server API#create thread]]
  + [[Log in|Server API#log in]]
  + [[Log out|Server API#log out]]
  + [[Redirect|Server API#redirect]]
@@ -899,6 +902,92 @@ On any error, an error object is returned. See [[Error object|Server API#error o
 # POST requests
 
 Body of all requests must be ```multipart/form-data```-encoded.
+
+## Create thread
+
+### Request
+
+```
+/action/createThread
+```
+
+### Fields
+
+#### boardName
+
+Name of the board to create thread on.
+
+#### captchaEngine
+
+Identifier of captcha engine used to solve/check captcha. Optional if user captcha quota is greater than 0 for the board.
+
+#### fileHashes
+
+List of comma-separated file hashes. Optional. If corresponding files exist on the server, they will be copied and used just as normal attached files.
+
+#### email
+
+Poster e-mail. Optional.
+
+#### name
+
+Poster name. Optional.
+
+#### subject
+
+Thread subject. Optional.
+
+#### text
+
+Post text. Optional if one or more files are attached (including file hashes and file URLs).
+
+#### raw
+
+Value: ```true```|```false```. Optional. Defaults to ```false```. If ```true```, the post text will be treated as raw HTML. Ignored for users with access level lower than ```ADMIN```.
+
+#### signAsOp
+
+Value: ```true```|```false```. Optional. Defaults to ```false```. If ```true```, the ```[OP]``` sign will be added to the first thread post.
+
+#### tripcode
+
+Value: ```true```|```false```. Optional. Defaults to ```false```. If ```true``` and the ```hashpass``` cookie is not empty, the tripcode will be added to the post.
+
+#### draft
+
+Value: ```true```|```false```. Optional. Defaults to ```false```. If ```true``` and hashpass is not empty, the thread will be marked as a draft. Drafts may be edited until the ```draft``` mark is removed. Drafts ar only vidible to it's author and users with access level ```MODER`` or higher.
+
+#### password
+
+Password, which may be used to delete the thread later. Optional.
+
+#### markupMode
+
+Value: ```NONE```|```EXTENDED_WAKABA_MARK```|```BB_CODE```|```EXTENDED_WAKABA_MARK,BB_CODE```. Optional. Defaults to ```NONE```. The post text will be rendered using the specified markup mode.
+
+#### file_<id>
+
+File. Optional on some boards. ```<id>``` should be unique and correspond to the ```file_<id>_rating``` field. Files with no data (zero size) are ignored.
+
+#### file_url_<id>
+
+File URL. Optional on some boards. ```<id>``` should be unique and correspond to the ```file_<id>_rating``` field. Files specified by URLs will be downloaded on the server side. Files with no data (zero size) are ignored.
+
+#### file_<id>_rating
+
+Value: ```SFW```|```R-15```|```R-18```|```R-18G```. Optional. Defaults to ```SFW```. ```<id>``` must correspond to the ```file_<id>``` or ```file_url_<id>``` field.
+
+### Effect
+
+Creates a new thread on the specified board.
+
+### Result
+
+Returns an object with short thread description (```boardName``` and ```threadNumber``` fields) in normal mode, or redirects to the thread page in ascetic mode.
+
+### Error
+
+On any error returns an error object or an error page (ascetic mode). See [[Error object|Server API#error object]] for details.
 
 ## Log in
 
