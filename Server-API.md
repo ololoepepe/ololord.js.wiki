@@ -1271,23 +1271,172 @@ On any error returns an error object or an error page (ascetic mode). See [[Erro
 
 ## Ban user
 ## Delall
+
+**Note:** a user must have access level ```MODER``` or higher to move a thread.
+
+```
+/action/delall
+```
+
+### Fields
+
+#### userIp
+
+IP of a user whose posts are subject to deletion.
+
+#### boardName
+
+Name of a board on which the specified user's post must be deleted. Use ```*``` to delete the user's posts on all boards.
+
+### Effect
+
+Deletes all user's posts on a specified board (or on all boards). Threads are deleted as threads (surprise!).
+
+### Result
+
+Returns an empty object in normal mode, or redirects to the board page (or home page) in ascetic mode.
+
+### Error
+
+On any error returns an error object or an error page (ascetic mode). See [[Error object|Server API#error object]] for details.
+
 ## Set thread fixed
+
+**Note:** a user must have access level ```MODER``` or higher to move a thread.
+
+```
+/action/setThreadFixed
+```
+
+### Fields
+
+#### boardName
+
+Name of the board of the target thread.
+
+#### threadNumber
+
+Numbr of the target thread.
+
+#### fixed
+
+Determines if a thread should be marked as fixed or not. Values: ```true```|```false``` (strings, not booleans, because HTTP POST does not support booleans).
+
+### Effect
+
+Marks thr target thread as fixed or not fixed.
+
+### Result
+
+Returns an object with short thread description (```boardName``` and ```threadNumber``` fields) in normal mode, or redirects to the thread page in ascetic mode.
+
+### Error
+
+On any error returns an error object or an error page (ascetic mode). See [[Error object|Server API#error object]] for details.
+
 ## Set thread closed
+
+**Note:** a user must have access level ```MODER``` or higher to move a thread.
+
+```
+/action/setThreadClosed
+```
+
+### Fields
+
+#### boardName
+
+Name of the board of the target thread.
+
+#### threadNumber
+
+Numbr of the target thread.
+
+#### closed
+
+Determines if a thread should be marked as closed or not. Values: ```true```|```false``` (strings, not booleans, because HTTP POST does not support booleans).
+
+### Effect
+
+Marks the target thread as closed or not opened.
+
+### Result
+
+Returns an object with short thread description (```boardName``` and ```threadNumber``` fields) in normal mode, or redirects to the thread page in ascetic mode.
+
+### Error
+
+On any error returns an error object or an error page (ascetic mode). See [[Error object|Server API#error object]] for details.
+
 ## Change settings
 
 ### Request
 
 ```
-/action/
+/action/changeSettings
 ```
 
 ### Fields
 
+#### mode
+
+Value: ```normal```|```ascetic```.
+
+#### style
+
+Value: ```photon```|```neutron```|```futaba```|```burichan```.
+
+#### shrinkPosts
+
+Value: ```true```|```false```.
+
+#### codeStyle
+
+See [css/3rdparty/highlight.js](https://github.com/ololoepepe/ololord.js/tree/master/public/css/3rdparty/highlight.js) for details (file name without suffix corresponds to the field's value).
+
+#### stickyToolbar
+
+Value: ```true```|```false```.
+
+#### time
+
+Value: ```server```|```local```.
+
+#### timeZoneOffset
+
+Value: from ```-720``` to ```840```.
+
+#### captchaEngine
+
+Value: any captcha engine ID. See [[Captcha engines|Server API#capthca engines]] for a list of supported captcha engine IDs.
+
+#### maxAllowedRating
+
+Value: ```SFW```|```R-15```|```R-18```|```R-18G```
+
+#### draftsByDefault
+
+Value: ```true```|```false```.
+
+#### hidePostformRules
+
+Value: ```true```|```false```.
+
+#### minimalisticPostform
+
+Value: ```true```|```false```.
+
+#### ```board_<bn>```
+
+Value: ```true```|```false```. If ```true```, the corresponding board will be excluded from the board link list.
+
 ### Effect
+
+Sets cookies according to the fields' values.
 
 ### Result
 
-Returns an object with short post description (```boardName``` and ```postNumber``` fields) in normal mode, or redirects to the thread page with a page hash set to the created post number in ascetic mode.
+Returns an empty object in normal mode, or redirects to the settings page (```/settings.html```) in ascetic mode.
 
 ### Error
 
