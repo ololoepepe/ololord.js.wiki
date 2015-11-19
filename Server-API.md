@@ -1270,6 +1270,59 @@ Returns an object with short thread description (```boardName``` and ```threadNu
 On any error returns an error object or an error page (ascetic mode). See [[Error object|Server API#error object]] for details.
 
 ## Ban user
+
+**Note:** a user must have access level ```MODER``` or higher to ban another user. Another user's access level must be lower.
+
+```
+/action/banUser
+```
+
+### Fields
+
+#### userIp
+
+IP of a user to ban.
+
+#### boardName
+
+Name of a board of the post for which the user is to be banned. Optional.
+
+#### postNumber
+
+Number of a post for which the user is to be banned. Optional.
+
+#### banBoard_\<bn\>
+
+Name of a board to ban a user on.
+
+#### banLevel_\<bn\>
+
+Ban level on the corresponding board. Value: ```NONE```|```READ_ONLY```|```NO_ACCESS```. Optional.
+
+#### banExpires_\<bn\>
+
+Time (in ```DD.MM.YYYY:HH``` format) when the ban expires. Optional
+
+#### banReason_\<bn\>
+
+Ban reason. Any string. Optional.
+
+#### banPostNumber_\<bn\>
+
+Number of a post on the corresponding board, for which the user is to be banned. Optional.
+
+### Effect
+
+Sets the specified user's ban levels for each of the available boards. If ban level for a board is not specified, the user is considered not banned on that board.
+
+### Result
+
+Returns an empty object in normal mode, or redirects to the ```manage.html``` page or ```banUser.html``` page with corresponding query in ascetic mode.
+
+### Error
+
+On any error returns an error object or an error page (ascetic mode). See [[Error object|Server API#error object]] for details.
+
 ## Delall
 
 **Note:** a user must have access level ```MODER``` or higher to move a thread.
@@ -1426,7 +1479,7 @@ Value: ```true```|```false```.
 
 Value: ```true```|```false```.
 
-#### ```board_<bn>```
+#### board_\<bn\>
 
 Value: ```true```|```false```. If ```true```, the corresponding board will be excluded from the board link list.
 
@@ -1478,7 +1531,7 @@ On any error returns an error object or an error page (ascetic mode). See [[Erro
 
 ### Effect
 
-Ddeletes ```hashpass``` cookie.
+Deletes ```hashpass``` cookie.
 
 ### Result
 
