@@ -33,6 +33,16 @@ Mode (normal or ascetic) is specified using the ```mode``` cookie. Example: ```m
  + [[Create thread|Server API#create thread]]
  + [[Create post|Server API#create post]]
  + [[Edit post|Server API#edit post]]
+ + [[Add files|Server API#add files]]
+ + [[Edit audio tags|Server API#edit audio tags]]
+ + [[Delete post|Server API#delete post]]
+ + [[Delete file|Server API#delete file]]
+ + [[Move thread|Server API#move thread]]
+ + [[Ban user|Server API#ban user]]
+ + [[Delall|Server API#delall]]
+ + [[Set thread fixed|Server API#set thread fixed]]
+ + [[Set thread closed|Server API#set thread closed]]
+ + [[Change settings|Server API#change settings]]
  + [[Log in|Server API#log in]]
  + [[Log out|Server API#log out]]
  + [[Redirect|Server API#redirect]]
@@ -1052,6 +1062,17 @@ The number of a post to edit.
 This field is used to edit a post if ```hashpass``` is not specified (either for the request or for the post).
 
 **Note:** users with access level ```MODER``` and higher may edit posts of the users with access level lower then their own.
+
+## Add files
+## Edit audio tags
+## Delete post
+## Delete file
+## Move thread
+## Ban user
+## Delall
+## Set thread fixed
+## Set thread closed
+## Change settings
 
 ## Log in
 
