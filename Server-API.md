@@ -804,6 +804,9 @@ JSON representation of a page.
 
 **Note:** see [[Get JSON representation of a thread|Server API#get json representation of a thread]] for ```{thread}``` object example, and [[Get specific board description|Server API#get specific board description]] for ```{board}``` object example.
 
+### Error
+
+On any error, an error object is returned. See [[Error object|Server API#error object]] for details.
 
 ## Get JSON representation of a thread
 
@@ -846,6 +849,10 @@ JSON representation of a thread.
 
 **Note:** see [[Get specific post|Server API#get specific post]] for ```{post}``` object example, and [[Get specific board description|Server API#get specific board description]] for ```{board}``` object example.
 
+### Error
+
+On any error, an error object is returned. See [[Error object|Server API#error object]] for details.
+
 ## Get JSON representation of a board catalog
 
 ### Request
@@ -873,6 +880,10 @@ JSON representation of a board catalog.
 
 **Note:** see [[Get JSON representation of a thread|Server API#get json representation of a thread]] for ```{thread}``` object example, and [[Get specific board description|Server API#get specific board description]] for ```{board}``` object example.
 
+### Error
+
+On any error, an error object is returned. See [[Error object|Server API#error object]] for details.
+
 # Error object
 
 ## Example
@@ -899,7 +910,9 @@ Body of all requests must be ```multipart/form-data```-encoded.
 
 ### Fields
 
-* ```hashpass``` — password or hash
+#### hashpass
+
+Password or hash. Optional. Defaults to an empty string.
 
 ### Effect
 
@@ -908,6 +921,10 @@ Sets ```hashpass``` cookie.
 ### Result
 
 Redirects to the source page.
+
+### Error
+
+On any error returns an error object or an error page (ascetic mode). See [[Error object|Server API#error object]] for details.
 
 ##Log out
 
@@ -925,6 +942,10 @@ Ddeletes ```hashpass``` cookie.
 
 Redirects to the source page.
 
+### Error
+
+On any error returns an error object or an error page (ascetic mode). See [[Error object|Server API#error object]] for details.
+
 ##Redirect
 
 ### Request
@@ -935,8 +956,14 @@ Redirects to the source page.
 
 ### Fields
 
-* ```url``` — the URL to redirect to
+#### url
+
+The URL to redirect to. Optional. Defaults to the site home page.
 
 ### Result
 
 Redirects to the page specified.
+
+### Error
+
+On any error returns an error object or an error page (ascetic mode). See [[Error object|Server API#error object]] for details.
