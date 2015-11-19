@@ -1166,8 +1166,109 @@ Returns an object with short post description (```boardName```, ```threadNumber`
 On any error returns an error object or an error page (ascetic mode). See [[Error object|Server API#error object]] for details.
 
 ## Delete post
+
+### Request
+
+```
+/action/deletePost
+```
+
+### Fields
+
+#### boardName
+
+Name of the board of the target post.
+
+#### postNumber
+
+Numbr of the target post.
+
+#### password
+
+This field is used to delete a post if ```hashpass``` is not specified (either for the request or for the post).
+
+### Effect
+
+Deletes the specified post. If a post is the first post in a thread, deletes entire thread.
+
+### Result
+
+Returns an object with short thread description (```boardName``` and ```threadNumber``` fields) in normal mode, or redirects to the thread page in ascetic mode (if entire thread is deleted, redirects to the board).
+
+### Error
+
+On any error returns an error object or an error page (ascetic mode). See [[Error object|Server API#error object]] for details.
+
 ## Delete file
+
+### Request
+
+```
+/action/deleteFile
+```
+
+### Fields
+
+#### fileName
+
+Name of the file to delete.
+
+#### password
+
+This field is used to delete a file if ```hashpass``` is not specified (either for the request or for the corresponding post).
+
+### Effect
+
+Deletes the specified file. If the corresponding post text is null and there are no other files attached to the post, the operation will fail.
+
+### Result
+
+Returns an object with short post description (```boardName```, ```threadNumber``` and ```postNumber``` fields) in normal mode, or redirects to the thread page with a page hash set to corresponding post number in ascetic mode.
+
+### Error
+
+On any error returns an error object or an error page (ascetic mode). See [[Error object|Server API#error object]] for details.
+
 ## Move thread
+
+**Note:** a user must have access level ```MODER``` or higher to move a thread.
+
+### Request
+
+```
+/action/moveThread
+```
+
+### Fields
+
+#### boardName
+
+Name of the board of the target thread.
+
+#### threadNumber
+
+Numbr of the target thread.
+
+#### targetBoardName
+
+Name of the board to move the thread to.
+
+#### password
+
+This field is used to move a thread if ```hashpass``` is not specified (either for the request or for the corresponding post).
+
+### Effect
+
+Moves the specified thread to another board. Post numbers are changed, post links are changed, and attached files are moved. Post search index and other stuff are changed accordingly.
+
+### Result
+
+Returns an object with short thread description (```boardName``` and ```threadNumber``` fields) in normal mode, or redirects to the thread page in ascetic mode.
+
+### Error
+
+On any error returns an error object or an error page (ascetic mode). See [[Error object|Server API#error object]] for details.
+
 ## Ban user
 ## Delall
 ## Set thread fixed
