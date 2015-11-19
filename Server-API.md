@@ -687,6 +687,41 @@ If no banned user with the specified IP is found, it is represented as ```null``
 On an internal error, an error object is returned. See [[Error object|Server API#error object]] for details.
 
 ## Get Coub video metadata
+
+### Request
+
+```
+/api/coubVideoInfo.json?videoId=<id>
+```
+
+### Result
+
+Video meta-information.
+
+### Result example
+
+```
+{
+    "type": "video",
+    "version": "1.0",
+    "width": "640",
+    "height": "265",
+    "title": "title",
+    "url": "https://coub.com/view/view",
+    "thumbnail_url": "url",
+    "thumbnail_width": "640",
+    "thumbnail_height": "265",
+    "author_name": "name",
+    "channel_url":"url",
+    "provider_name": "Coub",
+    "provider_url": "https://coub.com/",
+    "html": "html"}
+```
+
+### Error
+
+On any error, an error object is returned. See [[Error object|Server API#error object]] for details.
+
 ## Get headers for URL
 
 ### Request
