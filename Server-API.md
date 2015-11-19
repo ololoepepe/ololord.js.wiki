@@ -891,12 +891,52 @@ Body of all requests must be ```multipart/form-data```-encoded.
 
 ## Log in
 
-.
+### Request
+
+```
+/action/login
+```
+
+### Fields
+
+* ```hashpass``` — password or hash
+
+### Effect
+
+Sets ```hashpass``` cookie.
+
+### Result
+
+Redirects to the source page.
 
 ##Log out
 
-.
+### Request
+
+```
+/action/logout
+```
+
+### Effect
+
+Ddeletes ```hashpass``` cookie.
+
+### Result
+
+Redirects to the source page.
 
 ##Redirect
 
-.
+### Request
+
+```
+/action/redirect
+```
+
+### Fields
+
+* ```url``` — the URL to redirect to
+
+### Result
+
+Redirects to the page specified.
