@@ -31,6 +31,7 @@ Mode (normal or ascetic) is specified using the ```mode``` cookie. Example: ```m
  + [[Get JSON representation of a board catalog|Server API#get json representation of a board catalog]]
 * [[POST requests|Server API#post requests]]
  + [[Create thread|Server API#create thread]]
+ + [[Create post|Server API#create post]]
  + [[Log in|Server API#log in]]
  + [[Log out|Server API#log out]]
  + [[Redirect|Server API#redirect]]
