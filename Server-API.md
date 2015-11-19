@@ -37,6 +37,7 @@ Mode (normal or ascetic) is specified using the ```mode``` cookie. Example: ```m
  + [[Redirect|Server API#redirect]]
 * [[Captcha engines|Server API#captcha engines]]
  + [[Yandex captcha|Server API#yandex captcha]]
+ + [[Codecha|Server API#codecha]]
 
 # Shortcuts
 
@@ -1131,6 +1132,46 @@ Object with challenge and challenge URL fields.
     "challenge": "232E098Sq6UqARfoJde1SX3hzWWIhQSw",
     "url": "i.captcha.yandex.net/image?key=232E098Sq6UqARfoJde1SX3hzWWIhQSw"
 }
+```
+
+### Error
+
+On any error returns an error object. See [[Error object|Server API#error object]] for details.
+
+## Codecha
+
+See [codechaWidget.jst](https://github.com/ololoepepe/ololord.js/blob/master/views/codechaWidget.jst) and [codecha-script.js](https://github.com/ololoepepe/ololord.js/blob/master/public/js/codecha-script.js) for more details.
+
+### ID
+
+```codecha```
+
+### Fields
+
+#### codecha_challenge_field
+
+The challenge.
+
+#### codecha_response_field
+
+The user response.
+
+### Retrieving the challenge
+
+#### Request
+
+```
+api/codechaChallenge.json
+```
+
+#### Result
+
+The challenge string.
+
+#### Result example
+
+```
+4fe088447eea40b4a5a6d9af98a4d657
 ```
 
 ### Error
