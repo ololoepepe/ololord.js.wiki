@@ -1,3 +1,5 @@
+**You should specify hashpass cookie (hex representation of a SHA-1 hash) for the server to be able to identify you as a registered user/moder/admin.** Example: ```hashpass=fddebfd492adb4d664b6631ca8c61070c8aaf720```.
+
 # Request list
 
 * [[Static data|Server API#static data]]
