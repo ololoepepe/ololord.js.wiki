@@ -989,6 +989,26 @@ Returns an object with short thread description (```boardName``` and ```threadNu
 
 On any error returns an error object or an error page (ascetic mode). See [[Error object|Server API#error object]] for details.
 
+### Request
+
+```
+/action/createPost
+```
+
+See [[Create thread|Server API#create thread]] for details. The only difference is that a ```threadNumber``` field must be present, specifying the thread to add post to, and it is not required to attach a file. ```signAsOp``` mark will only be added to the post if the client IP is equal to the IP of the user who created the thread (OP).
+
+### Effect
+
+Creates a new post in the specified thread on the specified board.
+
+### Result
+
+Returns an object with short post description (```boardName``` and ```postNumber``` fields) in normal mode, or redirects to the thread page with a page hash set to the created post number in ascetic mode.
+
+### Error
+
+On any error returns an error object or an error page (ascetic mode). See [[Error object|Server API#error object]] for details.
+
 ## Log in
 
 ### Request
