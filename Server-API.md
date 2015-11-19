@@ -35,6 +35,8 @@ Mode (normal or ascetic) is specified using the ```mode``` cookie. Example: ```m
  + [[Log in|Server API#log in]]
  + [[Log out|Server API#log out]]
  + [[Redirect|Server API#redirect]]
+* [[Captcha engines|Server API#captcha engines]]
+ + [[Yandex captcha|Server API#yandex captcha]]
 
 # Shortcuts
 
@@ -922,6 +924,10 @@ Name of the board to create thread on.
 
 Identifier of captcha engine used to solve/check captcha. Optional if user captcha quota is greater than 0 for the board.
 
+#### \<captcha\>
+
+Actual field(s) name(s) depends on the captcha engine used. See [[Captcha engines|Sever API#captcha engines]] for details. Optional if user captcha quota is greater than 0 for the board.
+
 #### fileHashes
 
 List of comma-separated file hashes. Optional. If corresponding files exist on the server, they will be copied and used just as normal attached files.
@@ -1077,3 +1083,52 @@ Redirects to the page specified.
 ### Error
 
 On any error returns an error object or an error page (ascetic mode). See [[Error object|Server API#error object]] for details.
+
+# Captcha engines
+
+## Yandex captcha
+
+### ID
+
+```yandex-captcha-elatm``` (Latin)
+
+or
+
+```yandex-captcha-estd``` (Digits)
+
+or
+
+```yandex-captcha-rus``` (Cyrillic)
+
+### Fields
+
+#### yandexCaptchaChallenge
+
+The challenge.
+
+#### yandexCaptchaResponse
+
+The user response.
+
+### Retrieving the challenge
+
+#### Request
+
+```
+api/yandexCaptchaImage.json?type=<type>
+```
+
+Types: ```elatm```, ```estd```, ```rus```.
+
+#### Result
+
+Object with challenge and challenge URL fields.
+
+#### Result example
+
+```
+{
+    "challenge": "232E098Sq6UqARfoJde1SX3hzWWIhQSw",
+    "url": "i.captcha.yandex.net/image?key=232E098Sq6UqARfoJde1SX3hzWWIhQSw"
+}
+```
