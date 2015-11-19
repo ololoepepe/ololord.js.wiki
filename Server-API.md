@@ -45,6 +45,18 @@ Mode (normal or ascetic) is specified using the ```mode``` cookie. Example: ```m
 * ```<tn>``` — thread number
 * ```<fn>``` — file name
 
+# Error object
+
+## Example
+
+```
+{
+    "title": "Ошибка",
+    "errorMessage": "Ошибка",
+    "errorDescription": "Invalid board instance"
+}
+```
+
 # Static data
 
 ## Get base site description
@@ -889,18 +901,6 @@ JSON representation of a board catalog.
 ### Error
 
 On any error, an error object is returned. See [[Error object|Server API#error object]] for details.
-
-# Error object
-
-## Example
-
-```
-{
-    "title": "Ошибка",
-    "errorMessage": "Ошибка",
-    "errorDescription": "Invalid board instance"
-}
-```
 
 # POST requests
 
