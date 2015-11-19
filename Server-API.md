@@ -19,7 +19,7 @@
  + [[Get captcha quota|Server API#get captcha quota]]
  + [[Get ban information for a specific user|Server API#get ban information for a specific user]]
  + [[Get ban information for multiple users|Server API#get ban information for multiple users]]
- + [[Get Coub video metadata|Server API#get Coub video metadata]]
+ + [[Get Coub video metadata|Server API#get coub video metadata]]
  + [[Get headers for URL|Server API#get headers for URL]]
 * [[Pages and threads|Server API#pages and threads]]
  + [[Get JSON representation of a page|Server API#get json representation of a page]]
@@ -727,18 +727,37 @@ On any error, an error object is returned. See [[Error object|Server API#error o
 ### Request
 
 ```
+/api/fileHeaders?url=<url>
 ```
 
 ### Result
 
+An object map of header names and values retrieved with a HEAD request to the specified URL.
+
 ### Result example
 
 ```
+{
+    "server": "nginx/1.2.1",
+    "date": "Thu, 19 Nov 2015 08:26:03 GMT",
+    "content-type": "image/jpeg",
+    "content-length": "1310989",
+    "last-modified": "Mon, 16 Nov 2015 05:58:56 GMT",
+    "expires": "Thu, 31 Dec 2037 23:55:55 GMT",
+    "cache-control": "max-age=315360000",
+    "accept-ranges": "bytes",
+    "x-cache": "MISS from localhost",
+    "x-cache-lookup": "MISS from localhost:3128",
+    "via": "1.0 localhost (squid/3.1.19)",
+    "connection": "close"
+}
 ```
+
+**Note:** normally, the server should use a proxy to hide it's IP, so some headers may be proxy-related.
 
 ### Error
 
-.
+On any error, an error object is returned. See [[Error object|Server API#error object]] for details.
 
 # Pages and threads
 
