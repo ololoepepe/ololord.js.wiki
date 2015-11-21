@@ -208,7 +208,8 @@ Description of a specific board.
         "supportedCaptchaEngines": [
             {
                 "id": "google-recaptcha",
-                "title": "Google reCAPTCHA"
+                "title": "Google reCAPTCHA",
+                "publicKey": "key"
             },
             ...
         ],
