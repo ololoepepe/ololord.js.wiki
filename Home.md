@@ -2,6 +2,7 @@
 
 An imageboard engine in JavaScript to rule them all.
 
-## API
+# Contents
 
+* [[Setup|Setup]]
 * [[Server API|Server API]]
