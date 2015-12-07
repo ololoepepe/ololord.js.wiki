@@ -691,6 +691,49 @@ An object map of header names and values retrieved with a HEAD request to the sp
 
 On any error, an error object is returned. See [[Error object|Server API#error object]] for details.
 
+## Get private chat messages
+
+### Request
+
+```
+/api/chatMessages[?lastRequestDate=<date>]
+```
+
+### Result
+
+An object containing chats and last request date in ISO format. A ```lastRequestDate``` parameter may be specified in ISO date format. If so, only the messages added later than that date will be included in the reply.
+
+**Note:** A combination of board name and post number is used to identify a chat, so no user data is revealed.
+
+**Note 2:** By default, a chat is deleted if there are no new messages within 7 days.
+
+### Result example
+
+```
+{
+    "lastRequestDate": "2015-12-07T11:42:48.928Z",
+    "chats": {
+        "b:17179": [
+            {
+                "text": "Hi!",
+                "date": "2015-12-03T17:14:17.781Z",
+                "type": "out"
+            },
+            {
+                "text": "Hello!",
+                "date": "2015-12-03T17:33:19.850Z",
+                "type": "in"
+            },
+            ...
+        ]
+    }
+}
+```
+
+### Error
+
+On any error, an error object is returned. See [[Error object|Server API#error object]] for details.
+
 # Pages and threads
 
 ## Get JSON representation of a page
