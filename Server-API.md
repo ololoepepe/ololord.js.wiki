@@ -98,16 +98,6 @@ Base site information: date format, supported captcha engines, etc.
         "level": "ADMIN",
         "loggedIn": true
     },
-    "modes": [
-        {
-            "name": "normal",
-            "title": "Нормальный"
-        },
-        {
-            "name": "ascetic",
-            "title": "Аскетичный"
-        }
-    ],
     "styles": [
         {
             "name": "burichan",
@@ -867,11 +857,11 @@ Creates a new thread on the specified board.
 
 ### Result
 
-Returns an object with short thread description (```boardName``` and ```threadNumber``` fields) in normal mode, or redirects to the thread page in ascetic mode.
+Returns an object with short thread description (```boardName``` and ```threadNumber``` fields).
 
 ### Error
 
-On any error returns an error object or an error page (ascetic mode). See [[Error object|Server API#error object]] for details.
+On any error returns an error object. See [[Error object|Server API#error object]] for details.
 
 ## Create post
 
@@ -889,11 +879,11 @@ Creates a new post in the specified thread on the specified board.
 
 ### Result
 
-Returns an object with short post description (```boardName``` and ```postNumber``` fields) in normal mode, or redirects to the thread page with a page hash set to the created post number in ascetic mode.
+Returns an object with short post description (```boardName``` and ```postNumber``` fields).
 
 ### Error
 
-On any error returns an error object or an error page (ascetic mode). See [[Error object|Server API#error object]] for details.
+On any error returns an error object See [[Error object|Server API#error object]] for details.
 
 ## Edit post
 
@@ -928,11 +918,11 @@ This field is used to edit a post if ```hashpass``` is not specified (either for
 
 ### Result
 
-Returns an object with short post description (```boardName``` and ```postNumber``` fields) in normal mode, or redirects to the thread page with a page hash set to the created post number in ascetic mode.
+Returns an object with short post description (```boardName``` and ```postNumber``` fields).
 
 ### Error
 
-On any error returns an error object or an error page (ascetic mode). See [[Error object|Server API#error object]] for details.
+On any error returns an error object. See [[Error object|Server API#error object]] for details.
 
 ## Add files
 
@@ -974,11 +964,11 @@ Adds specified files to the target post if total post count does not exceed the 
 
 ### Result
 
-Returns an object with short post description (```boardName```, ```threadNumber``` and ```postNumber``` fields) in normal mode, or redirects to the thread page with a page hash set to the post number in ascetic mode.
+Returns an object with short post description (```boardName```, ```threadNumber``` and ```postNumber``` fields).
 
 ### Error
 
-On any error returns an error object or an error page (ascetic mode). See [[Error object|Server API#error object]] for details.
+On any error returns an error object. See [[Error object|Server API#error object]] for details.
 
 ## Edit audio tags
 
@@ -1022,11 +1012,11 @@ Changes the specified audio file's tags.
 
 ### Result
 
-Returns an object with short post description (```boardName```, ```threadNumber``` and ```postNumber``` fields) in normal mode, or redirects to the thread page with a page hash set to the post number in ascetic mode.
+Returns an object with short post description (```boardName```, ```threadNumber``` and ```postNumber``` fields).
 
 ### Error
 
-On any error returns an error object or an error page (ascetic mode). See [[Error object|Server API#error object]] for details.
+On any error returns an error object. See [[Error object|Server API#error object]] for details.
 
 ## Delete post
 
@@ -1056,11 +1046,11 @@ Deletes the specified post. If a post is the first post in a thread, deletes ent
 
 ### Result
 
-Returns an object with short thread description (```boardName``` and ```threadNumber``` fields) in normal mode, or redirects to the thread page in ascetic mode (if entire thread is deleted, redirects to the board).
+Returns an object with short thread description (```boardName``` and ```threadNumber``` fields).
 
 ### Error
 
-On any error returns an error object or an error page (ascetic mode). See [[Error object|Server API#error object]] for details.
+On any error returns an error object. See [[Error object|Server API#error object]] for details.
 
 ## Delete file
 
@@ -1086,11 +1076,11 @@ Deletes the specified file. If the corresponding post text is null and there are
 
 ### Result
 
-Returns an object with short post description (```boardName```, ```threadNumber``` and ```postNumber``` fields) in normal mode, or redirects to the thread page with a page hash set to corresponding post number in ascetic mode.
+Returns an object with short post description (```boardName```, ```threadNumber``` and ```postNumber``` fields).
 
 ### Error
 
-On any error returns an error object or an error page (ascetic mode). See [[Error object|Server API#error object]] for details.
+On any error returns an error object. See [[Error object|Server API#error object]] for details.
 
 ## Move thread
 
@@ -1126,11 +1116,11 @@ Moves the specified thread to another board. Post numbers are changed, post link
 
 ### Result
 
-Returns an object with short thread description (```boardName``` and ```threadNumber``` fields) in normal mode, or redirects to the thread page in ascetic mode.
+Returns an object with short thread description (```boardName``` and ```threadNumber``` fields).
 
 ### Error
 
-On any error returns an error object or an error page (ascetic mode). See [[Error object|Server API#error object]] for details.
+On any error returns an error object. See [[Error object|Server API#error object]] for details.
 
 ## Ban user
 
@@ -1180,11 +1170,11 @@ Sets the specified user's ban levels for each of the available boards. If ban le
 
 ### Result
 
-Returns an empty object in normal mode, or redirects to the ```manage.html``` page or ```banUser.html``` page with corresponding query in ascetic mode.
+Returns an empty object.
 
 ### Error
 
-On any error returns an error object or an error page (ascetic mode). See [[Error object|Server API#error object]] for details.
+On any error returns an error object. See [[Error object|Server API#error object]] for details.
 
 ## Delall
 
@@ -1210,11 +1200,11 @@ Deletes all user's posts on a specified board (or on all boards). Threads are de
 
 ### Result
 
-Returns an empty object in normal mode, or redirects to the board page (or home page) in ascetic mode.
+Returns an empty object.
 
 ### Error
 
-On any error returns an error object or an error page (ascetic mode). See [[Error object|Server API#error object]] for details.
+On any error returns an error object. See [[Error object|Server API#error object]] for details.
 
 ## Set thread fixed
 
@@ -1244,11 +1234,11 @@ Marks thr target thread as fixed or not fixed.
 
 ### Result
 
-Returns an object with short thread description (```boardName``` and ```threadNumber``` fields) in normal mode, or redirects to the thread page in ascetic mode.
+Returns an object with short thread description (```boardName``` and ```threadNumber``` fields)e.
 
 ### Error
 
-On any error returns an error object or an error page (ascetic mode). See [[Error object|Server API#error object]] for details.
+On any error returns an error object. See [[Error object|Server API#error object]] for details.
 
 ## Set thread closed
 
@@ -1278,11 +1268,11 @@ Marks the target thread as closed or not opened.
 
 ### Result
 
-Returns an object with short thread description (```boardName``` and ```threadNumber``` fields) in normal mode, or redirects to the thread page in ascetic mode.
+Returns an object with short thread description (```boardName``` and ```threadNumber``` fields).
 
 ### Error
 
-On any error returns an error object or an error page (ascetic mode). See [[Error object|Server API#error object]] for details.
+On any error returns an error object. See [[Error object|Server API#error object]] for details.
 
 # Captcha engines
 
