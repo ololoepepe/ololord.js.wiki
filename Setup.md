@@ -55,7 +55,8 @@ If you use IPv6, you should download an IPv6 version of IPInfoDB database, other
         },
         "fileDownloadProxy": "", /*Proxy used to download files attached by link.
                                    Example: 123.45.57.89:8080.*/
-        "fileDownloadProxyAuth": "" /*Proxy user/password. Example: user:password.*/
+        "fileDownloadProxyAuth": "" /*Proxy user/password.
+                                      Example: user:password.*/
     },
     "server": {
         "port": 8080, /*The port to listen to.*/
@@ -88,15 +89,17 @@ If you use IPv6, you should download an IPv6 version of IPInfoDB database, other
         "locale": "en", /*The site will be localized using this locale.*/
         "protocol": "http", /*Default site protocol.
                               If your site enorces SSL/TLS, change it to https.*/
-        "domain": "localhost:8080", /*Your site domain name. You must change this.*/
+        "domain": "localhost:8080", /*Your site domain name.
+                                      You must change this.*/
         "dateFormat": "MM/DD/YYYY HH:mm:ss" /*Most of the dates on the site
                                               will be formatted using this.*/,
         "timeOffset": 0, /*Server GMT time offset.*/
         "tripcodeSalt": "ololo", /*Salt added to user hashpass when generating
                                    tripcodes. Change this to some secret string.*/
         "vkontakte": {
-            "integrationEnabled": false, /*Enables Vkontakte (Russian social network)
-                                           integration. See also /markup.html*/
+            "integrationEnabled": false, /*Enables Vkontakte
+                                           (Russian social network) integration.
+                                           See also /markup.html*/
             "appId": 0, /*Refer to https://vk.com/dev/main*/
             "accessToken": "" /*Acquiring a token is described below.*/
         },
