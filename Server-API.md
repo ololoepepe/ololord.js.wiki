@@ -1,7 +1,5 @@
 **You should specify hashpass cookie (hex representation of a SHA-1 hash) for the server to be able to identify you as a registered user/moder/admin.** Example: ```hashpass=fddebfd492adb4d664b6631ca8c61070c8aaf720```.
 
-Mode (normal or ascetic) is specified using the ```mode``` cookie. Example: ```mode=ascetic```.
-
 # Request list
 
 * [[Static data|Server API#static data]]
@@ -380,33 +378,6 @@ An object representing the post.
 
 On any error (invalid board name or post number), null is returned. On an internal error, an error object is returned. See [[Error object|Server API#error object]] for details.
 
-## Get list of posts
-
-### Request
-
-```
-/api/posts.json?posts=<bn1>:<pn1>[&posts=<bn2>:<pn2>[...]]
-```
-
-### Result
-
-Array of objects representing the posts.
-
-### Result example
-
-```
-[
-    {post},
-    ...
-]
-```
-
-**Note:** see [[Get specific post|Server API#get specific post]] for ```{post}``` object example.
-
-### Error
-
-If a post does not exist, it is represented as ```null``` in the array. On an internal error, an error object is returned. See [[Error object|Server API#error object]] for details.
-
 ## Get thread information
 
 ### Request
@@ -446,13 +417,13 @@ Get information about a file specified by file name or file hash.
 ### Request
 
 ```
-/api/fileInfos.json?fileName=<fn>
+/api/fileInfo.json?fileName=<fn>
 ```
 
 or
 
 ```
-/api/fileInfos.json?fileHash=<hash>
+/api/fileInfo.json?fileHash=<hash>
 ```
 
 ### Result
@@ -493,48 +464,7 @@ Information about the file.
 
 On any error, an error object is returned. See [[Error object|Server API#error object]] for details.
 
-## Get multiple files information
-
-Get information about a list of files specified by file names or file hashes.
-
-### Request
-
-```
-/api/fileInfos.json?fileNames=<fn1>[&fileNames=<fn2>[...]]
-```
-
-or
-
-```
-/api/fileInfos.json?fileHashes=<hash1>[&fileHashes=<hash2>[...]]
-```
-
-or
-
-```
-/api/fileInfos.json?fileNames=<fn1>[&fileHashes=<hash1>[...]]
-```
-
-### Result
-
-Array of objects containing information about each of the specified files.
-
-### Result example
-
-```
-[
-    {fileInfo},
-    {...}
-]
-```
-
-**Note:** see [[Get specific file information|Server API#get specific file information]] for ```{fileInfo}``` object example.
-
-### Error
-
-If a file does not exist, it is represented as ```null``` in the array. On an internal error, an error object is returned. See [[Error object|Server API#error object]] for details.
-
-## Get last posts in a specific thread
+## Get last posts in a specific thread **deprecated**
 
 ### Request
 
@@ -688,71 +618,6 @@ Information about a banned user.
 If no banned user with the specified IP is found, ```null``` is returned.
 
 On an internal error, an error object is returned. See [[Error object|Server API#error object]] for details.
-
-## Get ban information for multiple users
-
-### Request
-
-```
-/api/bannedUsers.json?users=<ip1>[&users=<ip2>[...]]
-```
-
-### Result
-
-Information about each of the banned users with the specified IPs.
-
-### Result example
-
-```
-[
-    {ban},
-    ...
-]
-```
-
-**Note:** see [[Get ban information for a specific user|Server API#get ban information for a specific user]] for ```{ban}``` object example.
-
-### Error
-
-If no banned user with the specified IP is found, it is represented as ```null``` in the array.
-
-On an internal error, an error object is returned. See [[Error object|Server API#error object]] for details.
-
-## Get Coub video metadata
-
-### Request
-
-```
-/api/coubVideoInfo.json?videoId=<id>
-```
-
-### Result
-
-Video meta-information.
-
-### Result example
-
-```
-{
-    "type": "video",
-    "version": "1.0",
-    "width": "640",
-    "height": "265",
-    "title": "title",
-    "url": "https://coub.com/view/view",
-    "thumbnail_url": "url",
-    "thumbnail_width": "640",
-    "thumbnail_height": "265",
-    "author_name": "name",
-    "channel_url":"url",
-    "provider_name": "Coub",
-    "provider_url": "https://coub.com/",
-    "html": "html"}
-```
-
-### Error
-
-On any error, an error object is returned. See [[Error object|Server API#error object]] for details.
 
 ## Get headers for URL
 
@@ -1414,148 +1279,6 @@ Marks the target thread as closed or not opened.
 ### Result
 
 Returns an object with short thread description (```boardName``` and ```threadNumber``` fields) in normal mode, or redirects to the thread page in ascetic mode.
-
-### Error
-
-On any error returns an error object or an error page (ascetic mode). See [[Error object|Server API#error object]] for details.
-
-## Change settings
-
-### Request
-
-```
-/action/changeSettings
-```
-
-### Fields
-
-#### mode
-
-Value: ```normal```|```ascetic```.
-
-#### style
-
-Value: ```photon```|```neutron```|```futaba```|```burichan```.
-
-#### shrinkPosts
-
-Value: ```true```|```false```.
-
-#### codeStyle
-
-See [css/3rdparty/highlight.js](https://github.com/ololoepepe/ololord.js/tree/master/public/css/3rdparty/highlight.js) for details (file name without suffix corresponds to the field's value).
-
-#### stickyToolbar
-
-Value: ```true```|```false```.
-
-#### time
-
-Value: ```server```|```local```.
-
-#### timeZoneOffset
-
-Value: from ```-720``` to ```840```.
-
-#### captchaEngine
-
-Value: any captcha engine ID. See [[Captcha engines|Server API#captcha engines]] for a list of supported captcha engine IDs.
-
-#### maxAllowedRating
-
-Value: ```SFW```|```R-15```|```R-18```|```R-18G```
-
-#### draftsByDefault
-
-Value: ```true```|```false```.
-
-#### hidePostformRules
-
-Value: ```true```|```false```.
-
-#### minimalisticPostform
-
-Value: ```true```|```false```.
-
-#### board_\<bn\>
-
-Value: ```true```|```false```. If ```true```, the corresponding board will be excluded from the board link list.
-
-### Effect
-
-Sets cookies according to the fields' values.
-
-### Result
-
-Returns an empty object in normal mode, or redirects to the settings page (```/settings.html```) in ascetic mode.
-
-### Error
-
-On any error returns an error object or an error page (ascetic mode). See [[Error object|Server API#error object]] for details.
-
-## Log in
-
-### Request
-
-```
-/action/login
-```
-
-### Fields
-
-#### hashpass
-
-Password or hash. Optional. Defaults to an empty string.
-
-### Effect
-
-Sets ```hashpass``` cookie.
-
-### Result
-
-Redirects to the source page.
-
-### Error
-
-On any error returns an error object or an error page (ascetic mode). See [[Error object|Server API#error object]] for details.
-
-##Log out
-
-### Request
-
-```
-/action/logout
-```
-
-### Effect
-
-Deletes ```hashpass``` cookie.
-
-### Result
-
-Redirects to the source page.
-
-### Error
-
-On any error returns an error object or an error page (ascetic mode). See [[Error object|Server API#error object]] for details.
-
-##Redirect
-
-### Request
-
-```
-/action/redirect
-```
-
-### Fields
-
-#### url
-
-The URL to redirect to. Optional. Defaults to the site home page.
-
-### Result
-
-Redirects to the page specified.
 
 ### Error
 
