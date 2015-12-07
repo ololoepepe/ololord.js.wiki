@@ -19,7 +19,7 @@ You will need to install Cairo. Refer to [npmjs](https://www.npmjs.com/package/c
 
 ## then-redis
 
-First you have to install ```redis``` version 2.3.0 (and not higher). ```then-redis``` depends on ```redis``` version 0.12.1 for some reason, but that version works really slow. On the other hand, version 2.4.x is also not supported. May be I will fork ```then-redis``` later and fix that, but now just use ```npm install redis@2.3.0```. An error/warning message will be shown. Just ignore it.
+First you have to install ```redis``` version 2.3.0 (and not higher). ```then-redis``` depends on ```redis``` version 0.12.1 for some reason, but that version works really slow. On the other hand, version 2.4.x is also not supported. Maybe I will fork ```then-redis``` later and fix that, but now just use ```npm install redis@2.3.0```. An error/warning message will be shown. Just ignore it.
 
 # Patching
 
@@ -34,3 +34,124 @@ ololord.js uses IPInfoDB database for geolocation. You have to download the appr
 If you use IPv6, you should download an IPv6 version of IPInfoDB database, otherwise IPv4 version should be used.
 
 **Note:** Geolocation is really fast (~5 milliseconds per query).
+
+# Configuration
+
+```
+{
+    "system": {
+        "workerCount": 1, /*Number of worker processes. Defaults to CPU core count.*/
+        "middlewareLog": {
+            "before": "", /*Possible values: "none" (do not log), "request" (log requests that passed middlewares), "middleware" (log before normal middlewares), "static" (log before serving static files), "all" (log before any middleware). Defaults to "none".*/
+            "verbosity": "ip" /*Possible values: "none" (do not log), "ip" (IP only), "path" (IP+path), "all" (IP+path+query). Defaults to "ip".*/
+        },
+        "fileDownloadProxy": "", /*Proxy used to download files attached by link. Example: 123.45.57.89:8080.*/
+        "fileDownloadProxyAuth": "" /*Proxy user/password. Example: user:password.*/
+    },
+    "server": {
+        "port": 8080, /*The port to listen to.*/
+        "ddosProtection": {
+            "enabled": true, /*Enable/disable simple DDoS protection. By default it is enabled.*/
+            "static": false, /*Protect static files against DDoS. Disabled by default.*/
+            "errorMessage": "Not so fast!", /*Error message returned when DDoS is recognized. May be HTML.*/
+            "burst": 6, /*Refer to https://www.npmjs.com/package/ddos (maybe I will forl it and make more cute later).*/
+            "maxExpiry": 60,
+            "checkInterval": 1
+        },
+        "rss": {
+            "enabled": true, /*Enable RSS feed generation. By default it is enabled.*/
+            "ttl": 60, /*Time (in minutes) after the lapse of which RSS is generated again.*/
+            "postCount": 500 /*Maximum post count int the feed.*/
+        },
+        "chat": {
+            "ttl": 10080 /*Time (in minutes) after which private chat messages are deleted if chat is inactive.*/
+        },
+        "youtubeApiKey": "" /*YouTube API key for video information retrieving.*/
+    },
+    "site": {
+        "locale": "en", /*The site will be localized using this locale.*/
+        "protocol": "http", /*Default site protocol. If your site enorces SSL/TLS, change it to https.*/
+        "domain": "localhost:8080" /*Your site domain name. You must change this.*/,
+        "dateFormat": "MM/DD/YYYY HH:mm:ss" /*Most of the dates on the site will be formatted using this.*/,
+        "timeOffset": 0, /*Server GMT time offset.*/
+        "tripcodeSalt": "ololo", /*Salt added to user hashpass when generating tripcodes. Change this to some secret string.*/
+        "vkontakte": {
+            "integrationEnabled": false, /*Enables Vkontakte (Russian social network) integration. See also /markup.html*/
+            "appId": 0, /*Refer to https://vk.com/dev/main*/
+            "accessToken": "" /*Acquiring a token is described below.*/
+        },
+        "twitter": {
+            "integrationEnabled": true /*Allows integration of twits into pages by simply pasting the links. See also /markup.html*/
+        }
+    },
+    "board": {
+        "captchaQuota": 10,
+        "launchDate": "",
+        "maxFileSize": 15728640,
+        "b": {
+            "captchaQuota": 0
+        },
+        "soc": {
+            "hidden": true,
+            "launchDate": ""
+        },
+        "int": {
+            "showWhois": true
+        },
+        "rf": {
+            "postingEnabled": false
+        },
+        "3dpd": {
+            "maxFileCount": 3
+        },
+        "echo": {
+            "acceptedExternalBoardLinks": [
+                "http://iichan.hk/[a-z]+/res/\\d+\\.html",
+                "http://dobrochan.ru/[a-z]+/res/\\d+\\.xhtml",
+                "https?://410chan.org/[a-z]+/res/\\d+\\.html",
+                "https://boards.4chan.org/[a-z]+/thread/\\d+/[a-zA-Z0-9\\-_]+",
+                "https?://2ch.hk/[a-z]+/res/\\d+\\.html"
+            ]
+        }
+    },
+    "captcha": {
+        "google-recaptcha": {
+            "privateKey": "",
+            "publicKey": ""
+        },
+        "google-recaptcha-v1": {
+            "privateKey": "",
+            "publicKey": ""
+        },
+        "yandex-captcha-elatm": {
+            "privateKey": ""
+        },
+        "yandex-captcha-estd": {
+            "privateKey": ""
+        },
+        "yandex-captcha-rus": {
+            "privateKey": ""
+        },
+        "codecha": {
+            "privateKey": "",
+            "publicKey": ""
+        }
+    }
+}
+```
+
+# Vkontakte
+
+## Acquiring access token
+
+To acquire Vkontakte access token, use this link:
+
+```
+https://oauth.vk.com/authorize?client_id=YOUR_VK_APP_ID&scope=audio,offline&redirect_uri=https://oauth.vk.com/blank.html&display=mobile&response_type=token
+```
+
+and then copy the token from the address line:
+
+```
+https://oauth.vk.com/blank.html#access_token=ACCESS_TOKEN&expires_in=0&user_id=YOUR_VK_USER_ID
+```
