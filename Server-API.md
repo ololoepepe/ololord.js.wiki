@@ -20,7 +20,7 @@
  + [[Get last post numbers in multiple threads|Server API#get last post numbers in multiple threads]]
  + [[Get captcha quota|Server API#get captcha quota]]
  + [[Get ban information for a specific user|Server API#get ban information for a specific user]]
- + [[Get private chat messages|Server API#get private chat mesages]]
+ + [[Get private chat messages|Server API#get private chat messages]]
  + [[Get headers for URL|Server API#get headers for url]]
 * [[Pages and threads|Server API#pages and threads]]
  + [[Get JSON representation of a page|Server API#get json representation of a page]]
