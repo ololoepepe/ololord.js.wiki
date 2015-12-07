@@ -40,48 +40,70 @@ If you use IPv6, you should download an IPv6 version of IPInfoDB database, other
 ```
 {
     "system": {
-        "workerCount": 1, /*Number of worker processes. Defaults to CPU core count.*/
+        "workerCount": 1, /*Number of worker processes.
+                            Defaults to CPU core count.*/
         "middlewareLog": {
-            "before": "", /*Possible values: "none" (do not log), "request" (log requests that passed middlewares), "middleware" (log before normal middlewares), "static" (log before serving static files), "all" (log before any middleware). Defaults to "none".*/
-            "verbosity": "ip" /*Possible values: "none" (do not log), "ip" (IP only), "path" (IP+path), "all" (IP+path+query). Defaults to "ip".*/
+            "before": "", /*Possible values: "none" (do not log),
+                            "request" (log requests that passed middlewares),
+                            "middleware" (log before normal middlewares),
+                            "static" (log before serving static files),
+                            "all" (log before any middleware).
+                            Defaults to "none".*/
+            "verbosity": "ip" /*Possible values: "none" (do not log),
+                         "ip" (IP only), "path" (IP+path), "all" (IP+path+query).
+                         Defaults to "ip".*/
         },
-        "fileDownloadProxy": "", /*Proxy used to download files attached by link. Example: 123.45.57.89:8080.*/
+        "fileDownloadProxy": "", /*Proxy used to download files attached by link.
+                                   Example: 123.45.57.89:8080.*/
         "fileDownloadProxyAuth": "" /*Proxy user/password. Example: user:password.*/
     },
     "server": {
         "port": 8080, /*The port to listen to.*/
         "ddosProtection": {
-            "enabled": true, /*Enable/disable simple DDoS protection. By default it is enabled.*/
-            "static": false, /*Protect static files against DDoS. Disabled by default.*/
-            "errorMessage": "Not so fast!", /*Error message returned when DDoS is recognized. May be HTML.*/
-            "burst": 6, /*Refer to https://www.npmjs.com/package/ddos (maybe I will forl it and make more cute later).*/
+            "enabled": true, /*Enable/disable simple DDoS protection.
+                               By default it is enabled.*/
+            "static": false, /*Protect static files against DDoS.
+                               Disabled by default.*/
+            "errorMessage": "Not so fast!", /*Error message returned when
+                                              DDoS is recognized. May be HTML.*/
+            "burst": 6, /*Refer to https://www.npmjs.com/package/ddos
+                          (maybe I will forl it and make more cute later).*/
             "maxExpiry": 60,
             "checkInterval": 1
         },
         "rss": {
-            "enabled": true, /*Enable RSS feed generation. By default it is enabled.*/
-            "ttl": 60, /*Time (in minutes) after the lapse of which RSS is generated again.*/
+            "enabled": true, /*Enable RSS feed generation.
+                               By default it is enabled.*/
+            "ttl": 60, /*Time (in minutes) after the lapse of which
+                         RSS is generated again.*/
             "postCount": 500 /*Maximum post count int the feed.*/
         },
         "chat": {
-            "ttl": 10080 /*Time (in minutes) after which private chat messages are deleted if chat is inactive.*/
+            "ttl": 10080 /*Time (in minutes) after which private chat messages
+                           are deleted if chat is inactive.*/
         },
         "youtubeApiKey": "" /*YouTube API key for video information retrieving.*/
     },
     "site": {
         "locale": "en", /*The site will be localized using this locale.*/
-        "protocol": "http", /*Default site protocol. If your site enorces SSL/TLS, change it to https.*/
-        "domain": "localhost:8080" /*Your site domain name. You must change this.*/,
-        "dateFormat": "MM/DD/YYYY HH:mm:ss" /*Most of the dates on the site will be formatted using this.*/,
+        "protocol": "http", /*Default site protocol.
+                              If your site enorces SSL/TLS, change it to https.*/
+        "domain": "localhost:8080", /*Your site domain name. You must change this.*/
+        "dateFormat": "MM/DD/YYYY HH:mm:ss" /*Most of the dates on the site
+                                              will be formatted using this.*/,
         "timeOffset": 0, /*Server GMT time offset.*/
-        "tripcodeSalt": "ololo", /*Salt added to user hashpass when generating tripcodes. Change this to some secret string.*/
+        "tripcodeSalt": "ololo", /*Salt added to user hashpass when generating
+                                   tripcodes. Change this to some secret string.*/
         "vkontakte": {
-            "integrationEnabled": false, /*Enables Vkontakte (Russian social network) integration. See also /markup.html*/
+            "integrationEnabled": false, /*Enables Vkontakte (Russian social network)
+                                           integration. See also /markup.html*/
             "appId": 0, /*Refer to https://vk.com/dev/main*/
             "accessToken": "" /*Acquiring a token is described below.*/
         },
         "twitter": {
-            "integrationEnabled": true /*Allows integration of twits into pages by simply pasting the links. See also /markup.html*/
+            "integrationEnabled": true /*Allows integration of twits into pages
+                                         by simply pasting the links.
+                                         See also /markup.html*/
         }
     },
     "board": {
