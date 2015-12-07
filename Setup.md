@@ -110,24 +110,30 @@ If you use IPv6, you should download an IPv6 version of IPInfoDB database, other
         }
     },
     "board": {
-        "captchaQuota": 10,
-        "launchDate": "",
-        "maxFileSize": 15728640,
+        "captchaQuota": 10, /*Number of posts a user can make after solving
+                              captcha. The post made when solving captcha
+                              does NOT count. (So in this case we actually have
+                              11 posts per one captcha).*/
+        "launchDate": "", /*Site launch date in ISO date format.*/
+        "maxFileSize": 15728640, /*Maximum file size in bytes
+                                   (1 KB is 1024 bytes).*/
         "b": {
-            "captchaQuota": 0
+            "captchaQuota": 0 /*Overwrites global board settings.*/
         },
         "soc": {
-            "hidden": true,
-            "launchDate": ""
+            "hidden": true, /*The board will not appear in navigation bar,
+                              but will be accessible by URL.*/
+            "launchDate": "" /*This specific board launch date.*/
         },
         "int": {
-            "showWhois": true
+            "showWhois": true /*Information about poster location
+                                (country/city/flag) will be shown.*/
         },
         "rf": {
-            "postingEnabled": false
+            "postingEnabled": false /*Enable/disable posting on a board.*/
         },
         "3dpd": {
-            "maxFileCount": 3
+            "maxFileCount": 3 /*Maximum file count per post. Defaults to 1.*/
         },
         "echo": {
             "acceptedExternalBoardLinks": [
@@ -136,13 +142,13 @@ If you use IPv6, you should download an IPv6 version of IPInfoDB database, other
                 "https?://410chan.org/[a-z]+/res/\\d+\\.html",
                 "https://boards.4chan.org/[a-z]+/thread/\\d+/[a-zA-Z0-9\\-_]+",
                 "https?://2ch.hk/[a-z]+/res/\\d+\\.html"
-            ]
+            ] /*Accepted external thread links. Specific to /echo/ board.*/
         }
     },
     "captcha": {
         "google-recaptcha": {
-            "privateKey": "",
-            "publicKey": ""
+            "privateKey": "", /*Captcha private key*/
+            "publicKey": "" /*Captcha public key (will be available to users)*/
         },
         "google-recaptcha-v1": {
             "privateKey": "",
