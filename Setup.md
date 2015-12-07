@@ -110,6 +110,10 @@ If you use IPv6, you should download an IPv6 version of IPInfoDB database, other
         }
     },
     "board": {
+        "bumpLimit": 500, /*Number of posts after which a thread stops being
+                            bumped when new posts are added.*/
+        "postLimit": 1000, /*Maximum number of posts per one thread.*/
+        "captchaEnabled": true, /*Enable/disable captcha. Defaults to true.*/
         "captchaQuota": 10, /*Number of posts a user can make after solving
                               captcha. The post made when solving captcha
                               does NOT count. (So in this case we actually have
