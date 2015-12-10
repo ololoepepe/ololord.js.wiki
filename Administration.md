@@ -60,4 +60,46 @@ Overwriting site title example:
 
 # Commands
 
-# ```quit``` or ```q```
+## ```quit``` or ```q```
+
+Quit the application. ```process.exit(0);```
+
+## ```set <path> [value]```
+
+Set an option (```config.json```). If ```value``` is not specified, you will be prompted to enter it.
+
+Example: ```set system.workerCount 2```
+
+## ```get <path>```
+
+Print an option (```config.json```).
+
+Example: ```get system.workerCount``` Output: ```2```.
+
+## ```remove <path```
+
+Remove setting (```config.json```).
+
+## ```register-user```
+
+Register a user. You will be prompted to enter a password or a password SHA-1 hash (recognized automatically), access level and optionally a list of IP addresses (they are used to prevent performing delall on moderators/administrators). You will also be prompted to enter a list of boards on which a user will have the specified rights. This is not implemented yet, so just enter ```*```.
+
+## ```rerender-posts [board]```
+
+Closes all workers (existing connections are closed) and rerenders all posts. After that, regenerates the cache. Then opens workers for connections again. Useful when there have been changes in the parser and you want to update existing posts. If ```board``` is specified, only posts on this board will be rerendered.
+
+## ```stop```
+
+Closes all workers, preventing incoming connections. Existing connections are closed.
+
+## ```start```
+
+Opens workers for connections if closed.
+
+## ```regenerate```
+
+Closes all workers (existing connections are closed) and rerenders all posts. After that, regenerates the cache. Then opens workers for connections again. Useful when cache bugs are detected. It's easier to just restart the application, though.
+
+## ```rebuild-search-index```
+
+Rebuilds post search index. Useful if the index was corrupted due to editing DB manually, or some bug.
