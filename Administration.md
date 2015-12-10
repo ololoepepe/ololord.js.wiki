@@ -35,3 +35,25 @@ Place them into the ```public/css``` directory. Descriptive name of a stylesheet
 Place them into the ```public/templates``` and ```public/templates/partials``` directories if you want them to be available on the client side, or into the ```views``` and ```views/partials``` directories if you only want to use them on the server side.
 
 Templates and template partials must have the ```.jst``` file name extension.
+
+## Custom boards and captcha engines
+
+Place the files into the ```boards``` and ```captchas``` directories. Take a look at the ```boards/board.js``` and ```captchas/captcha.js``` files for information about boards and captcha engines interfaces.
+
+## Custom translations
+
+```translations/custom```
+
+For example: ```translations/custom/ru.json```
+
+Overwriting site title example:
+
+```
+{
+    "ololord.js": {
+        "pageTitle": {
+            "value": "AllChan — по-настоящему свободное общение. Почти"
+        }
+    }
+}
+```
