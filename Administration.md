@@ -1,5 +1,9 @@
 # Custom content
 
+## Git
+
+You are free to place your custom files anywhere it makes sense. For example, into the ```boards``` or ```public``` directories. The ```.gitignore``` rules are configured to ignore all custom files, so you will always be able to ```git pull``` the updates easily. The only exceptions are ```config.json``` and ```misc/bans.json``` files (and some other files, such as ```misc/rules/home/rules.txt```, but you may create ```misc/rules/home/rules.en.txt``` file to overcome this).
+
 ## Favicon
 
 Place files named ```favicon.ico``` and ```favicon_newmessage.ico``` into the ```public``` directory. ```favicon_newmessage.ico``` is used for blinking on new messages (the script changes ```favicon.ico``` and ```favicon_newmessage.ico``` twice a second).
@@ -25,3 +29,9 @@ Examples: ```public/img/404/RU.png```, ```public/img/GB.png```, ```public/img/de
 ## Custom stylesheets
 
 Place them into the ```public/css``` directory. Descriptive name of a stylesheet is extracted from the first comment at the top of the file. For example, for Photon style: ```/*Photon*/```.
+
+## Custom templates and template partials
+
+Place them into the ```public/templates``` and ```public/templates/partials``` directories if you want them to be available on the client side, or into the ```views``` and ```views/partials``` directories if you only want to use them on the server side.
+
+Templates and template partials must have the ```.jst``` file name extension.
