@@ -22,3 +22,6 @@ Just replace images in the ```public/img/flags``` directory.
 
 Examples: ```public/img/404/RU.png```, ```public/img/GB.png```, ```public/img/default.png```.
 
+## Custom stylesheets
+
+Place them into the ```public/css``` directory. Descriptive name of a stylesheet is extracted from the first comment at the top of the file. For example, for Photon style: ```/*Photon*/```.
