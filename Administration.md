@@ -42,7 +42,7 @@ Place the files into the ```boards``` and ```captchas``` directories. Take a loo
 
 ## Custom translations
 
-```translations/custom```
+Put them into ```translations/custom```.
 
 For example: ```translations/custom/ru.json```
 
