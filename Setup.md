@@ -205,4 +205,17 @@ chmod 777 /mnt/tmpfs
 mount -t tmpfs -o size=xxxM tmpfs /mnt/tmpfs
 ```
 
-Here ```xxx``` is the ramdisk size in megabytes. Approximately 2.5-3 KB per post (about 30-40 MB per one board with 200 threads (default limit), each haing 50 posts). In other words, for a small board with 1-2 posts/hour 300 MB will be pretty enough. For a large board with many boards and high posting speed you may need 4-8 GB ramdisk.
+Here ```xxx``` is the ramdisk size in megabytes.
+
+Now specify the path in ```config.json```:
+
+```
+    ...
+    "system": {
+        "tmpPath": "/mnt/ramdisk"
+    ....
+```
+
+You will need approximately 2.5-3 KB per post (or about 30-40 MB per one board with 200 threads (default limit), each haing 50 posts).
+
+For a small board with 1-2 posts/hour 300 MB will be pretty enough. For a large board with many boards and high posting speed you may need 4-8 GB ramdisk.
