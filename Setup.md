@@ -37,6 +37,8 @@ If you use IPv6, you should download an IPv6 version of IPInfoDB database, other
 
 # Configuration
 
+Create ```config.json``` or ```config-dev.json``` (the latter is used if ```--dev-mode``` command line option is passed). See ```config.json.example``` or ```config-dev.json.example``` for examples.
+
 ```
 {
     "system": {
