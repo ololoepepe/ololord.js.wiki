@@ -212,7 +212,7 @@ Now specify the path in ```config.json```:
 ```
     ...
     "system": {
-        "tmpPath": "/mnt/ramdisk"
+        "tmpPath": "/mnt/tmpfs"
     ....
 ```
 
