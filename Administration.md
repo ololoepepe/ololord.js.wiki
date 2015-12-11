@@ -1,8 +1,10 @@
 # Custom content
 
+See ```.example``` files in project subdirectories for configuration and custom content examples.
+
 ## Git
 
-You are free to place your custom files anywhere it makes sense. For example, into the ```boards``` or ```public``` directories. The ```.gitignore``` rules are configured to ignore all custom files, so you will always be able to ```git pull``` the updates easily. The only exceptions are ```config.json``` and ```misc/bans.json``` files (and some other files, such as ```misc/rules/home/rules.txt```, but you may create ```misc/rules/home/rules.en.txt``` file to overcome this).
+You are free to place your custom files anywhere it makes sense. For example, into the ```boards``` or ```public``` directories. The ```.gitignore``` rules are configured to ignore all custom files, so you will always be able to ```git pull``` the updates easily.
 
 ## Favicon
 
@@ -29,6 +31,24 @@ Examples: ```public/img/404/RU.png```, ```public/img/GB.png```, ```public/img/de
 ## Custom stylesheets
 
 Place them into the ```public/css``` directory. Descriptive name of a stylesheet is extracted from the first comment at the top of the file. For example, for Photon style: ```/*Photon*/```.
+
+## Home page content
+
+Create ```public/templates/custom-home.jst```. It will be rendered as any other doT.js templates. See ```public/templates/custom-home.jst.example``` for example.
+
+## Custom header/footer
+
+Create ```public/templates/custom-header.jst``` or ```public/templates/custom-footer.jst```. They will be rendered as any other doT.js templates. See ```public/templates/custom-header.jst.example``` and ```public/templates/custom-footer.jst.example``` for examples.
+
+## F.A.Q. page content
+
+Create ```public/templates/custom-faq.jst```. It will be rendered as any other doT.js templates. See ```public/templates/custom-faq.jst.example``` for example.
+
+## Custom post form rules
+
+Create ```misc/rules/rules.txt``` and/or ```misc/rules/rules.<boardName>.txt```. They will be rendered as HTML. See ```misc/rules/rules.txt.example``` and ```misc/rules/rules.b.txt.example``` for examples.
+
+**Note:** use ```#include all``` to include all rules from ```misc/rules/rules.txt``` into ```misc/rules/rules.<boardName>.txt``` and ```#include N``` (where N is a rule sequence number) to include a specific rule.
 
 ## Custom templates and template partials
 
@@ -57,6 +77,10 @@ Overwriting site title example:
     }
 }
 ```
+
+## Permanent bans
+
+Create ```misc/bans.json```. See ```misc/bans.json.example``` for example.
 
 # Commands
 
