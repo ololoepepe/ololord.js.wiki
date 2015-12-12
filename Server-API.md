@@ -210,7 +210,11 @@ Description of a specific board.
             ...
         ],
         "bumpLimit": 500,
-        "postLimit": 1000
+        "postLimit": 1000,
+        "bannerFileNames": [
+            "1.gif",
+            "2.gif"
+        ]
     }
 }
 ```
