@@ -91,10 +91,18 @@ Base site information: date format, supported captcha engines, etc.
         "locale": "ru",
         "dateFormat": "DD/MM/YYYY ddd HH:mm:ss",
         "timeOffset": 180,
-        "youtubeApiKey": "key"
+        "youtubeApiKey": "key",
+        "vkontakte": {
+            "integrationEnabled": true,
+            "appId": "YOUR_APP_ID"
+        },
+        "twitter": {
+            "integrationEnabled": true
+        }
     },
     "user": {
-        "ip": "your ip",
+        "ip": "YOUR_IP",
+        "hashpass": "YOUR_HASHPASS",
         "level": "ADMIN",
         "loggedIn": true
     },
@@ -120,6 +128,7 @@ Base site information: date format, supported captcha engines, etc.
         },
         ...
     ],
+    "maxSearchQueryLength": 100,
     "markupModes": [
         {
             "name": "NONE",
@@ -194,7 +203,9 @@ Description of a specific board.
             {
                 "id": "google-recaptcha",
                 "title": "Google reCAPTCHA",
-                "publicKey": "key"
+                "publicKey": "key",
+                "scriptSource": "https://www.google.com/recaptcha/api.js",
+                "widgetTemplate": "googleRecaptchaWidget"
             },
             ...
         ],
