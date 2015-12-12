@@ -342,7 +342,6 @@ An object representing the post.
     "name": null,
     "number": 4,
     "options": {
-        "draft": false,
         "rawHtml": false,
         "showTripcode": false,
         "signAsOp": false
@@ -371,8 +370,6 @@ An object representing the post.
     ],
     "rawSubject": null,
     "isOp": true,
-    "ownIp": false,
-    "ownHashpass": false,
     "opIp": true
 }
 ```
