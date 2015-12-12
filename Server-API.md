@@ -22,6 +22,7 @@
  + [[Get ban information for a specific user|Server API#get ban information for a specific user]]
  + [[Get private chat messages|Server API#get private chat messages]]
  + [[Get headers for URL|Server API#get headers for url]]
+ + [[Get user IP address|Server API#get user ip address]]
 * [[Pages and threads|Server API#pages and threads]]
  + [[Get JSON representation of a page|Server API#get json representation of a page]]
  + [[Get JSON representation of a thread|Server API#get json representation of a thread]]
@@ -29,6 +30,7 @@
 * [[POST requests|Server API#post requests]]
  + [[Create thread|Server API#create thread]]
  + [[Create post|Server API#create post]]
+ + [[Markup text|Server API#markup text]]
  + [[Edit post|Server API#edit post]]
  + [[Add files|Server API#add files]]
  + [[Edit audio tags|Server API#edit audio tags]]
@@ -703,6 +705,33 @@ An object map of header names and values retrieved with a HEAD request to the sp
 
 On any error, an error object is returned. See [[Error object|Server API#error object]] for details.
 
+## Get user IP address
+
+**For moderators and administrators only.**
+
+### Request
+
+```
+/api/userIp?boardName=<bn>&postNumber=<pn>
+```
+
+### Result
+
+An object containing the user's IP address in IPv6 form and possibly the user's IP address in IPv4 form (if convertable).
+
+### Result example
+
+```
+{
+    "ip": "::c0a8:2",
+    "ipv4": "192.168.0.2"
+}
+```
+
+### Error
+
+On any error, an error object is returned. See [[Error object|Server API#error object]] for details.
+
 ## Get private chat messages
 
 ### Request
@@ -963,6 +992,64 @@ Creates a new post in the specified thread on the specified board.
 ### Result
 
 Returns an object with short post description (```boardName``` and ```postNumber``` fields).
+
+### Error
+
+On any error returns an error object See [[Error object|Server API#error object]] for details.
+
+## Markup text
+
+### Request
+
+```
+/action/markupText
+```
+
+### Fields
+
+#### boardName
+
+Name of the board to create post on.
+
+#### email
+
+Poster e-mail. Optional.
+
+#### name
+
+Poster name. Optional.
+
+#### subject
+
+Thread subject. Optional.
+
+#### text
+
+Post text.
+
+#### raw
+
+Value: ```true```|```false```. Optional. Defaults to ```false```. If ```true```, the post text will be treated as raw HTML. Ignored for users with access level lower than ```ADMIN```.
+
+#### signAsOp
+
+Value: ```true```|```false```. Optional. Defaults to ```false```. If ```true```, the ```[OP]``` sign will be added to the first thread post.
+
+#### tripcode
+
+Value: ```true```|```false```. Optional. Defaults to ```false```. If ```true``` and the ```hashpass``` cookie is not empty, the tripcode will be added to the post.
+
+#### markupMode
+
+Value: ```NONE```|```EXTENDED_WAKABA_MARK```|```BB_CODE```|```EXTENDED_WAKABA_MARK,BB_CODE```. Optional. Defaults to ```NONE```. The post text will be rendered using the specified markup mode.
+
+### Effect
+
+Applies markup to the text and name/e-mail/etc. Returns parsed post draft for further usage.
+
+### Result
+
+Returns an object representing the parsed post draft.
 
 ### Error
 
