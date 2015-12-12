@@ -532,7 +532,7 @@ Last post number on the specified board.
 ### Result example
 
 ```
-1573
+{ lastPostNumber: 1573 }
 ```
 
 ### Error
@@ -577,7 +577,7 @@ Last post number in the specified thread.
 ### Result example
 
 ```
-1573
+{ lastPostNumber: 1573 }
 ```
 
 ### Error
@@ -622,7 +622,7 @@ Captcha quota (number of posts a user may submit without solving a captcha) for 
 ## Result example
 
 ```
-3
+{ quota: 3 }
 ```
 
 ### Error
@@ -771,19 +771,9 @@ JSON representation of a page.
         ...
     ],
     "pageCount": 1,
+    "currentPage": 0,
     "lastPostNumber": 60,
-    "title": "/int/ernational",
-    "includeBoardScripts": true,
-    "board": {board},
-    "extraScripts": [],
-    "postformRules": [
-        "Some rule.",
-        "another rule",
-        ...
-    ],
-    "user": {
-        "captchaQuota": 3
-    },
+    "postingSpeed": "2.6 post(s) per hour."
 }
 ```
 
@@ -825,10 +815,7 @@ JSON representation of a thread.
             ...
         ]
     },
-    "lastPostNumber": 60,
-    "title": "/int/ernational",
-    "includeBoardScripts": true,
-    "includeThreadScripts": true
+    "lastPostNumber": 60
 }
 ```
 
@@ -858,8 +845,8 @@ JSON representation of a board catalog.
         {thread},
         ...
     ],
-    "board": {board},
-    "sortMode": "date"
+    "lastPostNumber": 65,
+    "postingSpeed": "2.6 post(s) per hour."
 }
 ```
 
@@ -927,10 +914,6 @@ Value: ```true```|```false```. Optional. Defaults to ```false```. If ```true```,
 
 Value: ```true```|```false```. Optional. Defaults to ```false```. If ```true``` and the ```hashpass``` cookie is not empty, the tripcode will be added to the post.
 
-#### draft
-
-Value: ```true```|```false```. Optional. Defaults to ```false```. If ```true``` and hashpass is not empty, the thread will be marked as a draft. Drafts may be edited until the ```draft``` mark is removed. Drafts ar only vidible to it's author and users with access level ```MODER`` or higher.
-
 #### password
 
 Password, which may be used to delete the thread later. Optional.
@@ -986,6 +969,8 @@ Returns an object with short post description (```boardName``` and ```postNumber
 On any error returns an error object See [[Error object|Server API#error object]] for details.
 
 ## Edit post
+
+**For moderators and administrators only.**
 
 ```
 /action/editPost
@@ -1254,7 +1239,7 @@ Ban level on the corresponding board. Value: ```NONE```|```READ_ONLY```|```NO_AC
 
 #### banExpires_\<bn\>
 
-Time (in ```DD.MM.YYYY:HH``` format) when the ban expires. Optional
+Time (in ```YYYY/MM/DD HH:mm``` format) when the ban expires. Optional
 
 #### banReason_\<bn\>
 
