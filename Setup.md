@@ -64,6 +64,9 @@ Create ```config.json``` or ```config-dev.json``` (the latter is used if ```--de
                                    Example: 123.45.57.89:8080.*/
         "fileDownloadProxyAuth": "", /*Proxy user/password.
                                       Example: user:password.*/
+        "searchLimit": 100, /*Maximum number of posts returned for a search
+                              query. Used to prevent attacks using
+                              highly resource-consuming search system.*/
         "tmpPath": "" /*Path to temporary files (HTML/JSON cache and uploads).
                         By default it is the ./tmp subdirectory.*/
     },
