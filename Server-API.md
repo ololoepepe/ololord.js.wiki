@@ -43,6 +43,7 @@
  + [[Set thread closed|Server API#set thread closed]]
  + [[Send private chat message|Server API#send private chat message]]
  + [[Delete private chat messages|Server API#delete private chat messages]]
+ + [[Search for a post|Server API#search for a post]]
 * [[Captcha engines|Server API#captcha engines]]
  + [[Google reCAPTCHA|Server API#google recaptcha]]
  + [[Google reCAPTCHA v1 (old)|Server API#google recaptcha v1 old]]
@@ -1501,6 +1502,60 @@ Detaches the the chat identified by ```boardName``` and ```postNumber``` from th
 ### Result
 
 Returns an empty object.
+
+### Error
+
+On any error returns an error object. See [[Error object|Server API#error object]] for details.
+
+
+
+
+## Search for a post
+
+```
+/action/search
+```
+
+### Fields
+
+#### query
+
+Search query.
+
+* ```+word``` -- post must contain the word
+* ```-word``` -- post must NOT contain the word
+* ```word``` -- post may contain the word
+* ```"two words"``` -- phrase treated as an integral word
+
+#### boardName
+
+Name of the board where to search for posts. Use ```*``` to search on all boards.
+
+### Effect
+
+Searches for posts with the text/subject satisfying the search query.
+
+### Result
+
+Returns an object containing found posts. Queried words are highlighted.
+
+### Result exmaple
+
+```
+{
+    "searchQuery": "jopa",
+    "searchBoard":"",
+    "searchResults": [
+        {
+            "boardName": "b",
+            "postNumber": 31194,
+            "threadNumber": 7770,
+            "subject": "root",
+            "text": "ome text <b><font color=\"red\">jopa</font></b> more text"
+        }
+    ]
+}
+```
 
 ### Error
 
