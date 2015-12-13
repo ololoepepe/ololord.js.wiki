@@ -43,7 +43,7 @@
  + [[Set thread closed|Server API#set thread closed]]
  + [[Send private chat message|Server API#send private chat message]]
  + [[Delete private chat messages|Server API#delete private chat messages]]
- + [[Search for a post|Server API#search for a post]]
+ + [[Search for posts|Server API#search for posts]]
 * [[Captcha engines|Server API#captcha engines]]
  + [[Google reCAPTCHA|Server API#google recaptcha]]
  + [[Google reCAPTCHA v1 (old)|Server API#google recaptcha v1 old]]
@@ -1507,10 +1507,7 @@ Returns an empty object.
 
 On any error returns an error object. See [[Error object|Server API#error object]] for details.
 
-
-
-
-## Search for a post
+## Search for posts
 
 ```
 /action/search
@@ -1522,10 +1519,10 @@ On any error returns an error object. See [[Error object|Server API#error object
 
 Search query.
 
-* ```+word``` -- post must contain the word
-* ```-word``` -- post must NOT contain the word
-* ```word``` -- post may contain the word
-* ```"two words"``` -- phrase treated as an integral word
+* ```+word``` — post must contain the word
+* ```-word``` — post must NOT contain the word
+* ```word``` — post may contain the word
+* ```"two words"``` — phrase treated as an integral word
 
 #### boardName
 
