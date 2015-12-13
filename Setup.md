@@ -108,6 +108,7 @@ Create ```config.json``` or ```config-dev.json``` (the latter is used if ```--de
         "timeOffset": 0, /*Server GMT time offset.*/
         "tripcodeSalt": "ololo", /*Salt added to user hashpass when generating
                                    tripcodes. Change this to some secret string.*/
+        "maxSearchQueryLength": 50, /*Maximum allowed search query length.*/
         "vkontakte": {
             "integrationEnabled": false, /*Enables Vkontakte
                                            (Russian social network) integration.
