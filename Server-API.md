@@ -1540,15 +1540,15 @@ Returns an object containing found posts. Queried words are highlighted.
 
 ```
 {
-    "searchQuery": "jopa",
-    "searchBoard":"",
+    "searchQuery": "word",
+    "searchBoard": "b",
     "searchResults": [
         {
             "boardName": "b",
             "postNumber": 31194,
             "threadNumber": 7770,
             "subject": "root",
-            "text": "ome text <b><font color=\"red\">jopa</font></b> more text"
+            "text": "ome text <b><font color=\"red\">word</font></b> more text"
         }
     ]
 }
