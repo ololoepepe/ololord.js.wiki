@@ -23,7 +23,7 @@ First you have to install ```redis``` version 2.3.0 (and not higher). ```then-re
 
 # Patching
 
-## The problem
+## The problems
 
 1. When a form is parsed with ```formidable```, multiple files with the same field name are parsed, but only one of them is finally available. So the saved file may not be deleted and pollutes temporary directory.
 2. ```ddos``` module relies on ```req.connection.remoteAddress```, but we must rely on ```req.ip``` (processed by ololord.js ```ip-fix.js``` middleware).
