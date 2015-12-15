@@ -713,7 +713,7 @@ On any error, an error object is returned. See [[Error object|Server API#error o
 ### Request
 
 ```
-/api/userIp?boardName=<bn>&postNumber=<pn>
+/api/userIp.json?boardName=<bn>&postNumber=<pn>
 ```
 
 ### Result
@@ -738,7 +738,7 @@ On any error, an error object is returned. See [[Error object|Server API#error o
 ### Request
 
 ```
-/api/chatMessages[?lastRequestDate=<date>]
+/api/chatMessages.json[?lastRequestDate=<date>]
 ```
 
 ### Result
