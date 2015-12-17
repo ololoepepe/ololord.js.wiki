@@ -49,16 +49,27 @@ Create ```config.json``` or ```config-dev.json``` (the latter is used if ```--de
     "system": {
         "workerCount": 1, /*Number of worker processes.
                             Defaults to CPU core count.*/
-        "middlewareLog": {
-            "before": "", /*Possible values: "none" (do not log),
-                            "request" (log requests that passed middlewares),
-                            "middleware" (log before normal middlewares),
-                            "static" (log before serving static files),
-                            "all" (log before any middleware).
-                            Defaults to "none".*/
-            "verbosity": "ip" /*Possible values: "none" (do not log),
-                         "ip" (IP only), "path" (IP+path), "all" (IP+path+query).
-                         Defaults to "ip".*/
+        "log": {
+            "targets": [ /*Log targets. Possible values: "console", "file".
+                           Defaults to ["console", "file"].*/
+                "console",
+                "file"
+            ],
+            "maxSize": 1048576, /*Maximum log file size. When exceeding the size,
+                                  the file is backed up and a new one is created.
+                                  Defaults to 1 MB (1048576 bytes)*/
+            "backups": 100, /*Maximum number of backed up log files. Defaults to 100.*/
+            "middleware": {
+                "before": "", /*Possible values: "none" (do not log),
+                                "request" (log requests that passed middlewares),
+                                "middleware" (log before normal middlewares),
+                                "static" (log before serving static files),
+                                "all" (log before any middleware).
+                                Defaults to "none".*/
+                "verbosity": "ip" /*Possible values: "none" (do not log),
+                                    "ip" (IP only), "path" (IP+path), "all" (IP+path+query).
+                                    Defaults to "ip".*/
+            }
         },
         "fileDownloadProxy": "", /*Proxy used to download files attached by link.
                                    Example: 123.45.57.89:8080.*/
