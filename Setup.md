@@ -58,7 +58,8 @@ Create ```config.json``` or ```config-dev.json``` (the latter is used if ```--de
             "maxSize": 1048576, /*Maximum log file size. When exceeding the size,
                                   the file is backed up and a new one is created.
                                   Defaults to 1 MB (1048576 bytes)*/
-            "backups": 100, /*Maximum number of backed up log files. Defaults to 100.*/
+            "backups": 100, /*Maximum number of backed up log files.
+                              Defaults to 100.*/
             "middleware": {
                 "before": "", /*Possible values: "none" (do not log),
                                 "request" (log requests that passed middlewares),
@@ -67,7 +68,8 @@ Create ```config.json``` or ```config-dev.json``` (the latter is used if ```--de
                                 "all" (log before any middleware).
                                 Defaults to "none".*/
                 "verbosity": "ip" /*Possible values: "none" (do not log),
-                                    "ip" (IP only), "path" (IP+path), "all" (IP+path+query).
+                                    "ip" (IP only), "path" (IP+path),
+                                    "all" (IP+path+query).
                                     Defaults to "ip".*/
             }
         },
