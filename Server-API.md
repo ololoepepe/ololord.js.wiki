@@ -12,8 +12,6 @@
  + [[Get specific post|Server API#get specific post]]
  + [[Get thread information|Server API#get thread information]]
  + [[Get specific file information|Server API#get specific file information]]
- + [[Get last posts in a specific thread|Server API#get last posts in a specific thread]] **deprecated**
- + [[Get last posts in multiple threads|Server API#get last posts in multiple threads]] **deprecated**
  + [[Get last post number on a specific board|Server API#get last post number on a specific board]]
  + [[Get last post numbers on multiple boards|Server API#get last post numbers on multiple boards]]
  + [[Get last post number in a specific thread|Server API#get last post number in a specific thread]]
@@ -381,7 +379,7 @@ An object representing the post.
 
 ### Error
 
-On any error (invalid board name or post number), null is returned. On an internal error, an error object is returned. See [[Error object|Server API#error object]] for details.
+On any error (invalid board name or post number, or an internal error), an error object is returned. See [[Error object|Server API#error object]] for details.
 
 ## Get thread information
 
@@ -463,57 +461,6 @@ Information about the file.
     "name": "1445875397118s.png"
     }
 }
-```
-
-### Error
-
-On any error, an error object is returned. See [[Error object|Server API#error object]] for details.
-
-## Get last posts in a specific thread **deprecated**
-
-### Request
-
-```
-/api/lastPosts.json?boardName=<bn>&threadNumber=<tn>[&lastPostNumber=<pn>]
-```
-
-### Result
-
-Last posts in the thread, begginning from the post next to the post with number ```<pn>```. If ```<pn>``` is not specified, returns all posts in the thread.
-
-### Result example
-
-```
-[
-    {post},
-    ...
-]
-```
-
-### Error
-
-On any error, an error object is returned. See [[Error object|Server API#error object]] for details.
-
-## Get last posts in multiple threads
-
-```
-/api/lastPosts.json?threads=<bn1>:<tn1>[:<pn1>][&threads=<bn2>:<tn2>[:<pn2>][...]]
-```
-
-### Result
-
-Array of last posts in each of the specified threads, begginning from the post next to the post with number ```<pn>```. If ```<pn>``` is not specified, returns all posts in the thread.
-
-### Result example
-
-```
-[
-    [
-        {post},
-        ...
-    ],
-    ...
-]
 ```
 
 ### Error
