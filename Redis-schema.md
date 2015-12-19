@@ -12,7 +12,7 @@
 * ```HASH-M``` — multi-hash (using multiple keys)
 * ```ZSET-M``` — ordered multi-set (using multiple keys)
 
-**Note:** Refer to (http://redis.io/topics/data-types)
+**Note:** Refer to http://redis.io/topics/data-types
 
 # Schema
 
