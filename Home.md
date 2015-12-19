@@ -7,3 +7,4 @@ An imageboard engine in JavaScript to rule them all.
 * [[Setup|Setup]]
 * [[Administration|Administration]]
 * [[Server API|Server API]]
+* [[Redis schema|Redis schema]]
