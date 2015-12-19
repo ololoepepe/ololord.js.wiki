@@ -1,5 +1,5 @@
 | Key name                      | Value key | Value value   | Type      |
-| ----------------------------- | ------------------------- | --------- |
+| ----------------------------- | ----------|-------------- | --------- |
 | postCounters                  | bn        | pn            | HASH      |
 | threads:<bn>                  | tn        | JSON(...)     | HASH-M    |
 | archivedThreads:<bn>          | tn        | JSON(...)     | HASH-M    |
