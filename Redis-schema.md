@@ -7,10 +7,10 @@
 
 # Value types
 
-+ ```ZSET``` — ordered set
-+ ```SET-M``` — multi-set (using multiple keys)
-+ ```HASH-M``` — multi-hash (using multiple keys)
-+ ```ZSET-M``` — ordered multi-set (using multiple keys)
+* ```ZSET``` — ordered set
+* ```SET-M``` — multi-set (using multiple keys)
+* ```HASH-M``` — multi-hash (using multiple keys)
+* ```ZSET-M``` — ordered multi-set (using multiple keys)
 
 # Schema
 
