@@ -1,6 +1,6 @@
 | Key name                      | Value structure           | Type      |
 | ----------------------------- | ------------------------- | --------- |
-| postCounters                  | {<bn>       -> <pn>}      | HASH      |
+| postCounters                  | {\<bn\>       -> <pn>}      | HASH      |
 | threads:<bn>                  | {<tn>       -> JSON(...)} | HASH-M    |
 | archivedThreads:<bn>          | {<tn>       -> JSON(...)} | HASH-M    |
 | threadUpdateTimes:<bn>        | {<tn>       -> <time>}    | HASH-M    |
