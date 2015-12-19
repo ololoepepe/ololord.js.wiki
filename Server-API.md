@@ -12,6 +12,7 @@
  + [[Get specific post|Server API#get specific post]]
  + [[Get thread information|Server API#get thread information]]
  + [[Get specific file information|Server API#get specific file information]]
+ + [[Check file existence|Server API#check file existence]]
  + [[Get last post number on a specific board|Server API#get last post number on a specific board]]
  + [[Get last post numbers on multiple boards|Server API#get last post numbers on multiple boards]]
  + [[Get last post number in a specific thread|Server API#get last post number in a specific thread]]
@@ -461,6 +462,36 @@ Information about the file.
     "name": "1445875397118s.png"
     }
 }
+```
+
+### Error
+
+On any error, an error object is returned. See [[Error object|Server API#error object]] for details.
+
+## Check file existence
+
+Get information about existence of a file specified by file name or file hash.
+
+### Request
+
+```
+/api/fileExistence.json?fileName=<fn>
+```
+
+or
+
+```
+/api/fileExistence.json?fileHash=<hash>
+```
+
+### Result
+
+A boolean value. If the file exists, ```true``` is returned. Otherwise, ```false``` is returned.
+
+### Result example
+
+```
+true
 ```
 
 ### Error
