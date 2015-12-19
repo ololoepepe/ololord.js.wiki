@@ -4,8 +4,8 @@
 | threads:<bn>                  | tn        | JSON(...)     | HASH-M    |
 | archivedThreads:<bn>          | tn        | JSON(...)     | HASH-M    |
 | threadUpdateTimes:<bn>        | tn        | time          | HASH-M    |
-| threadPostNumbers:<bn>:<tn>   | pn        |               | SET-M     |
-| threadsPlannedForDeletion     | bn:tn     |               | SET       |
+| threadPostNumbers:<bn>:<tn>   | pn                        | SET-M     |
+| threadsPlannedForDeletion     | bn:tn                     | SET       |
 | posts                         | bn:pn     | JSON(...)     | HASH      |
 | referencedPosts:<bn>:<pn>     | bn:pn     | JSON(...)     | HASH-M    |
 | referringPosts:<bn>:<pn>      | bn:pn     | JSON(...)     | HASH-M    |
