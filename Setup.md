@@ -99,7 +99,9 @@ Create ```config.json``` or ```config-dev.json``` (the latter is used if ```--de
             "rules": [
                 {
                     "regexp": "^/api.*", /*Regular-expression-based rule.*/
-                    "maxWeight": 4 /*Maximum allowed weight for this path.*/
+                    "maxWeight": 6, /*Maximum allowed weight for this path.*/
+                    "queueSize": 4 /*Up to 4 requests will be added to the
+                                     request queue.*/
                 },
                 {
                     "string": "/action/search", /*String-based rule
