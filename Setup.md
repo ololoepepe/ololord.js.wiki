@@ -94,14 +94,16 @@ Create ```config.json``` or ```config-dev.json``` (the latter is used if ```--de
             "errorCode": 429, /*Error code set when DDoS is recognized.*/
             "weight": 1, /*Default request weight.*/
             "maxWeight": 10, /*Maximum allowed request weight.*/
-            "checkInterval": 1000, /*Interval of checking weights (in milliseconds).*/
+            "checkInterval": 1000, /*Interval of checking weights
+                                     (in milliseconds).*/
             "rules": [
                 {
                     "regexp": "^/api.*", /*Regular-expression-based rule.*/
                     "maxWeight": 4 /*Maximum allowed weight for this path.*/
                 },
                 {
-                    "string": "/action/search", /*String-based rule (exact match).*/
+                    "string": "/action/search", /*String-based rule
+                                                  (exact match).*/
                     "maxWeight": 1
                 },
                 {
