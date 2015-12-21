@@ -26,7 +26,6 @@ First you have to install ```redis``` version 2.3.0 (and not higher). ```then-re
 ## The problems
 
 1. When a form is parsed with ```formidable```, multiple files with the same field name are parsed, but only one of them is finally available. So the saved file may not be deleted and pollutes temporary directory.
-2. ```ddos``` module relies on ```req.connection.remoteAddress```, but we must rely on ```req.ip``` (processed by ololord.js ```ip-fix.js``` middleware).
 
 ## The solution
 
@@ -85,17 +84,31 @@ Create ```config.json``` or ```config-dev.json``` (the latter is used if ```--de
     },
     "server": {
         "port": 8080, /*The port to listen to.*/
-        "ddosProtection": {
+        "ddosProtection": { /*See: https://www.npmjs.com/package/ddos-express*/
             "enabled": true, /*Enable/disable simple DDoS protection.
                                By default it is enabled.*/
             "static": false, /*Protect static files against DDoS.
                                Disabled by default.*/
-            "errorMessage": "Not so fast!", /*Error message returned when
-                                              DDoS is recognized. May be HTML.*/
-            "burst": 6, /*Refer to https://www.npmjs.com/package/ddos
-                          (maybe I will forl it and make more cute later).*/
-            "maxExpiry": 60,
-            "checkInterval": 1
+            "errorData": "Not so fast!", /*Error message returned when
+                                           DDoS is recognized. May be HTML.*/
+            "errorCode": 429, /*Error code set when DDoS is recognized.*/
+            "weight": 1, /*Default request weight.*/
+            "maxWeight": 10, /*Maximum allowed request weight.*/
+            "checkInterval": 1000, /*Interval of checking weights (in milliseconds).*/
+            "rules": [
+                {
+                    "regexp": "^/api.*", /*Regular-expression-based rule.*/
+                    "maxWeight": 4 /*Maximum allowed weight for this path.*/
+                },
+                {
+                    "string": "/action/search", /*String-based rule (exact match).*/
+                    "maxWeight": 1
+                },
+                {
+                    "regexp": ".*",
+                    "maxWeight": 16
+                }
+            ]
         },
         "rss": {
             "enabled": true, /*Enable RSS feed generation.
