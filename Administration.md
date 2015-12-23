@@ -47,7 +47,7 @@ To modifiy existing styles without modifying the stylesheets, just insert your c
 
 Create ```public/templates/custom-home.jst```. It will be rendered as any other doT.js templates. See ```public/templates/custom-home.jst.example``` for example.
 
-***Note:** all templates must have only one root element. Just wrap everything in a ```div```/```span```.
+**Note:** all templates must have only one root element. Just wrap everything in a ```div```/```span```.
 
 ## Custom header/footer
 
