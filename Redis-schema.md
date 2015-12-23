@@ -30,8 +30,7 @@
 | postFileInfoNames:bn:pn   |           | fn            | SET-M     |
 | postExtraData             | bn:pn     | JSON          | HASH      |
 | fileInfos                 | fn        | JSON(...)     | HASH      |
-| fileHashes                | hash      | JSON(...)     | HASH      |
-| fileHashesExtra           |           | JSON(...)     | SET-M     |
+| fileHashes:hash           |           | JSON(...)     | SET-M     |
 | postSearchIndex:token     |           | JSON(...)     | SET-M     |
 | voteUsers:pn              |           | IP            | SET-M     |
 | voteVariantUsers:pn:id    |           | IP            | SET-M     |
