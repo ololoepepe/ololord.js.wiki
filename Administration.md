@@ -30,11 +30,24 @@ Examples: ```public/img/404/RU.png```, ```public/img/GB.png```, ```public/img/de
 
 ## Custom stylesheets
 
-Place them into the ```public/css``` directory. Descriptive name of a stylesheet is extracted from the first comment at the top of the file. For example, for Photon style: ```/*Photon*/```.
+Place them into the ```public/css``` directory. Descriptive name of a stylesheet is extracted from the first comment at the top of the file. For example, for Photon style: ```/*Photon*/```. Place the corresponding jQuery UI stylesheets into the ```public/css/3rdparty/jquery-ui``` directory.
+
+To modifiy existing styles without modifying the stylesheets, just insert your custom stylesheet into the page. For example, in ```custom-header.jst``` (see below):
+
+```
+<div style="display: none">
+    <script type="text/javascript">
+        lord.createStylesheetLink("custom/my-style-{{=it.settings.style}}.css", true);
+        //true indicates to prepend the path with common prefix (site.pathPrefix)
+    </script>
+</div>
+```
 
 ## Home page content
 
 Create ```public/templates/custom-home.jst```. It will be rendered as any other doT.js templates. See ```public/templates/custom-home.jst.example``` for example.
+
+***Note:** all templates must have only one root element. Just wrap everything in a ```div```/```span```.
 
 ## Custom header/footer
 
