@@ -40,6 +40,7 @@
  + [[Delall|Server API#delall]]
  + [[Set thread fixed|Server API#set thread fixed]]
  + [[Set thread closed|Server API#set thread closed]]
+ + [[Set thread unbumpable|Server API#set thread unbumpable]]
  + [[Send private chat message|Server API#send private chat message]]
  + [[Delete private chat messages|Server API#delete private chat messages]]
  + [[Search for posts|Server API#search for posts]]
@@ -1359,7 +1360,7 @@ On any error returns an error object. See [[Error object|Server API#error object
 
 ## Set thread fixed
 
-**Note:** a user must have access level ```MODER``` or higher to move a thread.
+**Note:** a user must have access level ```MODER``` or higher to make a thread fixed/not fixed.
 
 ```
 /action/setThreadFixed
@@ -1393,7 +1394,7 @@ On any error returns an error object. See [[Error object|Server API#error object
 
 ## Set thread closed
 
-**Note:** a user must have access level ```MODER``` or higher to move a thread.
+**Note:** a user must have access level ```MODER``` or higher to make a thread closed/opened.
 
 ```
 /action/setThreadClosed
@@ -1416,6 +1417,40 @@ Determines if a thread should be marked as closed or not. Values: ```true```|```
 ### Effect
 
 Marks the target thread as closed or not opened.
+
+### Result
+
+Returns an object with short thread description (```boardName``` and ```threadNumber``` fields).
+
+### Error
+
+On any error returns an error object. See [[Error object|Server API#error object]] for details.
+
+## Set thread unbumpable
+
+**Note:** a user must have access level ```MODER``` or higher to make a thread unbumpable.
+
+```
+/action/setThreadUnbumpable
+```
+
+### Fields
+
+#### boardName
+
+Name of the board of the target thread.
+
+#### threadNumber
+
+Numbr of the target thread.
+
+#### unbumpable
+
+Determines if a thread should be marked as unbumpable. Values: ```true```|```false``` (strings, not booleans, because HTTP POST does not support booleans).
+
+### Effect
+
+Marks the target thread as unbumpable or bumpable. Unbumpable threads are not bumped on new posts.
 
 ### Result
 
