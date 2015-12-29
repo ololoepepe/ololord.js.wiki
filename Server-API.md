@@ -345,7 +345,6 @@ An object representing the post.
     "name": null,
     "number": 4,
     "options": {
-        "rawHtml": false,
         "showTripcode": false,
         "signAsOp": false
     },
@@ -911,10 +910,6 @@ Thread subject. Optional.
 
 Post text. Optional if one or more files are attached (including file hashes and file URLs).
 
-#### raw
-
-Value: ```true```|```false```. Optional. Defaults to ```false```. If ```true```, the post text will be treated as raw HTML. Ignored for users with access level lower than ```ADMIN```.
-
 #### signAsOp
 
 Value: ```true```|```false```. Optional. Defaults to ```false```. If ```true```, the ```[OP]``` sign will be added to the first thread post.
@@ -1006,10 +1001,6 @@ Thread subject. Optional.
 #### text
 
 Post text.
-
-#### raw
-
-Value: ```true```|```false```. Optional. Defaults to ```false```. If ```true```, the post text will be treated as raw HTML. Ignored for users with access level lower than ```ADMIN```.
 
 #### signAsOp
 
