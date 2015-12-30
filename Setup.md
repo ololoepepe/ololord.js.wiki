@@ -7,7 +7,7 @@
 * sqlite3 (including the dev libs).
 * ImageMagick.
 * file (should support video/webm MIME-type).
-* ffmpeg (with support of mp3, ogg, webm and png). Please, refer to [this article](http://habrahabr.ru/post/132495/) for example of how to build ffmpeg with all required formats support (don't be confused by the language, just execute the commands).
+* ffmpeg (with support of mp3, ogg, webm and png). Please, refer to [this article](http://habrahabr.ru/post/132495/) for example of how to build ffmpeg with all required formats support (don't be confused by the language, just execute the commands). [Another one](https://trac.ffmpeg.org/wiki/CompilationGuide/Centos) (in English).
 
 # Node.js packages
 
