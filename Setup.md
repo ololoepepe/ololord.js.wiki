@@ -41,7 +41,14 @@ If you use IPv6, you should download an IPv6 version of IPInfoDB database, other
 
 # Configuration
 
-Create ```config.json```. You may also create another configuration files (```config.json``` and ```config-dev.json``` are git-ignored) and specify them as command line parameters: ```./app.js ./config-dev.json```, or ```./app.js /absolute/path/to/your-config.json```.
+Create ```config.json```. You may also create another configuration files (```config.json``` and ```config-dev.json``` are git-ignored) and specify them as command line parameters:
+```
+./app.js ./config-dev.json
+```
+or 
+```
+./app.js /absolute/path/to/your-config.json
+```
 See ```config.json.example``` or ```config-dev.json.example``` for examples.
 
 ```
