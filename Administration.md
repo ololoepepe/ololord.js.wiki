@@ -201,3 +201,7 @@ REMOTE_PATH=/path/to/ololord.js # The same as in the rsync config
 LOCAL_PATH=/path/to/backups # Some local path
 mkdir -p $LOCAL_PATH/logs && sshpass -p $REMOTE_PASSWORD rsync -av --exclude ".git" --delete $REMOTE_USER@$REMOTE_HOST:$REMOTE_PATH/ $LOCAL_PATH/latest >>$LOCAL_PATH/logs/$CURRENT_DATE.log 2>&1 && cp -r $LOCAL_PATH/latest $LOCAL_PATH/$CURRENT_DATE
 ```
+
+## Effect
+
+Every monday at 04:30 AM the redis dump will be copied to the /path/to/ololord.js/backup directory. Then, at 05:00 AM the synchronization will be started. Only new/modified files will be copied fromt the server to the backup host. Files deleted on the server will also be deleted on the backup host. After synchronization is completed, the ```latest``` subdirectory on the backup host (where synchronization is done) will be copied to a directory with a specific time-based name. Logs will be written to the ```logs``` subdirectory.
