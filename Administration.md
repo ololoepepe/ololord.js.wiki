@@ -156,3 +156,48 @@ Closes all workers (existing connections are closed) and rerenders all posts. Af
 ## ```rebuild-search-index```
 
 Rebuilds post search index. Useful if the index was corrupted due to editing DB manually, or some bug.
+
+# Backups
+
+## Server
+
+### Cron config
+
+```
+30 4 * * 1 root cp /var/lib/redis/dump.rdb /path/to/ololord.js/backup
+```
+
+### rsync config
+
+```
+uid = username
+gid = username
+read only = yes
+list = yes
+dont compress   = *.mp3 *.mpeg *.webm *.mp4 *.jpeg *.jpg *.png *.gif
+use chroot = yes
+
+[ololord.js]
+        path = /path/to/ololord.js
+```
+
+## Backup host
+
+### Cron config
+
+```
+0 5 * * 1 /path/to/backup-script.sh
+```
+
+### backup-script.sh
+
+```
+#!/bin/bash
+CURRENT_DATE=$( date +%Y-%m-%d-%H-%M ) # You may define your own format (use ``man date``)
+REMOTE_USER=username # Your server user name
+REMOTE_PASSWORD=password # Your server password
+REMOTE_HOST=IP-address # Your server address
+REMOTE_PATH=/path/to/ololord.js # The same as in the rsync config
+LOCAL_PATH=/path/to/backups # Some local path
+mkdir -p $LOCAL_PATH/logs && sshpass -p $REMOTE_PASSWORD rsync -av --exclude ".git" --delete $REMOTE_USER@$REMOTE_HOST:$REMOTE_PATH/ $LOCAL_PATH/latest >>$LOCAL_PATH/logs/$CURRENT_DATE.log 2>&1 && cp -r $LOCAL_PATH/latest $LOCAL_PATH/$CURRENT_DATE
+```
