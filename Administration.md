@@ -222,7 +222,7 @@ Don't forget to set ```read``` permissions to files:
 chmod +r file-name
 ```
 
-and driectories
+and driectories:
 
 ```
 chmod +rx dir-name
