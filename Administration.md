@@ -213,3 +213,7 @@ Only new/modified files will be copied from the server to the backup host. Files
 After synchronization is completed, the ```latest``` subdirectory on the backup host (where synchronization is done) will be copied to a directory with a specific time-based name.
 
 Logs will be written to the ```logs``` subdirectory.
+
+## Note
+
+Don't forget to set ```read`` permissions to files (```chmod +r file-name```) and driectories (```chmod +rx dir-name```).
