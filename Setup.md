@@ -161,7 +161,8 @@ See ```config.json.example``` or ```config-dev.json.example``` for examples.
         },
         "extraScripts": { /*Allows to add custom scripts to pages.*/
             "boardPage": [ /*Pages are specified by template names.*/
-                "custom/myScript.js"
+                { "fileName": "custom/myScript.js" }, /*Local script file name.*/
+                { "source": "http://ajax.aspnetcdn.com/ajax/jquery.validate/1.14.0/jquery.validate.min.js" } /*External script file link.*/
             ]
         }
     },
