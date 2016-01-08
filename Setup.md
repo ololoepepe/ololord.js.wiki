@@ -158,6 +158,11 @@ See ```config.json.example``` or ```config-dev.json.example``` for examples.
             "integrationEnabled": true /*Allows integration of twits into pages
                                          by simply pasting the links.
                                          See also /markup.html*/
+        },
+        "extraScripts": { /*Allows to add custom scripts to pages.*/
+            "boardPage": [ /*Pages are specified by template names.*/
+                "custom/myScript.js"
+            ]
         }
     },
     "board": {
