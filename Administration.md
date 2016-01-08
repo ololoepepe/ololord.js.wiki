@@ -204,4 +204,12 @@ mkdir -p $LOCAL_PATH/logs && sshpass -p $REMOTE_PASSWORD rsync -av --exclude ".g
 
 ## Effect
 
-Every monday at 04:30 AM the redis dump will be copied to the ```/path/to/ololord.js/backup``` server directory. Then, at 05:00 AM the synchronization will be started. Only new/modified files will be copied fromt the server to the backup host. Files deleted on the server will also be deleted on the backup host. After synchronization is completed, the ```latest``` subdirectory on the backup host (where synchronization is done) will be copied to a directory with a specific time-based name. Logs will be written to the ```logs``` subdirectory.
+Every monday at 04:30 AM the redis dump will be copied to the ```/path/to/ololord.js/backup``` server directory.
+
+Then, at 05:00 AM the synchronization will be started.
+
+Only new/modified files will be copied from the server to the backup host. Files deleted on the server will also be deleted on the backup host.
+
+After synchronization is completed, the ```latest``` subdirectory on the backup host (where synchronization is done) will be copied to a directory with a specific time-based name.
+
+Logs will be written to the ```logs``` subdirectory.
