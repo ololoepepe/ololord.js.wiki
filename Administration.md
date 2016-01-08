@@ -216,4 +216,14 @@ Logs will be written to the ```logs``` subdirectory.
 
 ## Note
 
-Don't forget to set ```read``` permissions to files (```chmod +r file-name```) and driectories (```chmod +rx dir-name```).
+Don't forget to set ```read``` permissions to files:
+
+```
+chmod +r file-name
+```
+
+and driectories
+
+```
+chmod +rx dir-name
+```
