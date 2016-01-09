@@ -20,6 +20,7 @@
  + [[Get captcha quota|Server API#get captcha quota]]
  + [[Get ban information for a specific user|Server API#get ban information for a specific user]]
  + [[Get private chat messages|Server API#get private chat messages]]
+ + [[Get synchronization data|Server API#get synchronization data]]
  + [[Get headers for URL|Server API#get headers for url]]
  + [[Get user IP address|Server API#get user ip address]]
 * [[Pages and threads|Server API#pages and threads]]
@@ -43,6 +44,7 @@
  + [[Set thread unbumpable|Server API#set thread unbumpable]]
  + [[Send private chat message|Server API#send private chat message]]
  + [[Delete private chat messages|Server API#delete private chat messages]]
+ + [[Set synchronization data|Server API#set synchronization data]]
  + [[Search for posts|Server API#search for posts]]
 * [[Captcha engines|Server API#captcha engines]]
  + [[Google reCAPTCHA|Server API#google recaptcha]]
@@ -749,6 +751,22 @@ An object containing chats and last request date in ISO format. A ```lastRequest
     }
 }
 ```
+
+### Error
+
+On any error, an error object is returned. See [[Error object|Server API#error object]] for details.
+
+## Get synchronization data
+
+### Request
+
+```
+/api/synchronization.json?key=<key>
+```
+
+### Result
+
+An object containing user synchronization data (browser localStorage and cookies content).
 
 ### Error
 
@@ -1502,6 +1520,36 @@ Number of the target user's post.
 ### Effect
 
 Detaches the the chat identified by ```boardName``` and ```postNumber``` from the user. Messages are **NOT** deleted and will be accessible by the interlocutor. This action does **NOT** prevent the user from receiving messages with the specified chat identifier if the interlocutor sends one again.
+
+### Result
+
+Returns an empty object.
+
+### Error
+
+On any error returns an error object. See [[Error object|Server API#error object]] for details.
+
+## Set synchronization data
+
+```
+/action/synchronize
+```
+
+### Fields
+
+#### key
+
+A key used to retrieve the data.
+
+#### data
+
+The data itself. Must be a stringified JSON.
+
+### Effect
+
+Stores user synchronization data (browser localStorage and cookies content) on the server to synchronize with other devices.
+
+**Note:** By default, the data is deleted within 5 minutes after being stored.
 
 ### Result
 
