@@ -43,3 +43,4 @@
 | chats:hash                |           | bn:pn         | HASH-M    |
 | chat:bn:pn                |           | JSON(...)     | ZSET-M    |
 | synchronizationData:key   |           | JSON(...)     | SET-M     |
+| deletedThreads            |           | bn:tn         | SET       |
