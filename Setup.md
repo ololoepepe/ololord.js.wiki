@@ -170,6 +170,10 @@ See ```config.json.example``` or ```config-dev.json.example``` for examples.
         "bumpLimit": 500, /*Number of posts after which a thread stops being
                             bumped when new posts are added.*/
         "postLimit": 1000, /*Maximum number of posts per one thread.*/
+        "threadLimit": 200, /*Maximum number of threads per board.*/
+                            /*Archival threads does not count.*/
+        "threadsPerPage": 20, /*Well, that's obvious.*/
+        "archiveLimit": 0, /*Maximum number of threads to be archived.*/
         "captchaEnabled": true, /*Enable/disable captcha. Defaults to true.*/
         "captchaQuota": 10, /*Number of posts a user can make after solving
                               captcha. The post made when solving captcha
