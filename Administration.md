@@ -129,7 +129,7 @@ Print an option (```config.json```).
 
 Example: ```get system.workerCount``` Output: ```2```.
 
-## ```remove <path```
+## ```remove <path>```
 
 Remove setting (```config.json```).
 
