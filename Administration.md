@@ -131,7 +131,7 @@ Example: ```get system.workerCount``` Output: ```2```.
 
 ## ```remove <path>```
 
-Remove setting (```config.json```).
+Remove option (```config.json```).
 
 ## ```register-user```
 
