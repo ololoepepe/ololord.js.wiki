@@ -277,6 +277,10 @@ You will need approximately 2.5-3 KB per post (or about 30-40 MB per one board w
 
 For a small board with 1-2 posts/hour 300 MB will be pretty enough. For a large board with many boards and high posting speed you may need 4-8 GB ramdisk.
 
+# Adding site-specific data
+
+You **MUST** create a ```public/js/data.js``` file with valid content. See ```public/js/data.js.example``` for an example. Currently ```site.pathPrefix``` must be specified only. If you are running ololord.js as a separate site, just specify an empty string. If there are several sites running (for example, ololord.js is under the ```site.com/yourboard/``` prefix), you must specify that prefix (```yourboard/``` according to the example).
+
 # Problems NOT related to the engine itself
 
 ## ```file``` utility outputs wrong MIME type for some MP3 files
