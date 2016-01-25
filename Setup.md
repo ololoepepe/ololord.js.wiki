@@ -141,8 +141,10 @@ See ```config.json.example``` or ```config-dev.json.example``` for examples.
                               If your site enorces SSL/TLS, change it to https.*/
         "domain": "localhost:8080", /*Your site domain name.
                                       You must change this.*/
-        "dateFormat": "MM/DD/YYYY HH:mm:ss" /*Most of the dates on the site
-                                              will be formatted using this.*/,
+        "pathPrefix": "", /*Should be specified if there are several sites
+                            running on the same host.*/
+        "dateFormat": "MM/DD/YYYY HH:mm:ss", /*Most of the dates on the site
+                                              will be formatted using this.*/
         "timeOffset": 0, /*Server GMT time offset.*/
         "tripcodeSalt": "ololo", /*Salt added to user hashpass when generating
                                    tripcodes. Change this to some secret string.*/
