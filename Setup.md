@@ -61,6 +61,14 @@ See ```config.json.example``` or ```config-dev.json.example``` for examples.
                                     "ip" (IP only), "path" (IP+path),
                                     "all" (IP+path+query).
                                     Defaults to "ip".*/
+                "exclude": [ /*List of paths of requests
+                               that do not need to be logged*/
+                    { "string": "/action/deletePost" }, /*Exact match.*/
+                    {  /*Regular expression match.*/
+                        "regexp": "^/action/create[a-z]+$",
+                        "flags": "i"
+                    }
+                ],
             }
         },
         "fileDownloadProxy": "", /*Proxy used to download files attached by link.
@@ -70,8 +78,18 @@ See ```config.json.example``` or ```config-dev.json.example``` for examples.
         "searchLimit": 100, /*Maximum number of posts returned for a search
                               query. Used to prevent attacks using
                               highly resource-consuming search system.*/
-        "tmpPath": "" /*Path to temporary files (HTML/JSON cache and uploads).
-                        By default it is the ./tmp subdirectory.*/
+        "tmpPath": "", /*Path to temporary files (HTML/JSON cache and uploads).
+                         By default it is the ./tmp subdirectory.*/
+        "regenerateCacheOnStartup": false, /*If true, the cache will be
+                                             regenerated on every startup.*/
+        "redis": { /*Redis connection options. Below are the defaults.
+                     Please, refer to Redis documentation for details.*/
+            "port": 6379,
+            "host": "127.0.0.1",
+            "family": 4,
+            "password": "",
+            "db": 0
+        }
     },
     "server": {
         "port": 8080, /*The port to listen to.*/
@@ -117,6 +135,9 @@ See ```config.json.example``` or ```config-dev.json.example``` for examples.
                            are deleted if chat is inactive.*/
         },
         "youtubeApiKey": "" /*YouTube API key for video information retrieving.*/
+    },
+    "permissions": { /*User action permissions.*/
+        "seeUserIp": "ADMIN" /*Determines which users may see other users IPs.*/
     },
     "site": {
         "locale": "en", /*The site will be localized using this locale.*/
