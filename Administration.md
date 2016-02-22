@@ -133,9 +133,21 @@ Example: ```get system.workerCount``` Output: ```2```.
 
 Remove option (```config.json```).
 
-## ```register-user```
+## ```uptime```
 
-Register a user. You will be prompted to enter a password or a password SHA-1 hash (recognized automatically), access level and optionally a list of IP addresses (they are used to prevent performing delall on moderators/administrators). You will also be prompted to enter a list of boards on which a user will have the specified rights. This is not implemented yet, so just enter ```*```.
+Shows for how long the server has been running (the format is ```<days> <hours>:<minutes>:<seconds>```).
+
+## ```add-superuser```
+
+Register a superuser. You will be prompted to enter a password or a password SHA-1 hash (recognized automatically), and optionally a list of IP addresses (they are used to prevent performing ```delall``` on the uperuser).
+
+## ```remove-superuser```
+
+Removes a superuser from the databas. You will be prompted to enter a password or a password SHA-1 hash (recognized automatically).
+
+## ```reload-templates```
+
+Closes all workers (existing connections are closed) and reloads the templates (including the template partials). After that, opens workers for connections again. Useful when you update some partials or add new one(s).
 
 ## ```rerender-posts [board]```
 
