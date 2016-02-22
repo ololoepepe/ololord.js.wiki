@@ -1,2 +1,0 @@
-* [[Setup|Setup]]
-* [[Administration|Administration]]
