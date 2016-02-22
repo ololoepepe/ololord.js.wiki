@@ -135,7 +135,11 @@ Remove option (```config.json```).
 
 ## ```uptime```
 
-Shows for how long the server has been running (the format is ```<days> <hours>:<minutes>:<seconds>```).
+Shows for how long the server has been running. The format is:
+
+```
+<days> <hours>:<minutes>:<seconds>
+```
 
 ## ```add-superuser```
 
