@@ -1,1 +1,2 @@
-test1
+* [[Setup|Setup]]
+* [[Administration|Administration]]
