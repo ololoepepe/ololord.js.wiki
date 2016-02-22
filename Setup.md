@@ -11,25 +11,7 @@
 
 # Node.js packages
 
-Listed in package.json. Just ```npm install``` them. OK, some tips.
-
-## canvas
-
-You will need to install Cairo. Refer to [npmjs](https://www.npmjs.com/package/canvas#installation).
-
-## then-redis
-
-First you have to install ```redis``` version 2.3.0 (and not higher). ```then-redis``` depends on ```redis``` version 0.12.1 for some reason, but that version works really slow. On the other hand, version 2.4.x is also not supported. Maybe I will fork ```then-redis``` later and fix that, but now just use ```npm install redis@2.3.0```. An error/warning message will be shown. Just ignore it.
-
-# Patching
-
-## The problems
-
-1. When a form is parsed with ```formidable```, multiple files with the same field name are parsed, but only one of them is finally available. So the saved file may not be deleted and pollutes temporary directory.
-
-## The solution
-
-To fix this, apply the patch: ```cd patch && ./apply.sh```.
+Listed in package.json. Just ```npm install``` them. To be able to install the ```canvas``` package, you will need to install Cairo first. Refer to [npmjs](https://www.npmjs.com/package/canvas#installation).
 
 # Geolocation
 
