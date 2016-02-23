@@ -3,7 +3,7 @@ To start using the ololord.js imageboard engine, [download](https://github.com/o
 * [[I.1. Requirements|I.1. Requirements]]
 * [[I.2. NPM packages|I.2. NPM packages]]
 * [[I.3. Geolocation|I.3. Geolocation]]
-* [[I.4. Site specific data|I.4. Site specific data]]
+* [[I.4. Basic configuration|I.4. Basic configuration]]
 * [[I.5. Launching|I.5. Launching]]
 * [[I.6. Superuser account|I.6. Superuser account]]
 
