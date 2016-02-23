@@ -1,3 +1,5 @@
+You have to install the following packages:
+
 * `big-integer` ^1.6.7
 * `canvas` ^1.3.1
 * `cheerio` 0.19.0
@@ -32,7 +34,11 @@
 * `xml2js` ^0.4.15
 * `xregexp` ^3.0.0
 
-Just `npm install` them. 
+One-line command:
+
+```
+npm install big-integer canvas cheerio cookie-parser cute-localize ddos-express deep-equal dot escape-html express express-cluster express-device fast-csv fluent-ffmpeg fs-ext highlight.js imagemagick ioredis ip-address log4js merge mkpath moment multiparty musicmetadata promisify-node q-io random-js read sqlite3 uuid xml2js xregexp
+```
 
 **Note:** Don't forget to install all dependencies first.
 
