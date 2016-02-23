@@ -42,4 +42,4 @@ npm install big-integer canvas cheerio cookie-parser cute-localize ddos-express 
 
 **Note:** Don't forget to install all dependencies first.
 
-**Note 2:** See the actual package list in the `package.json`.
+**Note 2:** See the up-to-date package list in the `package.json`.
