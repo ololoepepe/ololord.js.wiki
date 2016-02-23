@@ -6,7 +6,7 @@ For the application to operate properly, you should add soma basic configuration
 {
     "server": {
         "port": 8080,
-        "youtubeApiKey": "AIzaSyAfG8WLfgPWoCrJL_Y3JR5wNmDjoNBPv2A"
+        "youtubeApiKey": "Your YouTube API key here"
     },
     "site": {
         "protocol": "http",
