@@ -79,3 +79,16 @@ Links:
 * [Codecha](http://codecha.org/howto)
 
 **Note:** By default, Codecha is the only available captcha for the /pr/ (Programming) board. You should provide the Codecha service keys, or enable other captcha engines for that board (see [[II.1. Configuration|II.1. Configuration]]).
+
+# Custom home/F.A.Q. page content and custom header/footer
+
+ololord.js uses four files located in the `public/templates` directory for custom content:
+
+* `custom-home.jst`
+* `custom-faq.jst`
+* `custom-header.jst`
+* `custom-footer.jst`
+
+You do NOT have to create any of this files if you do not want to, but it is recommended (at least `custom-header.jst` and `custom-footer.jst`), because otherwise browsers will show 404 errors in the console, which is not fine.
+
+Just create the files and leave them empty. Or you may add some content. See [[I.6. Custom content|I.6. Custom content]] for detailed description of custom content files.
