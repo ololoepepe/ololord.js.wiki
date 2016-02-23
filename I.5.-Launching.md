@@ -24,4 +24,4 @@ or absolute:
 ./app.js /etc/config/ololord.js/custom-config.json
 ```
 
-If the file specified does not exist, the very default configuration is used (the application may not even be accessible in that case). See also: [[I.4. Basic configuration|I.4. Basic configuration]] and [[II.1. Configuration|II.1. Configuration]].
+If the file specified does not exist, the very default configuration will be used (the application may not even be accessible in that case). See also: [[I.4. Basic configuration|I.4. Basic configuration]] and [[II.1. Configuration|II.1. Configuration]].
