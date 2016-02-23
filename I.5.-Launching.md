@@ -1,1 +1,27 @@
-Here be content.
+# UNIX-like systems
+
+```
+./app.js
+```
+
+# Windows
+
+```
+node.exe ./app.js
+```
+
+# Specifying configuration file
+
+By default, the `./config.json` configuration file is used. You may specify any other configuration file as a command line option. The path may be relative:
+
+```
+./app.js ./custom-config.json
+```
+
+or absolute:
+
+```
+./app.js /etc/config/ololord.js/custom-config.json
+```
+
+If the file does not exist, the very default configuration is used (the application may not even be accessible in that case). See also: [[I.4. Basic configuration|I.4. Basic configuration]] and [[II.1. Configuration|II.1. Configuration]].
