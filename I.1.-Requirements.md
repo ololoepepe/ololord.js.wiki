@@ -13,8 +13,8 @@ Node.js 5.0.0+. 4.2.x may be OK, but this is not tested.
 
 # Libraries and tools
 
-* sqlite3 (including the dev libs).
-* Cairo (for the ```canvas``` package). Please, refer to [npmjs](https://www.npmjs.com/package/canvas#installation).
-* ImageMagick.
-* file (should support video/webm MIME-type).
-* ffmpeg (with support of mp3, ogg, webm and png). Please, refer to [this article](http://habrahabr.ru/post/132495/) for example of how to build ffmpeg with all required formats support (don't be confused by the language, just execute the commands). [Another one](https://trac.ffmpeg.org/wiki/CompilationGuide/Centos) (in English).
+* `sqlite3` (including the dev libs).
+* `Cairo` (for the `canvas` package). Please, refer to [npmjs](https://www.npmjs.com/package/canvas#installation).
+* `ImageMagick` (for thumbnail creation).
+* `file` (should support `video/webm` MIME-type).
+* `ffmpeg` (with support of `mp3`, `ogg`, `webm` and `png`). Please, refer to [this article](https://trac.ffmpeg.org/wiki/CompilationGuide/Centos) for example of how to build ffmpeg with all required formats support. [Another one](http://habrahabr.ru/post/132495/) (in Russian).
