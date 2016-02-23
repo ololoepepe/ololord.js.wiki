@@ -15,6 +15,7 @@ Node.js 5.0.0+. 4.2.x may be OK, but this is not tested. It is **strongly recomm
 
 # Libraries and tools
 
+* `Redis` server.
 * `sqlite3` (including the dev libs).
 * `Cairo` (for the `canvas` package). Please, refer to [npmjs](https://www.npmjs.com/package/canvas#installation).
 * `ImageMagick` (for thumbnail creation).
