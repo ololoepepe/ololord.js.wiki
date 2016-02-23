@@ -13,6 +13,7 @@ For the application to operate properly, you should add soma basic configuration
         "domain": "localhost:8080"
     },
     "board": {
+        "captchaEnabled": true,
         "launchDate": "2015-02-12T21:00:00",
         "int": {
             "showWhois": true
@@ -53,12 +54,28 @@ The preferred protocol (either `http` or `https`). Used for links in the generat
 
 Used for the same purpose as the `site.protocol`.
 
+## board.captchaEnabled
+
+Enables or disables the captcha.
+
 ## board.launchDate
 
 Your imageboard launch date. Used to calculate posting speed. Must be specified in the ISO format: `YYYY-MM-DDThh:mm:ss`. Example: `2015-02-12T21:00:00`.
 
 ## board.int.showWhois
 
-Show the country (with the corresponding contry flag) and the city of a user on the /int/ board. You may enable this option on any board (but normally you shoudl not).
+Show the country (with the corresponding contry flag) and the city of a user on the /int/ (International) board. You may enable this option on any board (but normally you shoudl not).
 
 **Note:** Geolocation information is stored for each post, no matter if the `showWhois` option is enabled, but it is does not appear on the pages unless the option is enabled.
+
+## Captcha private and public keys
+
+You have to specify captcha private and public keys for each captcha service. Private keys are used on the server only, and public keys appear on the site pages.
+
+Links:
+
+* [Google reCAPTCHA](https://developers.google.com/recaptcha/intro)
+* [Google reCAPTCHA v1](https://developers.google.com/recaptcha/old/intro)
+* [Codecha](http://codecha.org/howto)
+
+**Note:** By default, Codecha is the only available captcha for the /pr/ (Programming) board. You should provide the Codecha service keys, or enable other captcha engines for that board (see [[II.1. Configuration|II.1. Configuration]]).
