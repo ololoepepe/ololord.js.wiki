@@ -9,7 +9,9 @@ Linux x32/x64. Any UNIX-like system will be OK (in theory). Tested on Centos 7.1
 
 # Node.js
 
-Node.js 5.0.0+. 4.2.x may be OK, but this is not tested.
+Node.js 5.0.0+. 4.2.x may be OK, but this is not tested. It is **strongly recommended** to download Node.js form the [Node.js site](https://nodejs.org/en/), because the version in your OS repository is very likely to be outdated (`0.x` or something).
+
+**Important:** Make sure that Node.js is in your PATH (on a UNIX-like system, type: `which node`, on Windows run `node.exe`).
 
 # Libraries and tools
 
@@ -18,3 +20,5 @@ Node.js 5.0.0+. 4.2.x may be OK, but this is not tested.
 * `ImageMagick` (for thumbnail creation).
 * `file` (should support `video/webm` MIME-type).
 * `ffmpeg` (with support of `mp3`, `ogg`, `webm` and `png`). Please, refer to [this article](https://trac.ffmpeg.org/wiki/CompilationGuide/Centos) for example of how to build ffmpeg with all required formats support. [Another one](http://habrahabr.ru/post/132495/) (in Russian).
+
+**Important:** Make sure all the libraries and tools are in the PATH.
