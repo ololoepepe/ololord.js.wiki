@@ -1,4 +1,4 @@
-To start using ololord.js, read the instructions listed in the following sections:
+To start using ololord.js, [download](https://github.com/ololoepepe/ololord.js/releases) a copy of ololord.js, unpack it, and follow the instructions listed in the following sections:
 
 * [[I.1. Requirements|I.1. Requirements]]
 * [[I.2. NPM packages|I.2. NPM packages]]
