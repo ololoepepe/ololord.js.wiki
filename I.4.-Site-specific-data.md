@@ -44,3 +44,21 @@ The port on which the server will listen for connections. Normally `80`, but the
 ## server.youtubeApiKey
 
 YouTube API key used to retrieve YouTube videos information in the posts and to markup the corresponding links properly (adding a tooltip with video title and thumbnail, and creating an expandable embedded YouTube player). Google `get youtube api key` for the instruction on how to get a YouTube API key.
+
+## site.protocol
+
+The preferred protocol (either `http` or `https`). Used for links in the generated RSS feed, and for providing file links to external image search engines (such as TinEye).
+
+## site.domain
+
+Used for the same purpose as the `site.protocol`.
+
+## board.launchDate
+
+Your imageboard launch date. Used to calculate posting speed. Must be specified in the ISO format: `YYYY-MM-DDThh:mm:ss`. Example: `2015-02-12T21:00:00`.
+
+## board.int.showWhois
+
+Show the country (with the corresponding contry flag) and the city of a user on the /int/ board. You may enable this option on any board (but normally you shoudl not).
+
+**Note:** Geolocation information is stored for each post, no matter if the `showWhois` option is enabled, but it is does not appear on the pages unless the option is enabled.
