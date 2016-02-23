@@ -80,7 +80,7 @@ Links:
 
 **Note:** By default, Codecha is the only available captcha for the /pr/ (Programming) board. You should provide the Codecha service keys, or enable other captcha engines for that board (see [[II.1. Configuration|II.1. Configuration]]).
 
-# Custom home/F.A.Q. page content and custom header/footer
+# Custom Homepage, F.A.Q. page, header and footer
 
 ololord.js uses four files located in the `public/templates` directory for custom content:
 
