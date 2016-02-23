@@ -38,6 +38,8 @@ For the application to operate properly, you should add soma basic configuration
 
 **Note:** This is only a small piece of configuration options, required for the application to work properly. Other configuration options are described here: [[II.1. Configuration|II.1. Configuration]].
 
+# Configuration options
+
 ## server.port
 
 The port on which the server will listen for connections. Normally `80`, but the value may differ if the traffic goes through some HTTP server, such as nginx.
@@ -68,7 +70,7 @@ Show the country (with the corresponding contry flag) and the city of a user on 
 
 **Note:** Geolocation information is stored for each post, no matter if the `showWhois` option is enabled, but it is does not appear on the pages unless the option is enabled.
 
-## Captcha private and public keys
+# Captcha private and public keys
 
 You have to specify captcha private and public keys for each captcha service. Private keys are used on the server only, and public keys appear on the site pages.
 
@@ -79,16 +81,3 @@ Links:
 * [Codecha](http://codecha.org/howto)
 
 **Note:** By default, Codecha is the only available captcha for the /pr/ (Programming) board. You should provide the Codecha service keys, or enable other captcha engines for that board (see [[II.1. Configuration|II.1. Configuration]]).
-
-# Custom Homepage, F.A.Q. page, header and footer
-
-ololord.js uses four files located in the `public/templates` directory for custom content:
-
-* `custom-home.jst`
-* `custom-faq.jst`
-* `custom-header.jst`
-* `custom-footer.jst`
-
-You do NOT have to create any of this files if you do not want to, but it is recommended (at least `custom-header.jst` and `custom-footer.jst`), because otherwise browsers will show 404 errors in the console, which is not fine.
-
-Just create the files and leave them empty. Or you may add some content. See [[II.6.b. Homepage, F.A.Q. page, header, footer|II.6.b. Homepage, F.A.Q. page, header, footer]] for detailed description of these custom content files.
