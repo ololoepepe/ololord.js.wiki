@@ -5,7 +5,7 @@ For the application to operate properly, you should add soma basic configuration
 ```
 {
     "server": {
-        "port": 8080,
+        "port": 80,
         "youtubeApiKey": "Your YouTube API key here"
     },
     "site": {
@@ -34,3 +34,13 @@ For the application to operate properly, you should add soma basic configuration
     }
 }
 ```
+
+**Note:** This is only a small piece of configuration options, required for the application to work properly. Other configuration options are described here: [[II.1. Configuration|II.1. Configuration]].
+
+## server.port
+
+The port on which the server will listen for connections. Normally `80`, but the value may differ if the traffic goes through some HTTP server, such as nginx.
+
+## server.youtubeApiKey
+
+YouTube API key used to retrieve YouTube videos information in the posts and to markup the corresponding links properly (adding a tooltip with video title and thumbnail, and creating an expandable embedded YouTube player). Google `get youtube api key` for the instruction on how to get a YouTube API key.
