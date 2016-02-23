@@ -91,4 +91,4 @@ ololord.js uses four files located in the `public/templates` directory for custo
 
 You do NOT have to create any of this files if you do not want to, but it is recommended (at least `custom-header.jst` and `custom-footer.jst`), because otherwise browsers will show 404 errors in the console, which is not fine.
 
-Just create the files and leave them empty. Or you may add some content. See [[I.6. Custom content|I.6. Custom content]] for detailed description of custom content files.
+Just create the files and leave them empty. Or you may add some content. See [[II.6.b. Homepage, F.A.Q. page, header, footer|II.6.b. Homepage, F.A.Q. page, header, footer]] for detailed description of these custom content files.
