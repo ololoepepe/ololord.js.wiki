@@ -79,3 +79,43 @@ Returns an object with short thread description (```boardName``` and ```threadNu
 ### Error
 
 On any error returns an error object. See [[Error object|Server API#error object]] for details.
+
+## Move thread
+
+**Note:** a user must have access level ```MODER``` or higher to move a thread.
+
+### Request
+
+```
+/action/moveThread
+```
+
+### Fields
+
+#### boardName
+
+Name of the board of the target thread.
+
+#### threadNumber
+
+Numbr of the target thread.
+
+#### targetBoardName
+
+Name of the board to move the thread to.
+
+#### password
+
+This field is used to move a thread if ```hashpass``` is not specified (either for the request or for the corresponding post).
+
+### Effect
+
+Moves the specified thread to another board. Post numbers are changed, post links are changed, and attached files are moved. Post search index and other stuff are changed accordingly.
+
+### Result
+
+Returns an object with short thread description (```boardName``` and ```threadNumber``` fields).
+
+### Error
+
+On any error returns an error object. See [[Error object|Server API#error object]] for details.
