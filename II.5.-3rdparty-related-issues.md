@@ -1,4 +1,6 @@
-# `file` utility may output wrong MIME type for some `mp3` files
+# `file` utility
+
+The `file` utility may output wrong MIME type for some `mp3` files.
 
 The solution is given on [StackOverflow](http://superuser.com/questions/239846/file-i-returns-wrong-mime-type-for-an-mp3-with-integrated-image-thumbnail). Alternatively, you may build `file` from source, appending the following to the `magic/Header` file:
 
