@@ -5,7 +5,7 @@ ololord.js scales very well if you increase the number of CPU cores. By default,
 ```
 {
     "system": {
-        "workerCount": 1
+        "workerCount": 2
     }
 }
 ```
