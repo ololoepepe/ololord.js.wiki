@@ -20,3 +20,11 @@ OK
 When the superuser account is created, you may visit any page with a browser, click "Log in" button ![Login button](img/login-button.png) (located in the top left corner of the page) and enter your password. After that, you will be able to delete/edit posts, close threads, see user IP addresses, etc.
 
 **Note:** The passwords are stored in the database as SHA-1 hashes.
+
+To remove a superuser, type:
+
+```
+remove-superuser
+```
+
+and enter the password or the hash.
