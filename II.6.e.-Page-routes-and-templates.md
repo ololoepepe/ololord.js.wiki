@@ -6,7 +6,9 @@ Place the templates into the `public/templates` and `public/templates/partials` 
 
 Templates and template partials must have the `.jst` file name extension. It is a good practice to prepend your custom templates and partials file names with some prefix, for example, `my-`.
 
-Template example (`my-contacts.jst`, located in the `views` directory):
+## Template example
+
+`my-contacts.jst`, located in the `views` directory:
 
 ```
 <!DOCTYPE html> <!--Nothing special here-->
@@ -32,20 +34,55 @@ Template example (`my-contacts.jst`, located in the `views` directory):
 </html> <!--Standard closing tags-->
 ```
 
-# Custom page routes
+## Template partial example
+
+`my-contact.jst`, located in the `views/partials` directory:
+
+```
+<div class="contact">
+    <a href="{{=contact.href}}">{{!contact.text}}</a> <!--Note that "!" sign: contact text is HTML-escaped-->
+</div>
+```
+
+# Creating custom page routes
 
 Put your custom controllers into the `controllers` subdirectory. Consider the following example:
 
-Controller example (say it is ```my-controller.js```):
+Controller example (`my-contacts.js`):
 
 ```
 var express = require("express");
 
+var controller = require("../helpers/controller");
+var Tools = require("../helpers/tools");
+
 var router = express.Router();
 
-router.get("/myCustomPage.html", function(req, res) {
-    res.send("<html><head><title>My Custom Page</title></head><body>This is the page in the name of ME!</body></html>");
+router.generateHTML = function() { //This method is called on startup
+                                   //and every time cache regeneration is requested
+    var model = {}; //Creating a model
+    model.title = Tools.translate("Contacts", "pageTitle"); //Setting page title
+    model.contacts = [ //Contact list
+        {
+            href: "https://my.home.page.com",
+            text: "<Home page>"
+        },
+        {
+            href: "irc:#my_irc_channel",
+            text: "<IRC>"
+        }
+    ];
+    return controller("my-contacts", model).then(function(data) { //Generate HTML
+        return Promise.resolve({ "my-contacts": data }); //Return an object containing the generated HTML
+    });
+};
+
+router.get("/contacts.html", function(req, res) {
+    //This method will be called when a user opens the contacts.html page
+    controller.sendCachedHTML(req, res, "my-contacts"); //Just return the previously cached HTML
 });
 
 module.exports = router;
 ```
+
+**Note:** Page title in the example above will be translatable. Please, refer to [[II.6.c. Postform rules and translations|II.6.c. Postform rules and translations]].
