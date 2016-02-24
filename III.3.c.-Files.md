@@ -91,3 +91,33 @@ Returns an object with short post description (```boardName```, ```threadNumber`
 ### Error
 
 On any error returns an error object. See [[Error object|Server API#error object]] for details.
+
+## Delete file
+
+### Request
+
+```
+/action/deleteFile
+```
+
+### Fields
+
+#### fileName
+
+Name of the file to delete.
+
+#### password
+
+This field is used to delete a file if ```hashpass``` is not specified (either for the request or for the corresponding post).
+
+### Effect
+
+Deletes the specified file. If the corresponding post text is null and there are no other files attached to the post, the operation will fail.
+
+### Result
+
+Returns an object with short post description (```boardName```, ```threadNumber``` and ```postNumber``` fields).
+
+### Error
+
+On any error returns an error object. See [[Error object|Server API#error object]] for details.
