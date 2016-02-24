@@ -1,13 +1,7 @@
-# UNIX-like systems
+Launching ololord.js is pretty simple:
 
 ```
 ./app.js
-```
-
-# Windows
-
-```
-node.exe ./app.js
 ```
 
 # Specifying configuration file
