@@ -145,7 +145,7 @@ Generating RSS, please, wait...
 OK
 ```
 
-## `regenerate`
+# `regenerate`
 
 Causes all worker processes to close existing connections and to stop listening for new connections, and rerenders all posts. After that, regenerates the cache. Then causes the workers to start listen for connections again. Useful when cache bugs are detected. It's easier to just restart the application, though.
 
@@ -161,7 +161,7 @@ Generating RSS, please, wait...
 OK
 ```
 
-## `rebuild-search-index`
+# `rebuild-search-index`
 
 Rebuilds post search index. Useful if the index was corrupted due to editing DB manually, or some bug.
 
