@@ -15,8 +15,8 @@ Node.js 5.0.0+. 4.2.x may be OK, but this is not tested. It is **strongly recomm
 
 # Libraries and tools
 
-* `Redis` server.
-* `sqlite3` (including the dev libs).
+* `Redis` server. The default configuration should be OK. [Official site](http://redis.io/).
+* `sqlite3` (including the dev libs). [Official site](https://www.sqlite.org/).
 * `Cairo` (for the `canvas` package). Please, refer to [npmjs](https://www.npmjs.com/package/canvas#installation).
 * `ImageMagick` (for thumbnail creation). [Official site](http://www.imagemagick.org/script/index.php).
 * `file` (should support `video/webm` MIME-type). You may get the source code [here](https://github.com/file/file). File for Windows is [here](http://gnuwin32.sourceforge.net/packages/file.htm). There may be some issues with `mp3` files, please, refer to [[II.5. 3rdparty related issues|II.5. 3rdparty related issues]].
