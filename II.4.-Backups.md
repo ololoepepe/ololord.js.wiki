@@ -6,11 +6,13 @@ First, you have to install `cron` and `rsync`, if they are not installed on your
 
 ## Cron config
 
+Then, you should configure cron (typically `crontab -e`), and enter something like:
+
 ```
 30 4 * * 1 root cp /var/lib/redis/dump.rdb /path/to/ololord.js/backup
 ```
 
-### rsync config
+## rsync config
 
 ```
 uid = username
@@ -24,15 +26,15 @@ use chroot = yes
         path = /path/to/ololord.js
 ```
 
-## Backup host
+# Backup host
 
-### Cron config
+## Cron config
 
 ```
 0 5 * * 1 /path/to/backup-script.sh
 ```
 
-### backup-script.sh
+## backup-script.sh
 
 ```
 #!/bin/bash
@@ -45,21 +47,21 @@ LOCAL_PATH=/path/to/backups # Some local path
 mkdir -p $LOCAL_PATH/logs && sshpass -p $REMOTE_PASSWORD rsync -av --exclude ".git" --delete $REMOTE_USER@$REMOTE_HOST:$REMOTE_PATH/ $LOCAL_PATH/latest >>$LOCAL_PATH/logs/$CURRENT_DATE.log 2>&1 && cp -r $LOCAL_PATH/latest $LOCAL_PATH/$CURRENT_DATE
 ```
 
-## Effect
+# Effect
 
-Every monday at 04:30 AM the redis dump will be copied to the ```/path/to/ololord.js/backup``` server directory.
+Every monday at 04:30 AM the redis dump will be copied to the `/path/to/ololord.js/backup` server directory.
 
 Then, at 05:00 AM the synchronization will be started.
 
 Only new/modified files will be copied from the server to the backup host. Files deleted on the server will also be deleted on the backup host.
 
-After synchronization is completed, the ```latest``` subdirectory on the backup host (where synchronization is done) will be copied to a directory with a specific time-based name.
+After synchronization is completed, the `latest` subdirectory on the backup host (where synchronization is done) will be copied to a directory with a specific time-based name.
 
-Logs will be written to the ```logs``` subdirectory.
+Logs will be written to the `logs` subdirectory.
 
-## Note
+# Important
 
-Don't forget to set ```read``` permissions to files:
+Don't forget to set `read` permissions to files:
 
 ```
 chmod +r file-name
