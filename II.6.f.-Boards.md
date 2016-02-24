@@ -131,7 +131,7 @@ A list of extra scripts (JavaScript), that will be inserted into the page. The s
 
 Used to test post form values and files when creating a thread or a post.
 
-Must return any value that converts to `boolean` `false` if the parameters are OK, and an error message (non-empty `string`) otherwise.
+Must return a resolving Promise if the parameters are OK, and a rejecting Promise with an error message (non-empty `string`) as a value otherwise.
 
 * `req` The Express reuqest object.
 * `fields` Post form fields (`Object`).
