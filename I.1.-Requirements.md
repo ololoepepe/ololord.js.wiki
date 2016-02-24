@@ -19,7 +19,7 @@ Node.js 5.0.0+. 4.2.x may be OK, but this is not tested. It is **strongly recomm
 * `sqlite3` (including the dev libs). [Official site](https://www.sqlite.org/).
 * `Cairo` (for the `canvas` package). Please, refer to [npmjs](https://www.npmjs.com/package/canvas#installation).
 * `ImageMagick` (for thumbnail creation). [Official site](http://www.imagemagick.org/script/index.php).
-* `file` (should support `video/webm` MIME-type). You may get the source code [here](https://github.com/file/file). File for Windows is [here](http://gnuwin32.sourceforge.net/packages/file.htm). There may be some issues with `mp3` files, please, refer to [[II.5. 3rdparty related issues|II.5. 3rdparty related issues]].
+* `file` (should support `video/webm` MIME-type). You may get the source code [here](https://github.com/file/file). There may be some issues with `mp3` files, please, refer to [[II.5. 3rdparty related issues|II.5. 3rdparty related issues]].
 * `ffmpeg` (with support of `mp3`, `ogg`, `webm` and `png`). Please, refer to [this article](https://trac.ffmpeg.org/wiki/CompilationGuide/Centos) for example of how to build ffmpeg with all required formats support. [Another one](http://habrahabr.ru/post/132495/) (in Russian).
 
 **Important:** Make sure all the libraries and tools are in the PATH.
