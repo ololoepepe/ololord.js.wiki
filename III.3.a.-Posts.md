@@ -114,3 +114,37 @@ Returns an object with short post description (```boardName``` and ```postNumber
 ### Error
 
 On any error returns an error object. See [[Error object|Server API#error object]] for details.
+
+## Delete post
+
+### Request
+
+```
+/action/deletePost
+```
+
+### Fields
+
+#### boardName
+
+Name of the board of the target post.
+
+#### postNumber
+
+Numbr of the target post.
+
+#### password
+
+This field is used to delete a post if ```hashpass``` is not specified (either for the request or for the post).
+
+### Effect
+
+Deletes the specified post. If a post is the first post in a thread, deletes entire thread.
+
+### Result
+
+Returns an object with short thread description (```boardName``` and ```threadNumber``` fields).
+
+### Error
+
+On any error returns an error object. See [[Error object|Server API#error object]] for details.
