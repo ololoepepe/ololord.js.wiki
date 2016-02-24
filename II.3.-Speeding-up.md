@@ -20,7 +20,6 @@ To create a RAM disk on UNIX-like OS, type the following in the console:
 
 ```
 RAMDISK_MOUNT_PATH=/path/to/ramdisk # Something like "/mnt/ramdisk"
-
 RAMDISK_SIZE=300M # Or more/less (note the "M" - it means "Megabytes")
 
 mkdir $RAMDISK_MOUNT_PATH
