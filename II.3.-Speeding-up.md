@@ -1,6 +1,20 @@
+# Multiple CPU cores
+
+ololord.js scales very well if you increase the number of CPU cores. By default, one [Node.js worker process](https://nodejs.org/api/cluster.html) is spawned per CPU core. You may specify the number of worker processes using the configuration option:
+
+```
+{
+    "system": {
+        "workerCount": 1
+    }
+}
+```
+
+**Note:** Each worker process uses RAM, so the total required RAM increases each time you increase the worker process count.
+
 # RAM disk
 
-One of the ways to improve ololord.js performance is storing cache data on a RAM disk.
+Another way to improve ololord.js performance is storing cache data on a RAM disk.
 
 To create a RAM disk on UNIX-like OS, type the following in the console:
 
