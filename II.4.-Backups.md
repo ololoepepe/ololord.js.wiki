@@ -1,8 +1,10 @@
-# Backups
+It is a good practice to backup your server on a regular basis. `rsync` and `cron` combination is recommended. Below is an example backup configuration.
 
-## Server
+# Server
 
-### Cron config
+First, you have to install `cron` and `rsync`, if they are not installed on your host.
+
+## Cron config
 
 ```
 30 4 * * 1 root cp /var/lib/redis/dump.rdb /path/to/ololord.js/backup
