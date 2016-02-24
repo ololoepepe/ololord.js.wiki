@@ -1,1 +1,1 @@
-Here be content.
+Place the files into the ```captchas``` directory. Take a look at the ```captchas/captcha.js``` file for information about captcha engines interfaces.
