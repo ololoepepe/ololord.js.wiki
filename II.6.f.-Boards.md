@@ -40,7 +40,18 @@ All three files will be automatically loaded by ololord.js.
 
 # Board API
 
-The following methods may be overwritten to achieve custom behavior:
+### `Board(id, title)`
+
+Constructor.
+
+* `id` The string captcha engine identifier.
+* `title` Human-readable title. Either a string, or a result of `Tools.translate.noop` (translation object).
+
+Example:
+
+```
+var board = new Board("echo", Tools.translate.noop("Boardsphere echo", "boardTitle"));
+```
 
 #### `Board.customBoardInfoFields()`
 
