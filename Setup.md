@@ -233,9 +233,3 @@ and then copy the token from the address line:
 ```
 https://oauth.vk.com/blank.html#access_token=ACCESS_TOKEN&expires_in=0&user_id=YOUR_VK_USER_ID
 ```
-
-# Problems NOT related to the engine itself
-
-## ```file``` utility outputs wrong MIME type for some MP3 files
-
-[Solution](http://superuser.com/questions/239846/file-i-returns-wrong-mime-type-for-an-mp3-with-integrated-image-thumbnail).
