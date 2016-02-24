@@ -6,7 +6,7 @@ Quit the application (`process.exit(0);` is used).
 
 Print brief command help.
 
-## `set <path> [value]`
+# `set <path> [value]`
 
 Set a configuration option (current config file will be overwritten). If `value` is not specified, you will be prompted to enter it.
 
@@ -78,26 +78,122 @@ Enter password:
 
 OK
 ```
-## ```reload-templates```
 
-Closes all workers (existing connections are closed) and reloads the templates (including the template partials). After that, opens workers for connections again. Useful when you update some partials or add new one(s).
+# `stop`
 
-## ```rerender-posts [board]```
+Causes all worker processes to close existing connections and to stop listening for new connections.
 
-Closes all workers (existing connections are closed) and rerenders all posts. After that, regenerates the cache. Then opens workers for connections again. Useful when there have been changes in the parser and you want to update existing posts. If ```board``` is specified, only posts on this board will be rerendered.
+Example:
 
-## ```stop```
+```
+ololord.js> stop
+[17677] Closed
+OK
+```
 
-Closes all workers, preventing incoming connections. Existing connections are closed.
+# `start`
 
-## ```start```
+Causes the workers to start listen for connections again.
 
-Opens workers for connections if closed.
+Example:
 
-## ```regenerate```
+```
+ololord.js> start
+[17677] Listening on port 8080...
+OK
+```
 
-Closes all workers (existing connections are closed) and rerenders all posts. After that, regenerates the cache. Then opens workers for connections again. Useful when cache bugs are detected. It's easier to just restart the application, though.
+# `reload-templates`
 
-## ```rebuild-search-index```
+Causes all worker processes to close existing connections and to stop listening for new connections, and reloads the templates (including the template partials). After that, causes the workers to start listen for connections again. Useful when you update some templates/partials, or add new one(s).
+
+Example:
+
+```
+ololord.js> reload-templates
+[17677] Closed
+[17677] Listening on port 8080...
+OK
+```
+
+# `rerender-posts [board]`
+
+Causes all worker processes to close existing connections and to stop listening for new connections, and rerenders all posts. After that, regenerates the cache. Then causes the workers to start listen for connections again. Useful when there have been changes in the parser and you want to update existing posts. If `board` is specified, only posts on this board will be rerendered, otherwise, all posts on all boards will be rerendered.
+
+**Note:** This operation may take some time, depending on post count.
+
+Example:
+
+```
+ololord.js> rerender-posts ny
+Are you sure? [Yes/no] 
+[17677] Closed
+Rendering post: [ny] 17
+Rendering post: [ny] 12
+Rendering post: [ny] 10
+Rendering post: [ny] 1
+Rendering post: [ny] 7
+Rendering post: [ny] 16
+Rendering post: [ny] 4
+Rendering post: [ny] 15
+Rendering post: [ny] 13
+Rendering post: [ny] 2
+Generating JSON cache, please, wait...
+Generating HTML cache, please, wait...
+Generating RSS, please, wait...
+[17677] Listening on port 8080...
+OK
+```
+
+## `regenerate`
+
+Causes all worker processes to close existing connections and to stop listening for new connections, and rerenders all posts. After that, regenerates the cache. Then causes the workers to start listen for connections again. Useful when cache bugs are detected. It's easier to just restart the application, though.
+
+Example:
+
+```
+ololord.js> regenerate
+[17677] Closed
+Generating JSON cache, please, wait...
+Generating HTML cache, please, wait...
+Generating RSS, please, wait...
+[17677] Listening on port 8080...
+OK
+```
+
+## `rebuild-search-index`
 
 Rebuilds post search index. Useful if the index was corrupted due to editing DB manually, or some bug.
+
+**Note:** This operation may take some time, depending on post count.
+
+Example:
+
+```
+ololord.js> rebuild-search-index
+Are you sure? [Yes/no] 
+Purging post search index (this may take some time)...
+Rebuilding post search index: [a] 190
+Rebuilding post search index: [a] 84
+Rebuilding post search index: [a] 204
+Rebuilding post search index: [a] 214
+Rebuilding post search index: [a] 152
+Rebuilding post search index: [a] 25
+Rebuilding post search index: [a] 104
+Rebuilding post search index: [a] 98
+Rebuilding post search index: [a] 10
+Rebuilding post search index: [a] 115
+Rebuilding post search index: [a] 4
+Rebuilding post search index: [a] 127
+Rebuilding post search index: [a] 171
+Rebuilding post search index: [a] 181
+Rebuilding post search index: [a] 185
+Rebuilding post search index: [a] 32
+Rebuilding post search index: [a] 15
+Rebuilding post search index: [a] 209
+Rebuilding post search index: [a] 8
+Rebuilding post search index: [a] 112
+Rebuilding post search index: [a] 144
+[And so on]
+OK
+```
