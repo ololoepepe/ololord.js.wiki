@@ -23,3 +23,16 @@ body {
 
 /*And so on*/
 ```
+
+You also have to create a corresponding jQuery UI stylesheet using [this constructor](http://jqueryui.com/themeroller/) and place it into the `public/css/3rdparty/jquery-ui/<style_name>` directory, where `<style_name>` is the base name of your custom CSS file, not the user-visible style name your have put to the very top of the file.
+
+To modifiy existing styles without modifying the stylesheets, just insert your custom stylesheet into the page, for example, in `custom-header.jst`:
+
+```
+<div style="display: none">
+    <script type="text/javascript">
+        lord.createStylesheetLink("custom/my-style-{{=it.settings.style}}.css", true);
+        //"true" indicates to prepend the path with common prefix (site.pathPrefix)
+    </script>
+</div>
+```
