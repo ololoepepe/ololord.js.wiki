@@ -21,12 +21,6 @@ To modifiy existing styles without modifying the stylesheets, just insert your c
 </div>
 ```
 
-## Custom post form rules
-
-Create ```misc/rules/rules.txt``` and/or ```misc/rules/rules.<boardName>.txt```. They will be rendered as HTML. See ```misc/rules/rules.txt.example``` and ```misc/rules/rules.b.txt.example``` for examples.
-
-**Note:** use ```#include all``` to include all rules from ```misc/rules/rules.txt``` into ```misc/rules/rules.<boardName>.txt``` and ```#include N``` (where N is a rule sequence number) to include a specific rule.
-
 ## Custom pages
 
 Just put your custom controllers into the ```controllers``` subdirectory. Controller example (say it is ```my-controller.js```):
