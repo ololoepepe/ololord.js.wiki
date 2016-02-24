@@ -1,21 +1,25 @@
-## Favicon
+# Favicon
 
-Place files named ```favicon.ico``` and ```favicon_newmessage.ico``` into the ```public``` directory. ```favicon_newmessage.ico``` is used for blinking on new messages (the script changes ```favicon.ico``` and ```favicon_newmessage.ico``` twice a second).
+Place files named `favicon.ico` and `favicon_newmessage.ico` into the `public` directory.
 
-## Board banners
+`favicon_newmessage.ico` is used for blinking on new messages (the script changes `favicon.ico` and `favicon_newmessage.ico` twice a second).
 
-Just place images in the corresponding subdirectories of ```public/img/banners```.
+# Board banners
 
-Examples: ```public/img/banners/b/1.jpg```, ```public/img/banners/b/2.gif```.
+Place your banner images in the corresponding subdirectories of `public/img/banners`.
 
-## 404 page images
+Examples: `public/img/banners/b/1.jpg`, `public/img/banners/b/2.gif`, `public/img/banners/h/banner.png`.
 
-Just place images in the ```public/img/404``` directory.
+**Note:** It is a good tradition to keep banner dimensions `300x100`. It is not required, but is recommended.
 
-Examples: ```public/img/404/1.jpg```, ```public/img/404/2.gif```.
+# 404 page images
 
-## Custom country flags
+Place your custom 404 images in the `public/img/404` directory.
 
-Just replace images in the ```public/img/flags``` directory.
+Examples: `public/img/404/1.jpg`, `public/img/404/2.gif`, `public/img/404/not_found.png`.
 
-Examples: ```public/img/404/RU.png```, ```public/img/GB.png```, ```public/img/default.png```.
+# Country flags
+
+You may replace images in the `public/img/flags` directory, or add some.
+
+Examples: `public/img/flags/RU.png`, `public/img/flags/GB.png`, `public/img/flags/default.png`.
