@@ -119,3 +119,105 @@ Returns an object with short thread description (```boardName``` and ```threadNu
 ### Error
 
 On any error returns an error object. See [[Error object|Server API#error object]] for details.
+
+## Set thread fixed
+
+**Note:** a user must have access level ```MODER``` or higher to make a thread fixed/not fixed.
+
+```
+/action/setThreadFixed
+```
+
+### Fields
+
+#### boardName
+
+Name of the board of the target thread.
+
+#### threadNumber
+
+Numbr of the target thread.
+
+#### fixed
+
+Determines if a thread should be marked as fixed or not. Values: ```true```|```false``` (strings, not booleans, because HTTP POST does not support booleans).
+
+### Effect
+
+Marks thr target thread as fixed or not fixed.
+
+### Result
+
+Returns an object with short thread description (```boardName``` and ```threadNumber``` fields)e.
+
+### Error
+
+On any error returns an error object. See [[Error object|Server API#error object]] for details.
+
+## Set thread closed
+
+**Note:** a user must have access level ```MODER``` or higher to make a thread closed/opened.
+
+```
+/action/setThreadClosed
+```
+
+### Fields
+
+#### boardName
+
+Name of the board of the target thread.
+
+#### threadNumber
+
+Numbr of the target thread.
+
+#### closed
+
+Determines if a thread should be marked as closed or not. Values: ```true```|```false``` (strings, not booleans, because HTTP POST does not support booleans).
+
+### Effect
+
+Marks the target thread as closed or not opened.
+
+### Result
+
+Returns an object with short thread description (```boardName``` and ```threadNumber``` fields).
+
+### Error
+
+On any error returns an error object. See [[Error object|Server API#error object]] for details.
+
+## Set thread unbumpable
+
+**Note:** a user must have access level ```MODER``` or higher to make a thread unbumpable.
+
+```
+/action/setThreadUnbumpable
+```
+
+### Fields
+
+#### boardName
+
+Name of the board of the target thread.
+
+#### threadNumber
+
+Numbr of the target thread.
+
+#### unbumpable
+
+Determines if a thread should be marked as unbumpable. Values: ```true```|```false``` (strings, not booleans, because HTTP POST does not support booleans).
+
+### Effect
+
+Marks the target thread as unbumpable or bumpable. Unbumpable threads are not bumped on new posts.
+
+### Result
+
+Returns an object with short thread description (```boardName``` and ```threadNumber``` fields).
+
+### Error
+
+On any error returns an error object. See [[Error object|Server API#error object]] for details.
