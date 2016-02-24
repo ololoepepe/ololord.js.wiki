@@ -42,7 +42,7 @@ All three files will be automatically loaded by ololord.js.
 
 The following methods may be overwritten to achieve custom behavior:
 
-## `Board.prototype.customBoardInfoFields()`
+#### `Board.prototype.customBoardInfoFields()`
 
 Must return a list of custom board information fields, which will be sent to clients through the [[III. REST API|III. REST API]].
 
@@ -54,19 +54,19 @@ board.customBoardInfoFields = function() {
 };
 ```
 
-## `Board.prototype.isCaptchaEngineSupported(engineName)`
+#### `Board.prototype.isCaptchaEngineSupported(engineName)`
 
 This method is called when checking a captcha. `engineName` is normally a `string` captcha engine identifier.
 
 **Note:** It is better to use configuration file to set captcha engines supported by the boards.
 
-## `Board.prototype.isFileTypeSupported(fileType)`
+#### `Board.prototype.isFileTypeSupported(fileType)`
 
 This method is called when checking if a file with with the MIME-type `fileType` may be attached to a post on the board. 
 
 **Note:** It is better to use configuration file to set file types supported by the boards.
 
-## `Board.prototype.postExtraData(req, fields, files[, oldPost])`
+#### `Board.prototype.postExtraData(req, fields, files[, oldPost])`
 
 This method is called when a new post is added, or when an existing post is edited. It is used to get extra data from custom fields.
 
@@ -91,19 +91,19 @@ board.postExtraData = function(req, fields) {
 };
 ```
 
-## `Board.prototype.storeExtraData(postNumber, extraData)`
+#### `Board.prototype.storeExtraData(postNumber, extraData)`
 
 Used to store post extra data in the database. May be overwritten to store complex data.
 
-## `Board.prototype.loadExtraData(postNumber)`
+#### `Board.prototype.loadExtraData(postNumber)`
 
 Used to load post extra data from the database. May be overwritten in conjunction with `stroeExtraData` to load complex data.
 
-## `Board.prototype.removeExtraData(postNumber)`
+#### `Board.prototype.removeExtraData(postNumber)`
 
 Used to remove post extra data from the database. May be overwritten in conjunction with `stroeExtraData` to remove complex data.
 
-## `Board.prototype.apiRoutes()`
+#### `Board.prototype.apiRoutes()`
 
 Must return a list of objects representing Express routes. Each object must have the following fields:
 
@@ -111,7 +111,7 @@ Must return a list of objects representing Express routes. Each object must have
 * `path` Route path relative to `/api` path.
 * `handler` Handler function (the `req` and `res` arguments will be passed to it).
 
-## `Board.prototype.actionRoutes()`
+#### `Board.prototype.actionRoutes()`
 
 Must return a list of objects representing Express routes. Each object must have the following fields:
 
@@ -119,7 +119,7 @@ Must return a list of objects representing Express routes. Each object must have
 * `path` Route path relative to `/action` path.
 * `handler` Handler function (the `req` and `res` arguments will be passed to it).
 
-## `Board.prototype.extraScripts()`
+#### `Board.prototype.extraScripts()`
 
 A list of extra scripts (JavaScript), that will be inserted into the page. The scripts may be specified using one of the following format:
 
@@ -127,7 +127,7 @@ A list of extra scripts (JavaScript), that will be inserted into the page. The s
 * `{ fileName: theFileName }` The `src` attribute of a `script` tag will be set to `theFileName` prefixed by the site path prefix (see [[I.4. Basic configuration|I.4. Basic configuration]]) and the "js/" suffix.
 * `{ value: theValue }` The `value` will be used as a raw `script` tag content.
 
-## `Board.prototype.testParameters(req, fields, files[, creatingThread])`
+#### `Board.prototype.testParameters(req, fields, files[, creatingThread])`
 
 Used to test post form values and files when creating a thread or a post.
 
@@ -139,13 +139,13 @@ Must return any value that converts to `boolean` `false` if the parameters are O
 
 **Note:** This function is used to test custom parameters only. Common fields, such as post text or subject, as long as the files, are tested separately.
 
-## `Board.prototype.addTranslations(translate)`
+#### `Board.prototype.addTranslations(translate)`
 
 May be used to add custom translations to the model.
 
 `translate` is a function accepting two *obligatory* parameters: the translation source text and the disambiguation. The latter will be used as a translation identifier in the template. See: [[II.6.c. Postform rules and translations|II.6.c. Postform rules and translations]].
 
-## `Board.prototype.customPostHeaderPart()`
+#### `Board.prototype.customPostHeaderPart()`
 
 A method that is used to render custom post header data.
 
@@ -175,7 +175,7 @@ board.customPostHeaderPart = function() {
 };
 ```
 
-## `Board.prototype.customPostBodyPart()`
+#### `Board.prototype.customPostBodyPart()`
 
 A method that is used to render custom post body data.
 
