@@ -47,24 +47,6 @@ Templates and template partials must have the ```.jst``` file name extension.
 
 Place the files into the ```boards``` and ```captchas``` directories. Take a look at the ```boards/board.js``` and ```captchas/captcha.js``` files for information about boards and captcha engines interfaces.
 
-## Custom translations
-
-Put them into ```translations/custom```.
-
-For example: ```translations/custom/ru.json```
-
-Overwriting site title example:
-
-```
-{
-    "ololord.js": {
-        "pageTitle": {
-            "value": "AllChan — по-настоящему свободное общение. Почти"
-        }
-    }
-}
-```
-
 ## Permanent bans
 
 Create ```misc/bans.json```. See ```misc/bans.json.example``` for example.
