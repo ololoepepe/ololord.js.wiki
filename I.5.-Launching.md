@@ -1,8 +1,24 @@
+# Launching and quiting
+
 Launching ololord.js is pretty simple:
 
 ```
 ./app.js
 ```
+
+To quit the application, you may either type:
+
+```
+quit
+```
+
+or:
+
+```
+q
+```
+
+or press `Ctrl+C` (the latter is **not recommended**).
 
 # Specifying configuration file
 
