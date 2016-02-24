@@ -234,32 +234,6 @@ and then copy the token from the address line:
 https://oauth.vk.com/blank.html#access_token=ACCESS_TOKEN&expires_in=0&user_id=YOUR_VK_USER_ID
 ```
 
-# Speeding up
-
-Create a ramdisk:
-
-```
-mkdir /mnt/tmpfs
-chmod 777 /mnt/tmpfs
-mount -t tmpfs -o size=xxxM tmpfs /mnt/tmpfs
-```
-
-Here ```xxx``` is the ramdisk size in megabytes.
-
-Now specify the path in ```config.json```:
-
-```
-    ...
-    "system": {
-        "tmpPath": "/mnt/tmpfs"
-    ....
-```
-
-You will need approximately 8-10 KB per post (or about 100 MB per one board with 200 threads (default limit), each haing 50 posts).
-
-For a small board with 1-2 posts/hour 300-400 MB will be pretty enough. For a large board with many boards and high posting speed you may need 4-16 GB ramdisk.
-
-
 # Problems NOT related to the engine itself
 
 ## ```file``` utility outputs wrong MIME type for some MP3 files
