@@ -32,7 +32,7 @@ To modifiy existing styles without modifying the stylesheets, just insert your c
 <div style="display: none">
     <script type="text/javascript">
         (function() {
-        var path = "custom/my-style-{{=it.settings.style}}.css";
+            var path = "custom/my-style-{{=it.settings.style}}.css";
             lord.createStylesheetLink(path, true);
             //"true" indicates to prepend the path with common prefix:
             //site.pathPrefix + "css/"
