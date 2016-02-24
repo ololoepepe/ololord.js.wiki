@@ -66,7 +66,7 @@ This method is called when checking if a file with with the MIME-type `fileType`
 
 **Note:** It is better to use configuration file to set file types supported by the boards.
 
-## `Board.prototype.postExtraData(req, fields, files, [oldPost])`
+## `Board.prototype.postExtraData(req, fields, files[, oldPost])`
 
 This method is called when a new post is added, or when an existing post is edited. It is used to get extra data from custom fields.
 
@@ -91,6 +91,117 @@ board.postExtraData = function(req, fields) {
 };
 ```
 
+## `Board.prototype.storeExtraData(postNumber, extraData)`
 
+Used to store post extra data in the database. May be overwritten to store complex data.
 
-Take a look at the ```boards/board.js``` and ```captchas/captcha.js``` files for information about boards and captcha engines interfaces.
+## `Board.prototype.loadExtraData(postNumber)`
+
+Used to load post extra data from the database. May be overwritten in conjunction with `stroeExtraData` to load complex data.
+
+## `Board.prototype.removeExtraData(postNumber)`
+
+Used to remove post extra data from the database. May be overwritten in conjunction with `stroeExtraData` to remove complex data.
+
+## `Board.prototype.apiRoutes()`
+
+Must return a list of objects representing Express routes. Each object must have the following fields:
+
+* `method` HTTP method (`GET`, `POST`, etc.). Normally `GET`.
+* `path` Route path relative to `/api` path.
+* `handler` Handler function (the `req` and `res` arguments will be passed to it).
+
+## `Board.prototype.actionRoutes()`
+
+Must return a list of objects representing Express routes. Each object must have the following fields:
+
+* `method` HTTP method (`GET`, `POST`, etc.). Normally `POST`.
+* `path` Route path relative to `/action` path.
+* `handler` Handler function (the `req` and `res` arguments will be passed to it).
+
+## `Board.prototype.extraScripts()`
+
+A list of extra scripts (JavaScript), that will be inserted into the page. The scripts may be specified using one of the following format:
+
+* `{ source: theSource }` The `src` attribute of a `script` tag will be set to `theSource` exactly.
+* `{ fileName: theFileName }` The `src` attribute of a `script` tag will be set to `theFileName` prefixed by the site path prefix (see [[I.4. Basic configuration|I.4. Basic configuration]]) and the "js/" suffix.
+* `{ value: theValue }` The `value` will be used as a raw `script` tag content.
+
+## `Board.prototype.testParameters(req, fields, files[, creatingThread])`
+
+Used to test post form values and files when creating a thread or a post.
+
+Must return any value that converts to `boolean` `false` if the parameters are OK, and an error message (non-empty `string`) otherwise.
+
+* `req` The Express reuqest object.
+* `fields` Post form fields (`Object`).
+* `files` Post form files (`Object`).
+
+**Note:** This function is used to test custom parameters only. Common fields, such as post text or subject, as long as the files, are tested separately.
+
+## `Board.prototype.addTranslations(translate)`
+
+May be used to add custom translations to the model.
+
+`translate` is a function accepting two *obligatory* parameters: the translation source text and the disambiguation. The latter will be used as a translation identifier in the template. See: [[II.6.c. Postform rules and translations|II.6.c. Postform rules and translations]].
+
+## `Board.prototype.customPostHeaderPart()`
+
+A method that is used to render custom post header data.
+
+May return an `Object` with the fields named from `0` to `160` (step `10`), and `function` values. Each function is called from within the template engine and is passed the following arguments:
+
+* `it` Model root.
+* `thread` Current thread model.
+* `post` Current post model.
+
+Normally, `controller.sync` method is used to render the post header part.
+
+Example:
+
+```
+board.customPostHeaderPart = function() {
+    return {
+        100: function(it, thread, post) {
+            var model = merge.recursive(it, post.extraData || {
+                likeCount: 0,
+                dislikeCount: 0
+            });
+            model.thread = thread;
+            model.post = post;
+            return controller.sync("socPostHeaderPart", model);
+        }
+    };
+};
+```
+
+## `Board.prototype.customPostBodyPart()`
+
+A method that is used to render custom post body data.
+
+May return an `Object` with the fields named from `0` to `50` (step `10`), and `function` values. Each function is called from within the template engine and is passed the following arguments:
+
+* `it` Model root.
+* `thread` Current thread model.
+* `post` Current post model.
+
+Normally, `controller.sync` method is used to render the post header part.
+
+Example:
+
+```
+board.customPostBodyPart = function() {
+    return {
+        20: function(it, thread, post) {
+            if (!post.extraData)
+                return "";
+            var model = merge.recursive(it, post.extraData);
+            model.thread = thread;
+            model.post = post;
+            return controller.sync("rpgPostBodyPart", model);
+        }
+    };
+};
+```
+
+**Note:** Take a look at the `boards/board.js` file and other files in the `boards` directory for better understanding of how to create custom boards.
