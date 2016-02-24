@@ -4,7 +4,7 @@ To be able to manage user access levels, bans, and do other administrative stuff
 add-superuser
 ```
 
-You will be prompted to enter a password, and then a list of IP addresses. These addresses are used to prevent the deletion of your posts by an administrator or a moderator (accidentally or intentionally).
+You will be prompted to enter a password or a password SHA-1 hash (recognized automatically), and then a list of IP addresses. These addresses are used to prevent the deletion of your posts by an administrator or a moderator (accidentally or intentionally).
 
 Example:
 
@@ -27,4 +27,4 @@ To remove a superuser, type:
 remove-superuser
 ```
 
-and enter the password or the hash.
+and enter the password or the password SHA-1 hash (recognized automatically).
