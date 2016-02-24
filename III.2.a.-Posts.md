@@ -68,3 +68,93 @@ An object representing the post.
 ### Error
 
 On any error (invalid board name or post number, or an internal error), an error object is returned. See [[Error object|Server API#error object]] for details.
+
+## Get last post number on a specific board
+
+### Request
+
+```
+/api/lastPostNumber.json?boardName=<bn>
+```
+
+### Result
+
+Last post number on the specified board.
+
+### Result example
+
+```
+{ lastPostNumber: 1573 }
+```
+
+### Error
+
+On any error, an error object is returned. See [[Error object|Server API#error object]] for details.
+
+## Get last post numbers on multiple boards
+
+### Request
+
+```
+/api/lastPostNumbers.json?boardNames=<bn1>[&boardNames=<bn2>[...]]
+```
+
+Object map of last post numbers on ecah of the specified boards. If ```<boardNames>``` is not specified, returns a map of last post numbers on each of the available boards.
+
+### Result example
+
+```
+{
+    "b": 1573,
+    ...
+}
+```
+
+### Error
+
+On any error, an error object is returned. See [[Error object|Server API#error object]] for details.
+
+## Get last post number in a specific thread
+
+### Request
+
+```
+/api/threadLastPostNumber.json?boardName=<bn>&threadNumber=<tn>
+```
+
+### Result
+
+Last post number in the specified thread.
+
+### Result example
+
+```
+{ lastPostNumber: 1573 }
+```
+
+### Error
+
+On any error, an error object is returned. See [[Error object|Server API#error object]] for details.
+
+## Get last post numbers in multiple threads
+
+### Request
+
+```
+/api/threadLastPostNumbers.json?threads=<bn1>:<tn1>[&threads=<bn2>:<tn2>[...]]
+```
+
+Array of last post numbers in ecah of the specified threads. If ```<threads>``` is not specified, returns an empty array.
+
+### Result example
+
+```
+[
+    1573,
+    ...
+]
+```
+
+### Error
+
+On any error, an error object is returned. See [[Error object|Server API#error object]] for details.
