@@ -46,7 +46,7 @@ or, for the footer:
 ```
 <div style="display: none;">
     <script type="text/javascript">
-        $("footer").hide(0);  //jQuery is used
+        $("footer").hide(0); //jQuery is used
     </script>
 </div>
 ```
