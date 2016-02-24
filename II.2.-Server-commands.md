@@ -1,41 +1,83 @@
-# Commands
+# `quit` or `q`
 
-## ```quit``` or ```q```
+Quit the application (`process.exit(0);` is used).
 
-Quit the application. ```process.exit(0);```
+# `help`
 
-## ```set <path> [value]```
+Print brief command help.
 
-Set an option (```config.json```). If ```value``` is not specified, you will be prompted to enter it.
+## `set <path> [value]`
 
-Example: ```set system.workerCount 2```
+Set a configuration option (current config file will be overwritten). If `value` is not specified, you will be prompted to enter it.
 
-## ```get <path>```
-
-Print an option (```config.json```).
-
-Example: ```get system.workerCount``` Output: ```2```.
-
-## ```remove <path>```
-
-Remove option (```config.json```).
-
-## ```uptime```
-
-Shows for how long the server has been running. The format is:
+Example:
 
 ```
-<days> <hours>:<minutes>:<seconds>
+ololord.js> set system.workerCount 2
+OK
 ```
 
-## ```add-superuser```
+# `get <path>`
 
-Register a superuser. You will be prompted to enter a password or a password SHA-1 hash (recognized automatically), and optionally a list of IP addresses (they are used to prevent performing ```delall``` on the uperuser).
+Print a configuration option.
 
-## ```remove-superuser```
+Example:
+
+```
+ololord.js> get system.workerCount
+Value for 'system.workerCount': 1
+```
+
+# `remove <path>`
+
+Remove a configuration option (current config file will be overwritten).
+
+Example:
+
+```
+ololord.js> remove system.workerCount
+OK
+```
+
+# `uptime`
+
+Show for how long the server has been running. The format is `<days> <hours>:<minutes>:<seconds>`.
+
+Example:
+
+```
+ololord.js> uptime
+0 days 19:12:55
+```
+
+# `add-superuser`
+
+Register a superuser. You will be prompted to enter a password or a password SHA-1 hash (recognized automatically), and then a list of IP addresses. These addresses are used to prevent the deletion of your posts by an administrator or a moderator (accidentally or intentionally).
+
+Example:
+
+```
+ololord.js> add-superuser
+Enter password: 
+ *************
+
+Enter superuser IP list (separate by spaces): 127.0.0.1 192.168.0.1
+OK
+```
+
+# `remove-superuser`
 
 Removes a superuser from the databas. You will be prompted to enter a password or a password SHA-1 hash (recognized automatically).
 
+Example:
+
+```
+ololord.js> remove-superuser
+Enter password: 
+ *************
+
+OK
+```
 ## ```reload-templates```
 
 Closes all workers (existing connections are closed) and reloads the templates (including the template partials). After that, opens workers for connections again. Useful when you update some partials or add new one(s).
