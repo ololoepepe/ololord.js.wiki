@@ -1,63 +1,92 @@
-## Get ban information for a specific user
+#### Contents
 
-### Request
+#### Requests
+
+#### Get ban information for a specific user
 
 ```
 /api/bannedUser.json?ip=<ip>
 ```
 
-### Result
+Returns information about a banned user. IP address may be specified in IPv4 or IPv6 format.
 
-Information about a banned user.
-
-### Result example
+Example:
 
 ```
+/api/bannedUser.json?ip=5.254.**.***
+
 {
-    "ip": "127.0.0.1",
+    "ip": "::***:****",
     "bans": {
-        "3dpd": {
-            "boardName": "3dpd",
+        "a": {
+            "boardName": "a",
             "expiresAt": null,
             "level": "READ_ONLY",
             "reason": "",
             "postNumber": null,
-            "createdAt": "2015-11-19T09:24:00.728Z"
+            "createdAt": "2016-02-23T18:12:38.217Z"
+        },
+        "b": {
+            "boardName": "b",
+            "expiresAt": null,
+            "level": "READ_ONLY",
+            "reason": "",
+            "postNumber": null,
+            "createdAt": "2016-02-23T18:12:38.217Z"
         },
         ...
-    }
+    },
+    "ipv4": "5.254.**.***"
 }
 ```
 
-### Error
+If the user is not banned, the `bans` property will be an empty object.
 
-If no banned user with the specified IP is found, ```null``` is returned.
+On any error, an error object is returned.
 
-On an internal error, an error object is returned. See [[Error object|Server API#error object]] for details.
-
-## Get user IP address
-
-**For moderators and administrators only.**
-
-### Request
+Example:
 
 ```
-/api/userIp.json?boardName=<bn>&postNumber=<pn>
-```
+/api/bannedUser.json?ip=5.254.**.abc
 
-### Result
-
-An object containing the user's IP address in IPv6 form and possibly the user's IP address in IPv4 form (if convertable).
-
-### Result example
-
-```
 {
-    "ip": "::c0a8:2",
-    "ipv4": "192.168.0.2"
+    "title": "Error",
+    "errorMessage": "Error",
+    "errorDescription": "Invalid IP address"
 }
 ```
 
-### Error
+##### Get user IP address
 
-On any error, an error object is returned. See [[Error object|Server API#error object]] for details.
+```
+/api/userIp.json?boardName=<boardName>&postNumber=<postNumber>
+```
+
+Returns an object containing the user's IP address in IPv6 form and possibly the user's IP address in IPv4 form (if convertable).
+
+**Note:** Your access level must be `ADMIN` or higher, if not set to other value using the configuration file.
+
+Example:
+
+```
+/api/userIp.json?boardName=b&postNumber=29552
+
+{
+    "ip": "::****:****",
+    "ipv4": "207.244.**.***"
+}
+```
+
+On any error, an error object is returned.
+
+Example:
+
+```
+/api/userIp.json?boardName=b&postNumber=100500
+
+{
+    "title": "Error",
+    "errorMessage": "Error",
+    "errorDescription": "No such post"
+}
+```
