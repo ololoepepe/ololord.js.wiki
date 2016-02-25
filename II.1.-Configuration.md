@@ -1,5 +1,11 @@
 Refer to [[I.4. Basic configuration|I.4. Basic configuration]] for instructions on how to create a configuration file.
 
+#### Configuration options
+
+##### ``
+
+
+
 #### Configuration example
 
 **Note:** See also `config.json.example` for an example.
@@ -167,12 +173,6 @@ Example:
     }
 }
 ```
-
-#### Configuration options
-
-##### ``
-
-
 
 #### Acquiring Vkontakte access token
 
