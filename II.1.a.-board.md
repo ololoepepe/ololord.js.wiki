@@ -69,24 +69,83 @@ Board launch date. Used to calculate posting speed. Must be specified in the ISO
 
 ##### `board.markupElements`
 
+Array of markup button identifiers. If an identifier is present, the corresponding markup button will be added to the post form.
+
+Available values:
+
+* `"BOLD"`
+* `"ITALICS"`
+* `"STRIKED_OUT"`
+* `"UNDERLINED"`
+* `"SPOILER"`
+* `"QUOTATION"`
+* `"UNORDERED_LIST"`
+* `"ORDERED_LIST"`
+* `"LIST_ITEM"`
+* `"SUBSCRIPT"`
+* `"SUPERSCRIPT"`
+* `"URL"`
+* `"CODE"`
+
+By default all buttons are shown, except of the on with `"CODE"` identifier (it is only shown on the /pr/ board by default).
+
 ##### `board.maxEmailLength`
+
+Maximum allowed post `email` field length (in symbols).
+
+Default: `150`.
 
 ##### `board.maxFileCount`
 
+Maximum amount of files one can attach to a post.
+
+Default: `1`.
+
+If the value is `0`, a thread can be created without attaching a file. Otherwise one must attach at least one file to create a thread.
+
 ##### `board.maxFileSize`
+
+Maximum attached file size. The sizes of several files are not summed up.
+
+Default: `10485760` (10 MB).
 
 ##### `board.maxLastPosts`
 
+Maximum amount of posts displayed after the first thread post on a board. Other posts are not shown.
+
+Default: `3`.
+
 ##### `board.maxNameLength`
+
+Maximum allowed post `name` field length (in symbols).
+
+Default: `50`.
 
 ##### `board.maxPasswordLength`
 
+Maximum allowed post `password` field length (in symbols).
+
+Default: `50`.
+
 ##### `board.maxSubjectLength`
+
+Maximum allowed post `subject` field length (in symbols).
+
+Default: `150`.
+
+##### `board.maxTextLength`
+
+Maximum allowed post `text` field length (in symbols).
+
+Default: `15000`.
 
 ##### `board.postingEnabled`
 
-##### `board.postLimit`
+Determines if posting is enabled on a board. If posting is disabled, nobody can create new threads/posts on the board and in any thread on the board.
 
+Posting is enabled by default.
+
+##### `board.postLimit`
 
 Maximum number of posts a thread may contain. One can not create new posts in a thread that has reached the post limit. Not to be confused with bump limit.
 
