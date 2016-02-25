@@ -89,7 +89,7 @@ googleRecaptcha.checkCaptcha = function(req, fields) {
 
 #### `Captcha.widgetHtml()`
 
-Must return the rendered captcha widget HTML. THe HTNL is inserted into the page as a raw text.
+Must return the rendered captcha widget HTML. THe HTML is inserted into the page as a raw text.
 
 **This method or `Captcha.widgetTemplate` MUST be defined.**
 
