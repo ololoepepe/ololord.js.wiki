@@ -3,11 +3,11 @@
 
 #### Options
 
+##### `board.archiveLimit`
+
+##### `board.bumpLimit`
+
 ##### `board.captchaEnabled`
-
-##### `board.supportedCaptchaEngines`
-
-##### `board.launchDate`
 
 ##### `board.captchaQuota`
 
@@ -15,13 +15,11 @@
 
 ##### `board.hidden`
 
+##### `board.launchDate`
+
+##### `board.markupElements`
+
 ##### `board.maxEmailLength`
-
-##### `board.maxNameLength`
-
-##### `board.maxSubjectLength`
-
-##### `board.maxPasswordLength`
 
 ##### `board.maxFileCount`
 
@@ -29,21 +27,21 @@
 
 ##### `board.maxLastPosts`
 
-##### `board.markupElements`
+##### `board.maxNameLength`
+
+##### `board.maxPasswordLength`
+
+##### `board.maxSubjectLength`
 
 ##### `board.postingEnabled`
 
-##### `board.showWhois`
-
-##### `board.supportedFileTypes`
-
-##### `board.bumpLimit`
-
 ##### `board.postLimit`
 
-##### `board.threadLimit`
+##### `board.showWhois`
 
-##### `board.archiveLimit`
+##### `board.supportedCaptchaEngines`
+
+##### `board.supportedFileTypes`
 
 ##### `board.threadLimit`
 
