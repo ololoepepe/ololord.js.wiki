@@ -1,5 +1,11 @@
 #### Contents
 
+* [[Get a page|III.2.b. Threads#get-a-page]]
+* [[Get a thread|III.2.b. Threads#get-a-thread]]
+* [[Get a board catalog|III.2.b. Threads#get-a-board-catalog]]
+* [[Get a board archive|III.2.b. Threads#get-a-board-archive]]
+* [[Get thread information|III.2.b. Threads#get-thread-information]]
+
 #### Requests
 
 ##### Get a page
