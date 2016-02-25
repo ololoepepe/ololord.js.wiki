@@ -1,4 +1,4 @@
-Static data is retrieved using HTTP `GET` request. The methods do not make any changes on the server side. The data returned may change at any time, so it should not be cached.
+The requests must be made using HTTP `GET` method. No changes on the server side are made. The data returned may change at any time, so it should not be cached.
 
 #### Table of contents
 
