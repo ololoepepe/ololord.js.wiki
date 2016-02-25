@@ -61,11 +61,15 @@ On any error returns an error object.
 
 Example:
 
+```
+/api/yandexCaptchaImage.json?type=estddd
+
 {
     "title": "Error",
     "errorMessage": "Error",
     "errorDescription": "Invalid captcha type"
 }
+```
 
 ##### Get Codecha challenge
 
