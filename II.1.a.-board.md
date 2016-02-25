@@ -96,11 +96,45 @@ Default: `1000`.
 
 ##### `board.supportedCaptchaEngines`
 
+An adday of captcha engine identifiers. The user must solve a captcha corresponding to one of the captcha engines specified in the array to be able to create a post.
+
+Default: identifiers all captcha engines loaded at application startup.
+
+See also: [[II.6.h. Captcha engines|II.6.h. Captcha engines]]
+
 ##### `board.supportedFileTypes`
+
+An array of MIME-types. Only the files which MIME-type match one from within the array can be attached to the post.
+
+Default:
+
+```
+[
+    "application/ogg",
+    "application/pdf",
+    "audio/mpeg",
+    "audio/ogg",
+    "audio/wav",
+    "image/gif",
+    "image/jpeg",
+    "image/png",
+    "video/mp4",
+    "video/ogg",
+    "video/webm"
+]
+```
 
 ##### `board.threadLimit`
 
+Maximum number of threads per board. If the limit is reached and a new thread is created, the last thread is deleted or moved to the archive (if it is enabled).
+
+Default: `200`.
+
 ##### `board.threadsPerPage`
+
+Amount of threads that are shown on a single board page.
+
+Default: `20`.
 
 #### Overwriting global board settings for a specific board
 
