@@ -1,150 +1,86 @@
-## Get captcha quota
+#### Contents
 
-### Request
+#### Requests
 
-```
-/api/captchaQuota.json?boardName=<bn>
-```
-
-### Result
-
-Captcha quota (number of posts a user may submit without solving a captcha) for the current user.
-
-## Result example
+##### Get captcha quota
 
 ```
-{ quota: 3 }
+/api/captchaQuota.json?boardName=<boardName>
 ```
 
-### Error
+Returns captcha quota (number of posts a user may submit without solving a captcha) for the current user.
 
-On any error, an error object is returned. See [[Error object|Server API#error object]] for details.
+Example:
 
-# Captcha engines
+```
+/api/captchaQuota.json?boardName=b
 
-## Yandex captcha
+{
+    quota: 2
+}
+```
 
-### ID
+On any error, an error object is returned.
 
-```yandex-captcha-elatm``` (Latin)
+Example:
 
-or
+```
+{
+    "title": "Error",
+    "errorMessage": "Error",
+    "errorDescription": "Invalid board"
+}
+```
 
-```yandex-captcha-estd``` (Digits)
-
-or
-
-```yandex-captcha-rus``` (Cyrillic)
-
-### Fields
-
-#### yandexCaptchaChallenge
-
-The challenge.
-
-#### yandexCaptchaResponse
-
-The user response.
-
-### Retrieving the challenge
-
-#### Request
+##### Get Yandex captcha challenge
 
 ```
 api/yandexCaptchaImage.json?type=<type>
 ```
 
-Types: ```elatm```, ```estd```, ```rus```.
+Supported types:
 
-#### Result
+* `elatm` Latin symbols.
+* `estd` Numbers.
+* `rus` Cyrillic symbols.
 
-Object with challenge and challenge URL fields.
+Returns an object containing challenge and challenge URL.
 
-#### Result example
+Example:
 
 ```
+/api/yandexCaptchaImage.json?type=estd
+
 {
     "challenge": "232E098Sq6UqARfoJde1SX3hzWWIhQSw",
     "url": "i.captcha.yandex.net/image?key=232E098Sq6UqARfoJde1SX3hzWWIhQSw"
 }
 ```
 
-### Error
+On any error returns an error object.
 
-On any error returns an error object. See [[Error object|Server API#error object]] for details.
+Example:
 
-## Google reCAPTCHA
+{
+    "title": "Error",
+    "errorMessage": "Error",
+    "errorDescription": "Invalid captcha type"
+}
 
-See [Developer's Guide](https://developers.google.com/recaptcha/intro) for more details.
-
-### ID
-
-```
-google-recaptcha
-```
-
-### Fields
-
-#### g-recaptcha-response
-
-## Google reCAPTCHA v1 (old)
-
-See [Developer's Guide](https://developers.google.com/recaptcha/old/intro) for more details.
-
-### ID
+##### Get Codecha challenge
 
 ```
-google-recaptcha-v1
+/api/codechaChallenge.json
 ```
 
-### Fields
+Returns the challenge string.
 
-#### recaptcha_challenge_field
-
-The challenge.
-
-#### recaptcha_response_field
-
-The user response.
-
-## Codecha
-
-See [codechaWidget.jst](https://github.com/ololoepepe/ololord.js/blob/master/views/codechaWidget.jst) and [codecha-script.js](https://github.com/ololoepepe/ololord.js/blob/master/public/js/codecha-script.js) for more details.
-
-### ID
+Example:
 
 ```
-codecha
-```
+/api/codechaChallenge.json
 
-### Fields
-
-#### codecha_challenge_field
-
-The challenge.
-
-#### codecha_response_field
-
-The user response.
-
-### Retrieving the challenge
-
-#### Request
-
-```
-api/codechaChallenge.json
-```
-
-#### Result
-
-The challenge string.
-
-#### Result example
-
-```
 4fe088447eea40b4a5a6d9af98a4d657
 ```
 
-### Error
-
-On any error returns an error object. See [[Error object|Server API#error object]] for details.
+On any error, returns an error object.
