@@ -1,9 +1,13 @@
 Refer to [[I.4. Basic configuration|I.4. Basic configuration]] for instructions on how to create a configuration file.
 
-#### Configuration options
+#### Contents
 
-##### ``
-
+* [[board|II.1.a. board]]
+* [[captcha|II.1.b. captcha]]
+* [[permissions|II.1.c. permissions]]
+* [[server|II.1.d. server]]
+* [[site|II.1.e. site]]
+* [[system|II.1.f. system]]
 
 #### Configuration example
 
