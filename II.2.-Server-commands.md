@@ -1,15 +1,19 @@
 #### Contents
 
-* [[|II.2. Server commands#]]
-* [[|II.2. Server commands#]]
-* [[|II.2. Server commands#]]
-* [[|II.2. Server commands#]]
-* [[|II.2. Server commands#]]
-* [[|II.2. Server commands#]]
-* [[|II.2. Server commands#]]
-* [[|II.2. Server commands#]]
-* [[|II.2. Server commands#]]
-* [[|II.2. Server commands#]]
+* [[quit or q|II.2. Server commands#quit-or-q]]
+* [[help|II.2. Server commands#help]]
+* [[set <path> [value]|II.2. Server commands#set-path-value]]
+* [[get <path>|II.2. Server commands#get-path]]
+* [[remove <path>|II.2. Server commands#remove-path]]
+* [[uptime|II.2. Server commands#uptime]]
+* [[add-superuser|II.2. Server commands#add-superuser]]
+* [[remove-superuser|II.2. Server commands#remove-superuser]]
+* [[stop|II.2. Server commands#stop]]
+* [[start|II.2. Server commands#start]]
+* [[reload-templates|II.2. Server commands#reload-templates]]
+* [[rerender-posts [board]|II.2. Server commands#rerender-posts-board]]
+* [[regenerate|II.2. Server commands#regenerate]]
+* [[rebuild-search-index|II.2. Server commands#rebuild-search-index]]
 
 #### Commands
 
