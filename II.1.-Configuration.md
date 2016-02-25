@@ -83,7 +83,57 @@ Possible values:
 * `"path"` Log both the IP address and the path.
 * `"ip"` Log only the IP address.
 
-##### ``
+##### `system.fileDownloadProxy`
+
+A proxy used to download files attached as URLs. Helps to hide the server IP address.
+
+By default, no proxy is used.
+
+Format: `<domain/IP>[:port]`.
+
+##### `system.fileDownloadProxyAuth`
+
+Proxy authentication data for `system.fileDownloadProxy`.
+
+By default, no proxy authentication is used.
+
+Format: `<username>[:password]`.
+
+##### `system.searchLimit`
+
+Maximum post count returned when searching for posts. Used to prevent heavy search requests.
+
+Defaults to `100`.
+
+##### `system.tmpPath`
+
+Path to a temporary directory. Cache and form parsing data is stored there. The path must be absolute.
+
+Defaults to `./tmp` subdirectory.
+
+##### `system.regenerateCacheOnStartup`
+
+Specifis whether to regenerate the cache on every statup, or not.
+
+Defaults to `false`.
+
+Useful when developing and changing data frequently.
+
+##### `system.redis`
+
+Redis configuration.
+
+Default:
+
+```
+{
+    "port": 6379,
+    "host": "127.0.0.1",
+    "family": 4,
+    "password": "",
+    "db": 0
+}
+```
 
 ##### ``
 
