@@ -2,7 +2,7 @@
 
 * [[quit or q|II.2. Server commands#quit-or-q]]
 * [[help|II.2. Server commands#help]]
-* [[set <path> [value]|II.2. Server commands#set-path-value]]
+* [[`set <path> [value]`|II.2. Server commands#set-path-value]]
 * [[get <path>|II.2. Server commands#get-path]]
 * [[remove <path>|II.2. Server commands#remove-path]]
 * [[uptime|II.2. Server commands#uptime]]
