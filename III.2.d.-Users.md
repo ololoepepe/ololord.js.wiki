@@ -1,5 +1,11 @@
 #### Contents
 
+* [[Get specific user ban information|III.2.d. Users#get-specific-user-ban-information]]
+* [[Get all users ban information|III.2.d. Users#get-all-users-ban-information]]
+* [[Get specific registered user information|III.2.d. Users#get-specific-registered-user-information]]
+* [[Get all registered users information|III.2.d. Users#get-all-registered-users-information]]
+* [[Get user IP address|III.2.d. Users#get-user-ip-address]]
+
 #### Requests
 
 ##### Get specific user ban information
