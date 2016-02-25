@@ -2,7 +2,7 @@
 
 #### Requests
 
-#### Get specific user ban information
+##### Get specific user ban information
 
 ```
 /api/bannedUser.json?ip=<ip>
@@ -58,7 +58,7 @@ Example:
 }
 ```
 
-#### Get all users ban information
+##### Get all users ban information
 
 ```
 /api/bannedUsers.json
@@ -114,6 +114,100 @@ Example:
     "errorDescription": "Not enough rights"
 }
 ```
+
+##### Get specific registered user information
+
+```
+/api/registeredUser.json?hashpass=<hashpass>
+```
+
+Returns information about a registered user.
+
+**Note:** Your access level must be `SUPERUSER`.
+
+Example:
+
+```
+/api/registeredUser.json?hashpass=****************************************
+
+{
+    "hashpass": "****************************************",
+    "levels": {
+        "3dpd": "MODER",
+        "a": "MODER",
+        "b": "MODER",
+        "cg": "MODER",
+        "d": "MODER",
+        "echo": "MODER",
+        "h": "MODER",
+        "int": "MODER",
+        "mlp": "MODER",
+        "po": "MODER",
+        "pr": "MODER",
+        "rf": "MODER",
+        "rpg": "MODER",
+        "soc": "MODER",
+        "vg": "MODER"
+    },
+    "ips": []
+}
+```
+
+On any error, an error object is returned.
+
+Example:
+
+```
+/api/registeredUser.json?hashpass=not_a_hashpass
+
+{
+    "title": "Error",
+    "errorMessage": "Error",
+    "errorDescription": "Invalid hashpass"
+}
+```
+
+##### Get all registered users information
+
+```
+/api/registeredUsers.json
+```
+
+Returns information about all registered users.
+
+**Note:** Your access level must be `SUPERUSER`.
+
+Example:
+
+```
+/api/registeredUsers.json
+
+[
+    {
+        "hashpass": "****************************************",
+        "levels": {
+            "3dpd": "MODER",
+            "a": "MODER",
+            "b": "MODER",
+            "cg": "MODER",
+            "d": "MODER",
+            "echo": "MODER",
+            "h": "MODER",
+            "int": "MODER",
+            "mlp": "MODER",
+            "po": "MODER",
+            "pr": "MODER",
+            "rf": "MODER",
+            "rpg": "MODER",
+            "soc": "MODER",
+            "vg": "MODER"
+        },
+        "ips": []
+    }
+]
+```
+
+On any error, an error object is returned.
 
 ##### Get user IP address
 
