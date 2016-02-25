@@ -1,39 +1,42 @@
 #### Contents
 
-* [[system.workerCount|II.1.a. system#systemworkercount]]
-* [[system.log.targets|II.1.a. system#systemlogtargets]]
-* [[system.log.maxSize|II.1.a. system#systemlogmaxsize]]
+* [[system.fileDownloadProxy|II.1.a. system#systemfiledownloadproxy]]
+* [[system.fileDownloadProxyAuth|II.1.a. system#systemfiledownloadproxyauth]]
 * [[system.log.backups|II.1.a. system#systemlogbackups]]
+* [[system.log.maxSize|II.1.a. system#systemlogmaxsize]]
 * [[system.log.middleware.before|II.1.a. system#systemlogmiddlewarebefore]]
 * [[system.log.middleware.excludes|II.1.a. system#systemlogmiddlewareexcludes]]
 * [[system.log.middleware.verbosity|II.1.a. system#systemlogmiddlewareverbosity]]
-* [[system.fileDownloadProxy|II.1.a. system#systemfiledownloadproxy]]
-* [[system.fileDownloadProxyAuth|II.1.a. system#systemfiledownloadproxyauth]]
-* [[system.tmpPath|II.1.a. system#systemtmppath]]
-* [[system.searchLimit|II.1.a. system#systemsearchlimit]]
-* [[system.regenerateCacheOnStartup|II.1.a. system#systemregeneratecacheonstartup]]
+* [[system.log.targets|II.1.a. system#systemlogtargets]]
 * [[system.redis|II.1.a. system#systemredis]]
+* [[system.regenerateCacheOnStartup|II.1.a. system#systemregeneratecacheonstartup]]
+* [[system.searchLimit|II.1.a. system#systemsearchlimit]]
+* [[system.tmpPath|II.1.a. system#systemtmppath]]
+* [[system.workerCount|II.1.a. system#systemworkercount]]
 
 #### Options
 
-##### `system.workerCount`
+##### `system.fileDownloadProxy`
 
-Worker process count.
+A proxy used to download files attached as URLs. Helps to hide the server IP address.
 
-Defaults to CPU core count (it is the optimal value and sould not be changed normally).
+By default, no proxy is used.
 
-##### `system.log.targets`
+Format: `<domain/IP>[:port]`.
 
-An array of log targets.
+##### `system.fileDownloadProxyAuth`
 
-Defaults to `["console", "file"]`.
+Proxy authentication data for `system.fileDownloadProxy`.
 
-Possible array values:
+By default, no proxy authentication is used.
 
-* `"console"`
-* `"file"`
+Format: `<username>[:password]`.
 
-`log4js` is used for logging. Log files are stored in the `logs` directory (`logs/ololord.log`).
+##### `system.log.backups`
+
+Number of renamed log files to keep.
+
+Defaults to `100`.
 
 ##### `system.log.maxSize`
 
@@ -42,12 +45,6 @@ Maximum log file size.
 Defaults to `1048576` (1 MB).
 
 If a log file exceeds maximum size, it is renamed (`ololord.log.1`), and a new empty `ololord.log` file is created.
-
-##### `system.log.backups`
-
-Number of renamed log files to keep.
-
-Defaults to `100`.
 
 ##### `system.log.middleware.before`
 
@@ -97,41 +94,18 @@ Possible values:
 * `"path"` Log both the IP address and the path.
 * `"ip"` Log only the IP address.
 
-##### `system.fileDownloadProxy`
+##### `system.log.targets`
 
-A proxy used to download files attached as URLs. Helps to hide the server IP address.
+An array of log targets.
 
-By default, no proxy is used.
+Defaults to `["console", "file"]`.
 
-Format: `<domain/IP>[:port]`.
+Possible array values:
 
-##### `system.fileDownloadProxyAuth`
+* `"console"`
+* `"file"`
 
-Proxy authentication data for `system.fileDownloadProxy`.
-
-By default, no proxy authentication is used.
-
-Format: `<username>[:password]`.
-
-##### `system.searchLimit`
-
-Maximum post count returned when searching for posts. Used to prevent heavy search requests.
-
-Defaults to `100`.
-
-##### `system.tmpPath`
-
-Path to a temporary directory. Cache and form parsing data is stored there. The path must be absolute.
-
-Defaults to `./tmp` subdirectory.
-
-##### `system.regenerateCacheOnStartup`
-
-Specifis whether to regenerate the cache on every statup, or not.
-
-Defaults to `false`.
-
-Useful when developing and changing data frequently.
+`log4js` is used for logging. Log files are stored in the `logs` directory (`logs/ololord.log`).
 
 ##### `system.redis`
 
@@ -148,3 +122,29 @@ Default:
     "db": 0
 }
 ```
+
+##### `system.regenerateCacheOnStartup`
+
+Specifis whether to regenerate the cache on every statup, or not.
+
+Defaults to `false`.
+
+Useful when developing and changing data frequently.
+
+##### `system.searchLimit`
+
+Maximum post count returned when searching for posts. Used to prevent heavy search requests.
+
+Defaults to `100`.
+
+##### `system.tmpPath`
+
+Path to a temporary directory. Cache and form parsing data is stored there. The path must be absolute.
+
+Defaults to `./tmp` subdirectory.
+
+##### `system.workerCount`
+
+Worker process count.
+
+Defaults to CPU core count (it is the optimal value and sould not be changed normally).
