@@ -176,17 +176,3 @@ Example:
     }
 }
 ```
-
-#### Acquiring Vkontakte access token
-
-To acquire Vkontakte access token, use this link:
-
-```
-https://oauth.vk.com/authorize?client_id=YOUR_VK_APP_ID&scope=audio,offline&redirect_uri=https://oauth.vk.com/blank.html&display=mobile&response_type=token
-```
-
-and then copy the token from the address line:
-
-```
-https://oauth.vk.com/blank.html#access_token=ACCESS_TOKEN&expires_in=0&user_id=YOUR_VK_USER_ID
-```
