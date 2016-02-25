@@ -49,7 +49,7 @@ Must return a list of objects representing Express routes. Each object must have
 * `path` Route path relative to `/action` path.
 * `handler` Handler function (the `req` and `res` arguments will be passed to it).
 
-#### `checkCaptcha(req, fields)`
+#### `Captcha.checkCaptcha(req, fields)`
 
 Must return a resolving Promise if the captcha is correct, and a rejecting Promise with an error message (non-empty `string`) as a value otherwise.
 
@@ -87,17 +87,17 @@ googleRecaptcha.checkCaptcha = function(req, fields) {
 };
 ```
 
-#### `widgetHtml()`
+#### `Captcha.widgetHtml()`
 
 Must return the rendered captcha widget HTML. THe HTNL is inserted into the page as a raw text.
 
-**This method or `widgetTemplate` MUST be defined.**
+**This method or `Captcha.widgetTemplate` MUST be defined.**
 
-#### `widgetTemplate()`
+#### `Captcha.widgetTemplate()`
 
 Returns the captcha widget template name. The template is rendered by ololord.js automatically and then inserted into the page.
 
-**This method or `widgetHtml` MUST be defined.**
+**This method or `Captcha.widgetHtml` MUST be defined.**
 
 Example:
 
@@ -107,11 +107,11 @@ googleRecaptcha.widgetTemplate = function() {
 };
 ```
 
-#### `script()`
+#### `Captcha.script()`
 
 If this method returns a non-null value, that value is treated as a raw `script` tag data to insert into the page.
 
-#### `scriptSource()`
+#### `Captcha.scriptSource()`
 
 If this method returns a non-null value, that value is treated as the `src` attribute value of a `script` tag to be inserted into the page.
 
