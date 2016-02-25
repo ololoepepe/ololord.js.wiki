@@ -4,7 +4,7 @@
 * [[Homepage, F.A.Q. page, header, footer|II.6.b. Homepage, F.A.Q. page, header, footer]]
 * [[Translations|II.6.c. Translations]]
 * [[Postform rules|II.6.d. Postform rules]]
-* [[Stylesheets (CSS)|I.6.e. Stylesheets (CSS)]]
+* [[Stylesheets (CSS)|II.6.e. Stylesheets (CSS)]]
 * [[Page routes and templates|II.6.f. Page routes and templates]]
 * [[Boards|II.6.g. Boards]]
 * [[Captcha engines|II.6.h. Captcha engines]]
