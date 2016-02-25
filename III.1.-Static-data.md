@@ -1,4 +1,4 @@
-Static data is retrieved using HTTP `POST` request. The methods does not make any changes of the data. They are also guaranteed to not change until the server is restarted, so they may be cached safely.
+Static data is retrieved using HTTP `POST` request. The methods does not make any changes of the data. The data returned is guaranteed to not change until the server is restarted, so it may be cached safely.
 
 #### Table of contents
 
