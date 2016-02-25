@@ -108,7 +108,9 @@ Default: `0`.
 
 ##### `site.vkontakte.accessToken`
 
-Vkontakte access token required to access Vkontakte services from the server. Aquiring the token is a bit tricky, so here is a mini-howto:
+Vkontakte access token required to access Vkontakte services from the server.
+
+Aquiring the token is a bit tricky, so here is a mini-howto:
 
 Use this link:
 
