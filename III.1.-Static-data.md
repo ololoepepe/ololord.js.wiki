@@ -1,51 +1,69 @@
-# Static data
+#### Table of contents
 
-## Get base site description
+* [[III.1. Static data|III.1. Static data#get base site description]]
+* [[III.1. Static data|III.1. Static data#get specific board description]]
+* [[III.1. Static data|III.1. Static data#get all boards description]]
+* [[III.1. Static data|III.1. Static data#get UI translations]]
+* [[III.1. Static data|III.1. Static data#get list of template partials]]
 
-### Request
+#### Get base site description
 
 ```
 /misc/base.json
 ```
 
-### Result
+Returns site information: date format, supported captcha engines, etc.
 
-Base site information: date format, supported captcha engines, etc.
-
-### Result example
+Example:
 
 ```
 {
+    "server": {
+        "uptime": 147696.377
+    },
     "site": {
-        "protocol": "https",
-        "domain": "test.allchan.su",
+        "protocol": "http",
+        "domain": "localhost:8080",
         "pathPrefix": "",
-        "locale": "ru",
+        "locale": "en",
         "dateFormat": "DD/MM/YYYY ddd HH:mm:ss",
         "timeOffset": 180,
-        "youtubeApiKey": "key",
         "vkontakte": {
             "integrationEnabled": true,
-            "appId": "YOUR_APP_ID"
+            "appId": "Your VK API app ID"
         },
         "twitter": {
             "integrationEnabled": true
         }
     },
     "user": {
-        "ip": "YOUR_IP",
-        "hashpass": "YOUR_HASHPASS",
-        "level": "ADMIN",
-        "loggedIn": true
+        "ip": "Your IP (IPv6)",
+        "hashpass": "Your hashpass",
+        "levels": {
+            "3dpd": "SUPERUSER",
+            "a": "SUPERUSER",
+            "b": "SUPERUSER",
+            ...
+        },
+        "loggedIn": true,
+        "vkAuth": true
     },
     "styles": [
         {
             "name": "burichan",
             "title": "Burichan"
         },
+        {
+            "name": "futaba",
+            "title": "Futaba"
+        },
         ...
     ],
     "codeStyles": [
+        {
+            "name": "agate",
+            "title": "Agate"
+        },
         {
             "name": "androidstudio",
             "title": "Android Studio"
@@ -55,12 +73,16 @@ Base site information: date format, supported captcha engines, etc.
     "deviceType": "desktop",
     "availableCodeLangs": [
         {
-            "id": "javascript",
-            "name": "JavaScript"
+            "id": "accesslog",
+            "name": "access.log"
+        },
+        {
+            "id": "actionscript",
+            "name": "ActionScript"
         },
         ...
     ],
-    "maxSearchQueryLength": 100,
+    "maxSearchQueryLength": 50,
     "markupModes": [
         {
             "name": "NONE",
@@ -68,7 +90,7 @@ Base site information: date format, supported captcha engines, etc.
         },
         {
             "name": "EXTENDED_WAKABA_MARK",
-            "title": "Extended WakabaMark only"
+            "title": "Extender WakabaMark only"
         },
         {
             "name": "BB_CODE",
@@ -80,38 +102,44 @@ Base site information: date format, supported captcha engines, etc.
         }
     ],
     "supportedCaptchaEngines": [
-        {engine},
+        {
+            "id": "codecha",
+            "title": "Codecha - programmers captcha",
+            "publicKey": "Your Codecha public key",
+            "scriptSource": "/js/codecha-script.js",
+            "widgetTemplate": "codechaWidget"
+        },
+        {
+            "id": "google-recaptcha",
+            "title": "Google reCAPTCHA",
+            "publicKey": "Your Google reCAPTCHA public key",
+            "scriptSource": "https://www.google.com/recaptcha/api.js",
+            "widgetTemplate": "googleRecaptchaWidget"
+        },
         ...
     ]
 }
 ```
 
-**Note:** see [[Get specific board description|Server API#get specific board description]] for ```{engine}``` object example.
-
-## Get specific board description
-
-### Request
+#### Get specific board description
 
 ```
-/misc/board/<bn>.json
+/misc/board/<board_name>.json
 ```
 
-### Result
+Returns the description of a specific board.
 
-Description of a specific board.
-
-### Result example
+Example:
 
 ```
 {
     "board": {
         "name": "b",
-        "title": "/b/ратство",
-        "defaultUserName": "Аноним",
+        "title": "/b/rotherhood",
+        "defaultUserName": "Anonympus",
         "showWhois": false,
         "hidden": false,
         "postingEnabled": true,
-        "draftsEnabled": true,
         "captchaEnabled": true,
         "maxEmailLength": 150,
         "maxNameLength": 50,
@@ -119,23 +147,47 @@ Description of a specific board.
         "maxTextLength": 15000,
         "maxPasswordLength": 50,
         "maxFileCount": 1,
-        "maxFileSize": 20000000,
+        "maxFileSize": 15728640,
         "maxLastPosts": 3,
         "markupElements": [
-            "BOLD", "ITALICS", "STRIKED_OUT",
-            "UNDERLINED", "SPOILER", "QUOTATION",
-            "SUBSCRIPT", "SUPERSCRIPT", "URL"
+            "BOLD",
+            "ITALICS",
+            "STRIKED_OUT",
+            "UNDERLINED",
+            "SPOILER",
+            "QUOTATION",
+            "UNORDERED_LIST",
+            "ORDERED_LIST",
+            "LIST_ITEM",
+            "SUBSCRIPT",
+            "SUPERSCRIPT",
+            "URL"
         ],
         "supportedFileTypes": [
-            "application/pdf", "audio/mpeg", "audio/ogg",
-            "audio/wav", "image/gif", "image/jpeg", "image/png",
-            "video/mp4", "video/ogg", "video/webm"
+            "application/ogg",
+            "application/pdf",
+            "audio/mpeg",
+            "audio/ogg",
+            "audio/wav",
+            "image/gif",
+            "image/jpeg",
+            "image/png",
+            "video/mp4",
+            "video/ogg",
+            "video/webm"
         ],
         "supportedCaptchaEngines": [
             {
+                "id": "codecha",
+                "title": "Codecha - programmers captcha",
+                "publicKey": "Your Codecha public key",
+                "scriptSource": "/js/codecha-script.js",
+                "widgetTemplate": "codechaWidget"
+            },
+            {
                 "id": "google-recaptcha",
                 "title": "Google reCAPTCHA",
-                "publicKey": "key",
+                "publicKey": "Your Google reCAPTCHA public key",
                 "scriptSource": "https://www.google.com/recaptcha/api.js",
                 "widgetTemplate": "googleRecaptchaWidget"
             },
@@ -144,26 +196,23 @@ Description of a specific board.
         "bumpLimit": 500,
         "postLimit": 1000,
         "bannerFileNames": [
-            "1.gif",
+            "1.png",
             "2.gif"
-        ]
+        ],
+        "launchDate": "2015-02-12T21:00:00.000Z"
     }
 }
 ```
 
-## Get all boards description
-
-### Request
+#### Get all boards description
 
 ```
 /misc/boards.json
 ```
 
-### Result
+Returns an array of objects describing all available boards.
 
-Array of objects describing all available boards.
-
-### Result example
+Example:
 
 ```
 {
@@ -174,57 +223,47 @@ Array of objects describing all available boards.
 }
 ```
 
-**Note:** see [[Get specific board description|Server API#get specific board description]] for ```{board}``` object example.
+**Note:** See [[III.1. Static data|III.1. Static data#get all boards description]] for `{board}` object example.
 
-## Get UI translations
-
-### Request
+#### Get UI translations
 
 ```
 /misc/tr.json
 ```
 
-### Result
+Returns an object-map of UI translations.
 
-An object-map of UI translations.
-
-### Result example
+Example:
 
 ```
 {
     "tr": {
-        "toPlaylistPageText": "Плей-лист",
-        "toMarkupPageText": "Разметка",
-        "toHomePageText": "На главную",
-        "framedVersionText": "Версия с фреймом",
+        "toMarkupPageText": "Markup",
+        "toHomePageText": "Homepage",
+        "framedVersionText": "Framed version",
         ...
     }
 }
 ```
 
-## Get list of template partials
-
-### Request
+#### Get list of template partials
 
 ```
 /misc/partisls.json
 ```
 
-### Result
+Returns an array of all available template partials.
 
-Array of all available template partials.
-
-### Result example
+Example:
 
 ```
 [
-    "addFilesForm",
-    "deleteFileForm",
-    "deletePostForm",
-    "editAudioTagsForm",
-    "editPostForm",
+    "chatContact",
+    "createAction",
     "favoritesElement",
     "fileInputs",
+    "innerNavbar",
+    "my-avatarList",
     "post",
     "postFile",
     "postFileThumb",
@@ -232,8 +271,6 @@ Array of all available template partials.
     "postReference",
     "postReferringPosts",
     "postSubject",
-    "setVotingOpenedForm",
-    "settingsTable",
-    "userBan"
+    "setVotingOpenedForm"
 ]
 ```
