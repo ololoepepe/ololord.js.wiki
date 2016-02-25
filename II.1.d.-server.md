@@ -25,15 +25,75 @@ Default: `10080` (7 days).
 
 ##### `server.ddosProtection.checkInterval`
 
+Interval (in milliseconds) to check connections and decrement weights for the DDoS protection module.
 
+Default: `1000` (1 second).
 
 ##### `server.ddosProtection.enabled`
+
+Determines whether simple DDoS protection module is enabled.
+
+See the [GitHub repo](https://github.com/ololoepepe/ddos-express) for detailed description.
+
+DDoS protection is enabled by default.
+
 ##### `server.ddosProtection.errorCode`
+
+HTTP error code to be set on DDoS detection.
+
+Default: `429` (Too Many Requests).
+
+**Warning:** You should not change it.
+
 ##### `server.ddosProtection.errorData`
+
+Data to be passes to the client on DDoS detection.
+
+Default: `"Not so fast!"`.
+
+**Note:** The data may be an HTML string.
+
 ##### `server.ddosProtection.maxWeight`
+
+Default maximum allowed weight per IP.
+
+Default: `10`.
+
 ##### `server.ddosProtection.rules`
+
+Array of rules to apply to each request.
+
+By default, the following rules are applied:
+
+```
+[
+    {
+        regexp: "^/api.*",
+        maxWeight: 6,
+        queueSize: 4
+    },
+    {
+        string: "/action/search",
+        maxWeight: 1
+    },
+    {
+        regexp: ".*",
+        maxWeight: 10
+    }
+]
+```
+
 ##### `server.ddosProtection.static`
+
+Enable DDoS protection of static content.
+
+By default, static content is not DDoS-protected.
 ##### `server.ddosProtection.weight`
+
+Default request weight.
+
+Default: `1`.
+
 ##### `server.port`
 
 The port on which the server will listen for connections. Normally `80`, but the value may differ if the traffic goes through some HTTP server, such as nginx.
