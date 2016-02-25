@@ -13,14 +13,58 @@
 #### Options
 
 ##### `codecha.privateKey`
+
+Codecha service private key.
+
+Default: `""` (empty `string`).
+
 ##### `codecha.publicKey`
+
+Codecha service public key.
+
+Default: `""` (empty `string`).
+
 ##### `google-recaptcha.privateKey`
+
+Google reCAPTCHA service private key.
+
+Default: `""` (empty `string`).
+
 ##### `google-recaptcha.publicKey`
+
+Google reCAPTCHA service public key.
+
+Default: `""` (empty `string`).
+
 ##### `google-recaptcha-v1.privateKey`
+
+Google reCAPTCHA service private key (old v1 version).
+
+Default: `""` (empty `string`).
+
 ##### `google-recaptcha-v1.publicKey`
+
+Google reCAPTCHA service public key (old v1 version).
+
+Default: `""` (empty `string`).
+
 ##### `yandex-captcha-elatm.privateKey`
+
+Yandex captcha service private key, `elatm` mode (Latin letters).
+
+Default: `""` (empty `string`).
+
 ##### `yandex-captcha-estd.privateKey`
+
+Yandex captcha service private key, `estd` mode (numbers).
+
+Default: `""` (empty `string`).
+
 ##### `yandex-captcha-rus.privateKey`
+
+Yandex captcha service private key, `rus` mode (Russian letters).
+
+Default: `""` (empty `string`).
 
 #### Captcha private and public keys
 
@@ -33,3 +77,5 @@ Links:
 * [Codecha](http://codecha.org/howto)
 
 **Note:** By default, Codecha is the only available captcha for the /pr/ (Programming) board. You should provide the Codecha service keys, or enable other captcha engines for that board (see [[II.1. Configuration|II.1. Configuration]]).
+
+**Note 2:** Yandex captcha service is no longer available for registration. There is no official support for Yandex captcha anymore.
