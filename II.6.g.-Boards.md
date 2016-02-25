@@ -20,7 +20,7 @@ var Tools = require("../helpers/tools");
 module.exports = new Board("mov", Tools.translate("Movies"));
 ```
 
-In the second example the board's title will be translatable. See: [[II.6.c. Postform rules and translations|II.6.c. Postform rules and translations]].
+In the second example the board's title will be translatable. See: [[II.6.c. Translations|II.6.c. Translations]].
 
 Example 3: (`multiple.js`):
 
