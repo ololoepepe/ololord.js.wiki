@@ -94,7 +94,9 @@ Default: `1000`.
 
 ##### `board.showWhois`
 
-Determines if the geolocation information is shown for the posts on a board.
+Determines if the geolocation information ![Geolocation info](img/geolocation-info.png) is shown for the posts on a board.
+
+By default geolocation information is not shown, but it is stored in the database, so you may enable/disable this option at any time.
 
 ##### `board.supportedCaptchaEngines`
 
