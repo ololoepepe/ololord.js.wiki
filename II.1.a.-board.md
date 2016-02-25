@@ -1,3 +1,20 @@
+Besides global board options, you may specify options for each board separately. These options will overwrite global board settings (except for the `board.captchaEnabled` option).
+
+Example:
+
+```
+{
+    "board": {
+        "postLimit": 2000,
+        "b": {
+            "postLimit": 1500
+        }
+    }
+}
+```
+
+In the example above, the post limit is set to `2000` for all boards, except /b/, for which the limit is set to `1500`.
+
 #### Contents
 
 * [[board.archiveLimit|II.1.a. board#boardarchivelimit]]
@@ -33,9 +50,17 @@ Default: `0`.
 
 ##### `board.bumpLimit`
 
+Maximum number of posts, after reaching which a thread no longer gets bumped (lifted up in the thread list) on a new post. Not to be confused with post limit.
 
+Default: `500`.
 
 ##### `board.captchaEnabled`
+
+Determines if captcha is enabled on the board.
+
+Defaults to `true`.
+
+**Note:** Unlike other options, this one does not overwrite global board settings. If the captcha is disabled globally, it will be disabled on any board, even if it is explicitly enabled for a specific board.
 
 ##### `board.captchaQuota`
 
@@ -64,6 +89,11 @@ Default: `0`.
 ##### `board.postingEnabled`
 
 ##### `board.postLimit`
+
+
+Maximum number of posts a thread may contain. One can not create new posts in a thread that has reached the post limit. Not to be confused with bump limit.
+
+Default: `1000`.
 
 ##### `board.showWhois`
 
