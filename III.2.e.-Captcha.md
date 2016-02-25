@@ -1,8 +1,30 @@
 #### Contents
 
+* [[Captcha fields|III.2.e. Captcha#captcha-fields]]
 * [[Get captcha quota|III.2.e. Captcha#get-captcha-quota]]
 * [[Get Yandex captcha challenge|III.2.e. Captcha#get-yandex-captcha-challenge]]
 * [[Get Codecha challenge|III.2.e. Captcha#get-codecha-challenge]]
+
+#### Captcha fields
+
+##### Google reCAPTCHA
+
+See: [Developer's Guide](https://developers.google.com/recaptcha/intro) for more details.
+
+##### Google reCAPTCHA v1
+
+* `recaptcha_challenge_field` The challenge.
+* `recaptcha_response_field` User response.
+
+##### Yandex captcha
+
+* `yandexCaptchaChallenge` The challenge.
+* `yandexCaptchaResponse` User response.
+
+##### Codecha
+
+* `codecha_challenge_field` The challenge.
+* `codecha_response_field` User response.
 
 #### Requests
 
