@@ -1,83 +1,84 @@
-## Get specific file information
+#### Contents
 
-Get information about a file specified by file name or file hash.
+* [[Get specific file information|III.2.c. Files#get-specific-file-information]]
+* [[Check file existence|III.2.c. Files#check-file-existence]]
 
-### Request
+#### Requests
+
+##### Get specific file information
 
 ```
-/api/fileInfo.json?fileName=<fn>
+/api/fileInfo.json?fileName=<fileName>
 ```
 
 or
 
 ```
-/api/fileInfo.json?fileHash=<hash>
+/api/fileInfo.json?fileHash=<fileHash>
 ```
 
-### Result
+Returns information about the file specified by file name or file hash.
 
-Information about the file.
-
-### Result example
+Example
 
 ```
+/api/fileInfo.json?fileName=1456384996455.jpg
+
 {
-    "boardName": "b",
-    "dimensions": null,
-    "extraData": {
-        "album": "Instinctus Bestialis",
-        "artist": "Gorgoroth",
-        "bitrate": "331",
-        "duration": "00:05:44",
-        "title": "Ad Omnipotens Aeterne Diabolus",
-        "year": "2015"
+    "dimensions": {
+        "width": 640,
+        "height": 480
     },
-    "hash": "f21344991568a4bc629d82205c7cd9e5e852c9f8",
-    "mimeType": "audio/mpeg",
-    "name": "1445875397118.mp3",
-    "postNumber": 14391,
+    "extraData": null,
+    "hash": "91a64854f92199c5175d8bc9bb399382e04937b2",
+    "mimeType": "image/jpeg",
+    "name": "1456384996455.jpg",
     "rating": "SFW",
-    "size": 14261667,
+    "size": 61366,
     "thumb": {
         "dimensions": {
-            "height": 200,
-            "width": 200
+            "width": 200,
+            "height": 150
         },
-    "name": "1445875397118s.png"
-    }
+        "name": "1456384996455s.jpg"
+    },
+    "boardName": "b",
+    "postNumber": 29552
 }
 ```
 
-### Error
+On any error, an error object is returned.
 
-On any error, an error object is returned. See [[Error object|Server API#error object]] for details.
-
-## Check file existence
-
-Get information about existence of a file specified by file name or file hash.
-
-### Request
+Example:
 
 ```
-/api/fileExistence.json?fileName=<fn>
+/api/fileInfo.json?fileName=1456384996455.jpeg
+
+{
+    "title": "Error",
+    "errorMessage": "Error",
+    "errorDescription": "No such file"
+}
+```
+
+##### Check file existence
+
+```
+/api/fileExistence.json?fileName=<fileName>
 ```
 
 or
 
 ```
-/api/fileExistence.json?fileHash=<hash>
+/api/fileExistence.json?fileHash=<fileHash>
 ```
 
-### Result
+Returns a `boolean` `true` if the file specified by file name or file hash exists on the server, otherwise returns `boolean` `false`.
 
-A boolean value. If the file exists, ```true``` is returned. Otherwise, ```false``` is returned.
-
-### Result example
+Example
 
 ```
 true
 ```
 
-### Error
-
-On any error, an error object is returned. See [[Error object|Server API#error object]] for details.
+On an internal error, an error object is returned.
