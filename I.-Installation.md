@@ -1,11 +1,11 @@
 To start using the ololord.js imageboard engine, [download](https://github.com/ololoepepe/ololord.js/releases) a copy, unpack it, and follow the instructions listed in the following sections:
 
-* [[I.1. Requirements|I.1. Requirements]]
-* [[I.2. NPM packages|I.2. NPM packages]]
-* [[I.3. Geolocation|I.3. Geolocation]]
-* [[I.4. Basic configuration|I.4. Basic configuration]]
-* [[I.5. Launching|I.5. Launching]]
-* [[I.6. Superuser account|I.6. Superuser account]]
+* [[Requirements|I.1. Requirements]]
+* [[NPM packages|I.2. NPM packages]]
+* [[Geolocation|I.3. Geolocation]]
+* [[Basic configuration|I.4. Basic configuration]]
+* [[Launching|I.5. Launching]]
+* [[Superuser account|I.6. Superuser account]]
 
 **Note:** See [[VI. Contacts|VI. Contacts]] if you have a question or need help.
 
