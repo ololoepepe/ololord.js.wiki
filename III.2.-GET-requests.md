@@ -1,6 +1,6 @@
 The requests must be made using HTTP `GET` method. No changes on the server side are made. The data returned may change at any time, so it should not be cached.
 
-#### Table of contents
+#### Сontents
 
 * [[Posts|III.2.a. Posts]]
 * [[Threads|III.2.b. Threads]]
