@@ -1,26 +1,33 @@
-## Get headers for URL
+#### Contents
 
-### Request
+* [[Get file headers for URL|III.2.f. Other#get-file-headers-for-url]]
+* [[Get private chat messages|III.2.f. Other#get-private-chat-messages]]
+* [[Get synchronization data|III.2.f. Other#get-synchronization-data]]
 
-```
-/api/fileHeaders?url=<url>
-```
+#### Requests
 
-### Result
-
-An object map of header names and values retrieved with a HEAD request to the specified URL.
-
-### Result example
+##### Get file headers for URL
 
 ```
+/api/fileHeaders.json?url=<url>
+```
+
+Returns an object map of header names and values retrieved with a HEAD request to the specified URL.
+
+Example:
+
+```
+/api/fileHeaders.json?url=http://i.playground.ru/i/89/48/62/10/pix/image.jpg
+
 {
-    "server": "nginx/1.2.1",
-    "date": "Thu, 19 Nov 2015 08:26:03 GMT",
+    "server": "nginx/1.6.1",
+    "date": "Thu, 25 Feb 2016 15:21:02 GMT",
     "content-type": "image/jpeg",
-    "content-length": "1310989",
-    "last-modified": "Mon, 16 Nov 2015 05:58:56 GMT",
-    "expires": "Thu, 31 Dec 2037 23:55:55 GMT",
-    "cache-control": "max-age=315360000",
+    "content-length": "245195",
+    "last-modified": "Thu, 23 Jul 2015 11:36:51 GMT",
+    "etag": "\"55b0d1d3-3bdcb\"",
+    "expires": "Sat, 26 Mar 2016 15:21:02 GMT",
+    "cache-control": "max-age=2592000",
     "accept-ranges": "bytes",
     "x-cache": "MISS from localhost",
     "x-cache-lookup": "MISS from localhost:3128",
@@ -31,65 +38,78 @@ An object map of header names and values retrieved with a HEAD request to the sp
 
 **Note:** normally, the server should use a proxy to hide it's IP, so some headers may be proxy-related.
 
-### Error
+On any error, an error object.
 
-On any error, an error object is returned. See [[Error object|Server API#error object]] for details.
+Example:
 
-## Get private chat messages
+```
+/api/fileHeaders.json?url=http://i.playground.ru/i/89/48/62/10/pix/image.jpeg
 
-### Request
+{
+    "title": "Error",
+    "errorMessage": "Error",
+    "errorDescription": "Failed to get file headers"
+}
+```
+
+##### Get private chat messages
 
 ```
 /api/chatMessages.json[?lastRequestDate=<date>]
 ```
 
-### Result
-
-An object containing chats and last request date in ISO format. A ```lastRequestDate``` parameter may be specified in ISO date format. If so, only the messages added later than that date will be included in the reply.
+Returns an object containing chats and last request date in ISO format. The `lastRequestDate` parameter may be specified in ISO date format. If so, only the messages added later than that date will be included in the reply.
 
 **Note:** A combination of board name and post number is used to identify a chat, so no user data is revealed.
 
-**Note 2:** By default, a chat is deleted if there are no new messages within 7 days.
+**Note 2:** By default, a chat is deleted if there are no new messages within 7 days (the TTL may be changed using the configuration file).
 
-### Result example
+Example:
 
 ```
+/api/chatMessages.json
+
 {
-    "lastRequestDate": "2015-12-07T11:42:48.928Z",
+    "lastRequestDate": "2016-02-25T15:23:58.259Z",
     "chats": {
-        "b:17179": [
+        "a:225": [
             {
                 "text": "Hi!",
-                "date": "2015-12-03T17:14:17.781Z",
+                "date": "2016-02-22T06:33:08.084Z",
                 "type": "out"
             },
             {
                 "text": "Hello!",
-                "date": "2015-12-03T17:33:19.850Z",
+                "date": "2016-02-22T06:34:25.504Z",
                 "type": "in"
-            },
-            ...
+            }
         ]
     }
 }
 ```
 
-### Error
+On any error, an error object is returned.
 
-On any error, an error object is returned. See [[Error object|Server API#error object]] for details.
-
-## Get synchronization data
-
-### Request
+##### Get synchronization data
 
 ```
 /api/synchronization.json?key=<key>
 ```
 
-### Result
+Returns an object containing user synchronization data (browser localStorage and cookies content).
 
-An object containing user synchronization data (browser localStorage and cookies content).
+If the key does not exist, `null` is returned.
 
-### Error
+On any error, an error object is returned.
 
-On any error, an error object is returned. See [[Error object|Server API#error object]] for details.
+Example:
+
+```
+/api/synchronization.json
+
+{
+    "title": "Error",
+    "errorMessage": "Error",
+    "errorDescription": "No key specified"
+}
+```
