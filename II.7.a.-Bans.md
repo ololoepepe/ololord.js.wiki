@@ -15,3 +15,10 @@ After a user has been banned, you will be able to edit ban information on the `/
 #### Mass bans
 
 To ban a large number of users, `misc/bans.json` file may be used. You have to create the file yourself. See `misc/bans.json.example` for an example.
+
+#### Ban effects
+
+Bans affect board, thread, catalog and archive pages only. Banned users will be able to view other pages, such as `/markup.html` or the homepage. Use a web-server (such as nginx) if you wish to fully deny access for some user.
+
+* `READ_ONLY` ban level indicates that a user will be able to read posts only.
+* `NO_ACCESS` ban level indicates that the user will not be able event to visit a board, thread, catalog or archive pages of the corresponding board (an error message will be shown to him).
