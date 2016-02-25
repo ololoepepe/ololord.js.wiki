@@ -1,6 +1,6 @@
-# Configuration file
+#### Configuration file
 
-For the application to operate properly, you should add soma basic configuration. First of all, create a configuration file: `config.json`. Then, insert the following content:
+For the application to operate properly, you should add some basic configuration. First of all, create a configuration file: `config.json`. Then, insert the following content:
 
 ```
 {
@@ -38,39 +38,39 @@ For the application to operate properly, you should add soma basic configuration
 
 **Note:** This is only a small piece of configuration options, required for the application to work properly. Other configuration options are described here: [[II.1. Configuration|II.1. Configuration]].
 
-# Configuration options
+#### Configuration options
 
-## server.port
+##### server.port
 
 The port on which the server will listen for connections. Normally `80`, but the value may differ if the traffic goes through some HTTP server, such as nginx.
 
-## server.youtubeApiKey
+##### server.youtubeApiKey
 
 YouTube API key used to retrieve YouTube videos information in the posts and to markup the corresponding links properly (adding a tooltip with video title and thumbnail, and creating an expandable embedded YouTube player). Google `get youtube api key` for the instruction on how to get a YouTube API key.
 
-## site.protocol
+##### site.protocol
 
 The preferred protocol (either `http` or `https`). Used for links in the generated RSS feed, and for providing file links to external image search engines (such as TinEye).
 
-## site.domain
+##### site.domain
 
 Used for the same purpose as the `site.protocol`.
 
-## board.captchaEnabled
+##### board.captchaEnabled
 
 Enables or disables the captcha.
 
-## board.launchDate
+##### board.launchDate
 
 Your imageboard launch date. Used to calculate posting speed. Must be specified in the ISO format: `YYYY-MM-DDThh:mm:ss`. Example: `2015-02-12T21:00:00`.
 
-## board.int.showWhois
+##### board.int.showWhois
 
 Show the country (with the corresponding contry flag) and the city of a user on the /int/ (International) board. You may enable this option on any board (but normally you shoudl not).
 
 **Note:** Geolocation information is stored for each post, no matter if the `showWhois` option is enabled, but it is does not appear on the pages unless the option is enabled.
 
-# Captcha private and public keys
+#### Captcha private and public keys
 
 You have to specify captcha private and public keys for each captcha service. Private keys are used on the server only, and public keys appear on the site pages.
 
