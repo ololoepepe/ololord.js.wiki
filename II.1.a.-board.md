@@ -1,20 +1,3 @@
-Besides global board options, you may specify options for each board separately. These options will overwrite global board settings (except for the `board.captchaEnabled` option).
-
-Example:
-
-```
-{
-    "board": {
-        "postLimit": 2000,
-        "b": {
-            "postLimit": 1500
-        }
-    }
-}
-```
-
-In the example above, the post limit is set to `2000` for all boards, except /b/, for which the limit is set to `1500`.
-
 #### Contents
 
 * [[board.archiveLimit|II.1.a. board#boardarchivelimit]]
@@ -64,11 +47,25 @@ Defaults to `true`.
 
 ##### `board.captchaQuota`
 
+Determines how many additional posts a user may leave having solved one captcha.
+
+Defaults to `0` (each post requires solving a captcha).
+
 ##### `board.enabled`
+
+Determines if a board is enabled. If a board is disabled, it will not be accessible neither from a browser, nor with server commands.
+
+Boards are enabled by default.
 
 ##### `board.hidden`
 
+Determines if a board is hidden. Hidden boards are accessible from the browser and with server commands, but they are not shown in the navigation bar.
+
+Boards are not hidden by default.
+
 ##### `board.launchDate`
+
+Board launch date. Used to calculate posting speed. Must be specified in the ISO format: `YYYY-MM-DDThh:mm:ss`. Example: `2015-02-12T21:00:00`.
 
 ##### `board.markupElements`
 
@@ -104,3 +101,22 @@ Default: `1000`.
 ##### `board.threadLimit`
 
 ##### `board.threadsPerPage`
+
+#### Overwriting global board settings for a specific board
+
+Besides global board options, you may specify options for each board separately. These options will overwrite global board settings (except for the `board.captchaEnabled` option).
+
+Example:
+
+```
+{
+    "board": {
+        "postLimit": 2000,
+        "b": {
+            "postLimit": 1500
+        }
+    }
+}
+```
+
+In the example above, the post limit is set to `2000` for all boards, except /b/, for which the limit is set to `1500`.
