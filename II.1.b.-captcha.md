@@ -62,7 +62,7 @@ Default: `""` (empty `string`).
 
 ##### `yandex-captcha-rus.privateKey`
 
-Yandex captcha service private key, `rus` mode (Russian letters).
+Yandex captcha service private key, `rus` mode (Cyrillic letters).
 
 Default: `""` (empty `string`).
 
