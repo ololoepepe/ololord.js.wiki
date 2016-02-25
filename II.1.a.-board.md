@@ -1,27 +1,27 @@
 #### Contents
 
-* [[board.archiveLimit|II.1.a. board#]]
-* [[board.bumpLimit|II.1.a. board#]]
-* [[board.captchaEnabled|II.1.a. board#]]
-* [[board.captchaQuota|II.1.a. board#]]
-* [[board.enabled|II.1.a. board#]]
-* [[board.hidden|II.1.a. board#]]
-* [[board.launchDate|II.1.a. board#]]
-* [[board.markupElements|II.1.a. board#]]
-* [[board.maxEmailLength|II.1.a. board#]]
-* [[board.maxFileCount|II.1.a. board#]]
-* [[board.maxFileSize|II.1.a. board#]]
-* [[board.maxLastPosts|II.1.a. board#]]
-* [[board.maxNameLength|II.1.a. board#]]
-* [[board.maxPasswordLength|II.1.a. board#]]
-* [[board.maxSubjectLength|II.1.a. board#]]
-* [[board.postingEnabled|II.1.a. board#]]
-* [[board.postLimit|II.1.a. board#]]
-* [[board.showWhois|II.1.a. board#]]
-* [[board.supportedCaptchaEngines|II.1.a. board#]]
-* [[board.supportedFileTypes|II.1.a. board#]]
-* [[board.threadLimit|II.1.a. board#]]
-* [[board.threadsPerPage|II.1.a. board#]]
+* [[board.archiveLimit|II.1.a. board#boardarchivelimit]]
+* [[board.bumpLimit|II.1.a. board#boardbumplimit]]
+* [[board.captchaEnabled|II.1.a. board#boardcaptchaenabled]]
+* [[board.captchaQuota|II.1.a. board#boardcaptchaquota]]
+* [[board.enabled|II.1.a. board#boardenabled]]
+* [[board.hidden|II.1.a. board#boardhidden]]
+* [[board.launchDate|II.1.a. board#boardlaunchdate]]
+* [[board.markupElements|II.1.a. board#boardmarkupelements]]
+* [[board.maxEmailLength|II.1.a. board#boardmaxemaillength]]
+* [[board.maxFileCount|II.1.a. board#boardmaxfilecount]]
+* [[board.maxFileSize|II.1.a. board#boardmaxfilesize]]
+* [[board.maxLastPosts|II.1.a. board#boardmaxlastposts]]
+* [[board.maxNameLength|II.1.a. board#boardmaxnamelength]]
+* [[board.maxPasswordLength|II.1.a. board#boardmaxpasswordlength]]
+* [[board.maxSubjectLength|II.1.a. board#boardmaxsubjectlength]]
+* [[board.postingEnabled|II.1.a. board#boardpostingenabled]]
+* [[board.postLimit|II.1.a. board#boardpostlimit]]
+* [[board.showWhois|II.1.a. board#boardshowwhois]]
+* [[board.supportedCaptchaEngines|II.1.a. board#boardsupportedcaptchaengines]]
+* [[board.supportedFileTypes|II.1.a. board#boardsupportedfiletypes]]
+* [[board.threadLimit|II.1.a. board#boardthreadlimit]]
+* [[board.threadsPerPage|II.1.a. board#boardthreadsperpage]]
 
 #### Options
 
@@ -32,6 +32,8 @@ Maximum threads to keep in a thread archive. One can not create new posts in arc
 Default: `0`.
 
 ##### `board.bumpLimit`
+
+
 
 ##### `board.captchaEnabled`
 
