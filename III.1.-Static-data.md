@@ -1,10 +1,12 @@
+Static data is retrieved using HTTP `POST` request. The methods does not make any changes of the data. They are also guaranteed to not change until the server is restarted, so they may be cached safely.
+
 #### Table of contents
 
-* [[III.1. Static data|III.1. Static data#get base site description]]
-* [[III.1. Static data|III.1. Static data#get specific board description]]
-* [[III.1. Static data|III.1. Static data#get all boards description]]
-* [[III.1. Static data|III.1. Static data#get UI translations]]
-* [[III.1. Static data|III.1. Static data#get list of template partials]]
+* [[Get base site description|III.1. Static data#get base site description]]
+* [[Get specific board description|III.1. Static data#get specific board description]]
+* [[Get all boards description|III.1. Static data#get all boards description]]
+* [[Get UI translations|III.1. Static data#get UI translations]]
+* [[Get list of template partials|III.1. Static data#get list of template partials]]
 
 #### Get base site description
 
