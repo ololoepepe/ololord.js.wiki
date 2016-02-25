@@ -47,8 +47,7 @@ Example:
             "b": "SUPERUSER",
             ...
         },
-        "loggedIn": true,
-        "vkAuth": true
+        "loggedIn": true
     },
     "styles": [
         {
