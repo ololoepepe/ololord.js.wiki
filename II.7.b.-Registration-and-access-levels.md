@@ -10,6 +10,20 @@ You have to go to `/manage.html` page, select `Users` tab, and click `New user..
 
 Users of different access levels have the following privileges:
 
+##### Anybody (no access level)
+
+* May delete own posts and files, attached to own posts. Need to enter the same password as the one entered when the post was created, or to be logged in (**registration is not required**).
+* May edit own post files audio tags. Need to enter the same password as the one entered when the post was created, or to be logged in (**registration is not required**).
+
 ##### `USER`
 
-* May 
+* When posting with a tripcode, the ![Registered user](img/registered.png) sign is attached to the post.
+
+##### `MODER`
+
+* Just as in case of `USER`, when posting with a tripcode, the ![Registered user](img/registered.png) sign is attached to the post.
+* May edit or delete posts of users with access level lower than `MODER`.
+* May attach files to existing posts. Applies only to posts of users with access level lower than `MODER`.
+* May set a thread closed/opened, fixed/unfixed, bumpable/unbumpable, or move a thread to another board (need to have the `MODER` access level on both boards). Applies only to threads of a user with access level lower than `MODER`.
+* May delete all posts/threads (selected by IP address) of a user with access level lower than `MODER`.
+* May access the limited version of the `/manage.html` page (only the `Bans` tab is available).
