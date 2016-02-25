@@ -94,6 +94,8 @@ Default: `1000`.
 
 ##### `board.showWhois`
 
+Determines if the geolocation information is shown for the posts on a board.
+
 ##### `board.supportedCaptchaEngines`
 
 An adday of captcha engine identifiers. The user must solve a captcha corresponding to one of the captcha engines specified in the array to be able to create a post.
