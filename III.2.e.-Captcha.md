@@ -1,5 +1,9 @@
 #### Contents
 
+* [[Get captcha quota|III.2.e. Captcha#get-captcha-quota]]
+* [[Get Yandex captcha challenge|III.2.e. Captcha#get-Yandex-captcha-challenge]]
+* [[Get Codecha challenge|III.2.e. Captcha#get-Codecha-challenge]]
+
 #### Requests
 
 ##### Get captcha quota
