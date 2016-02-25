@@ -1,3 +1,5 @@
+#### How to ban a user
+
 To ban a user, you have to be logged in, and your access level must be at least `MODER`, but higher than the access level of the user to be banned.
 
 To ban a user for a post, select click the post menu and select "User --> Ban", as shown below:
