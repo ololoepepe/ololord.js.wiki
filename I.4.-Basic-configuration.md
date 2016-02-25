@@ -10,7 +10,7 @@ For the application to operate properly, you should add soma basic configuration
     },
     "site": {
         "protocol": "http",
-        "domain": "localhost:8080"
+        "domain": "localhost:80"
     },
     "board": {
         "captchaEnabled": true,
