@@ -46,7 +46,7 @@ The port on which the server will listen for connections. Normally `80`, but the
 
 ##### server.youtubeApiKey
 
-YouTube API key used to retrieve YouTube videos information in the posts and to markup the corresponding links properly (adding a tooltip with video title and thumbnail, and creating an expandable embedded YouTube player). Google `get youtube api key` for the instruction on how to get a YouTube API key.
+YouTube API key used to retrieve YouTube videos information in the posts and to markup the corresponding links properly (adding a tooltip with video title and thumbnail, and creating an expandable embedded YouTube player). [[YouTube API documentation]](https://developers.google.com/youtube/v3/getting-started).
 
 ##### site.protocol
 
