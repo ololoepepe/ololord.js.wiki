@@ -17,9 +17,13 @@ Users of different access levels have the following privileges:
 
 ##### `USER`
 
+The same as anybody, plus the following:
+
 * When posting with a tripcode, the ![Registered user](img/registered.png) sign is attached to the post.
 
 ##### `MODER`
+
+The same as `USER`, plus the following:
 
 * Just as in case of `USER`, when posting with a tripcode, the ![Registered user](img/registered.png) sign is attached to the post.
 * May edit or delete posts of users with access level lower than `MODER`.
@@ -27,3 +31,17 @@ Users of different access levels have the following privileges:
 * May set a thread closed/opened, fixed/unfixed, bumpable/unbumpable, or move a thread to another board (need to have the `MODER` access level on both boards). Applies only to threads of a user with access level lower than `MODER`.
 * May delete all posts/threads (selected by IP address) of a user with access level lower than `MODER`.
 * May access the limited version of the `/manage.html` page (only the `Bans` tab is available).
+
+#### `ADMIN`
+
+The same as `MODER`, but may manipulate on posts/threads of users with access level `MODER`.
+
+Plus the following:
+
+* May see the IP address of any user, who made a post. **NOTE:** Access levele rquired for this feature may be decreased/increased with the help of configuration file.
+
+#### `SUPERUSER`
+
+Almost no restrictions. A superuser is a superuser on any board. A superuser may only be added with the server commad only.
+
+Superusers also have access to the full version of the `/manage.html` page (`Users` tab is available, may manage users).
