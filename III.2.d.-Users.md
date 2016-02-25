@@ -2,13 +2,15 @@
 
 #### Requests
 
-#### Get ban information for a specific user
+#### Get specific user ban information
 
 ```
 /api/bannedUser.json?ip=<ip>
 ```
 
 Returns information about a banned user. IP address may be specified in IPv4 or IPv6 format.
+
+**Note:** Your access level must be `MODER` or higher.
 
 Example:
 
@@ -53,6 +55,63 @@ Example:
     "title": "Error",
     "errorMessage": "Error",
     "errorDescription": "Invalid IP address"
+}
+```
+
+#### Get all users ban information
+
+```
+/api/bannedUsers.json
+```
+
+Returns information about all banned users.
+
+**Note:** Your access level must be `MODER` or higher.
+
+Example:
+
+```
+/api/bannedUsers.json
+
+[
+    {
+        "ip": "::***:****",
+        "bans": {
+            "a": {
+                "boardName": "a",
+                "expiresAt": null,
+                "level": "READ_ONLY",
+                "reason": "",
+                "postNumber": null,
+                "createdAt": "2016-02-23T18:12:38.217Z"
+            },
+            "b": {
+                "boardName": "b",
+                "expiresAt": null,
+                "level": "READ_ONLY",
+                "reason": "",
+                "postNumber": null,
+                "createdAt": "2016-02-23T18:12:38.217Z"
+            },
+            ...
+        },
+        "ipv4": "5.254.**.***"
+    },
+    ...
+]
+```
+
+On any error, an error object is returned.
+
+Example:
+
+```
+/api/bannedUsers.json
+
+{
+    "title": "Error",
+    "errorMessage": "Error",
+    "errorDescription": "Not enough rights"
 }
 ```
 
