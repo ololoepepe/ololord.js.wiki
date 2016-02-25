@@ -47,11 +47,41 @@ Possible values:
 * `"ddos"` Log after the request IP address has been mormalized, and before the DDoS protection middleware is reached (recommended).
 * `"static"` Log after the request has passed DDoS protection middleware, and before static content serving middleware is reached (recommended if a DDoS attack causes log files to become pollutted with denied requests).
 * `"middleware"` Log after the request has passed static content serving middleware, and before other middlewares are reached (recommended if static content request logs pollute the log file too much).
-* `"request"` Log after the request has passed all middlewares, and before the Express router is reached.
+* `"request"` Log after the request has passed all middlewares, and before an Express handler is reached.
 
 ##### `system.log.middleware.excludes`
 
+An array of paths which must not be logged.
+
+Defaults to `[]` (an empty array).
+
+Example (exact string matching):
+
+```
+{ "string": "/action/deletePost" }
+```
+
+Example (regular expression matching):
+
+```
+{
+    "regexp": "^/action/create[a-z]+$",
+    "flags": "i"
+}
+```
+
 ##### `system.log.middleware.verbosity`
+
+Logging verbosity.
+
+Defaults to `"ip"`.
+
+Possible values:
+
+* `"all"` Log everything: the IP address, the path, the query, and the `POST` request form fields (if the request method is `POST`). **Note:** the forms fields are parsed only once.
+* `"query"` Log the IP address, the path, and the query.
+* `"path"` Log both the IP address and the path.
+* `"ip"` Log only the IP address.
 
 ##### ``
 
