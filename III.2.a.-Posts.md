@@ -1,6 +1,10 @@
 #### Contents
 
-
+* [[Get specific post|III.2.a. Posts#get-specific-post]]
+* [[Get last post number on a specific board|III.2.a. Posts#get-last-post-number-on-a-specific-board]]
+* [[Get last post numbers on multiple boards|III.2.a. Posts#get-last-post-numbers-on-multiple-boards]]
+* [[Get last post number in a specific thread|III.2.a. Posts#get-last-post-number-in-a-specific-thread]]
+* [[Get last post numbers in multiple threads|III.2.a. Posts#get-last-post-numbers-in-multiple-threads]]
 
 #### Requests
 
