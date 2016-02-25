@@ -1,65 +1,42 @@
-# Configuration
+Refer to [[I.4. Basic configuration|I.4. Basic configuration]] for instructions on how to create a configuration file.
 
-Create ```config.json```. You may also create another configuration files (```config.json``` and ```config-dev.json``` are git-ignored) and specify them as command line parameters:
-```
-./app.js ./config-dev.json
-```
-or 
-```
-./app.js /absolute/path/to/your-config.json
-```
-See ```config.json.example``` or ```config-dev.json.example``` for examples.
+#### Configuration example
+
+**Note:** See also `config.json.example` for an example.
 
 ```
+Actual file name must be config.json.
+
+Example:
+
 {
     "system": {
-        "workerCount": 1, /*Number of worker processes.
-                            Defaults to CPU core count.*/
+        "workerCount": 1,
         "log": {
-            "targets": [ /*Log targets. Possible values: "console", "file".
-                           Defaults to ["console", "file"].*/
+            "targets": [
                 "console",
                 "file"
             ],
-            "maxSize": 1048576, /*Maximum log file size. When exceeding the size,
-                                  the file is backed up and a new one is created.
-                                  Defaults to 1 MB (1048576 bytes)*/
-            "backups": 100, /*Maximum number of backed up log files.
-                              Defaults to 100.*/
+            "maxSize": 1048576,
+            "backups": 100,
             "middleware": {
-                "before": "", /*Possible values: "none" (do not log),
-                                "request" (log requests that passed middlewares),
-                                "middleware" (log before normal middlewares),
-                                "static" (log before serving static files),
-                                "all" (log before any middleware).
-                                Defaults to "none".*/
-                "verbosity": "ip" /*Possible values: "none" (do not log),
-                                    "ip" (IP only), "path" (IP+path),
-                                    "all" (IP+path+query).
-                                    Defaults to "ip".*/
-                "exclude": [ /*List of paths of requests
-                               that do not need to be logged*/
-                    { "string": "/action/deletePost" }, /*Exact match.*/
-                    {  /*Regular expression match.*/
+                "before": "ddos",
+                "exclude": [
+                    { "string": "/action/deletePost" },
+                    {
                         "regexp": "^/action/create[a-z]+$",
                         "flags": "i"
                     }
                 ],
+                "verbosity": "all"
             }
         },
-        "fileDownloadProxy": "", /*Proxy used to download files attached by link.
-                                   Example: 123.45.57.89:8080.*/
-        "fileDownloadProxyAuth": "", /*Proxy user/password.
-                                      Example: user:password.*/
-        "searchLimit": 100, /*Maximum number of posts returned for a search
-                              query. Used to prevent attacks using
-                              highly resource-consuming search system.*/
-        "tmpPath": "", /*Path to temporary files (HTML/JSON cache and uploads).
-                         By default it is the ./tmp subdirectory.*/
-        "regenerateCacheOnStartup": false, /*If true, the cache will be
-                                             regenerated on every startup.*/
-        "redis": { /*Redis connection options. Below are the defaults.
-                     Please, refer to Redis documentation for details.*/
+        "fileDownloadProxy": "",
+        "fileDownloadProxyAuth": "",
+        "searchLimit": 100,
+        "tmpPath": "/tmp/ramdisk",
+        "regenerateCacheOnStartup": false,
+        "redis": {
             "port": 6379,
             "host": "127.0.0.1",
             "family": 4,
@@ -68,29 +45,23 @@ See ```config.json.example``` or ```config-dev.json.example``` for examples.
         }
     },
     "server": {
-        "port": 8080, /*The port to listen to.*/
-        "ddosProtection": { /*See: https://www.npmjs.com/package/ddos-express*/
-            "enabled": true, /*Enable/disable simple DDoS protection.
-                               By default it is enabled.*/
-            "static": false, /*Protect static files against DDoS.
-                               Disabled by default.*/
-            "errorData": "Not so fast!", /*Error message returned when
-                                           DDoS is recognized. May be HTML.*/
-            "errorCode": 429, /*Error code set when DDoS is recognized.*/
-            "weight": 1, /*Default request weight.*/
-            "maxWeight": 10, /*Maximum allowed request weight.*/
-            "checkInterval": 1000, /*Interval of checking weights
-                                     (in milliseconds).*/
+        "port": 8080,
+        "ddosProtection": {
+            "enabled": true,
+            "static": false,
+            "errorData": "Not so fast!",
+            "errorCode": 429,
+            "weight": 1,
+            "maxWeight": 10,
+            "checkInterval": 1000,
             "rules": [
                 {
-                    "regexp": "^/api.*", /*Regular-expression-based rule.*/
-                    "maxWeight": 6, /*Maximum allowed weight for this path.*/
-                    "queueSize": 4 /*Up to 4 requests will be added to the
-                                     request queue.*/
+                    "regexp": "^/api.*",
+                    "maxWeight": 6,
+                    "queueSize": 4
                 },
                 {
-                    "string": "/action/search", /*String-based rule
-                                                  (exact match).*/
+                    "string": "/action/search",
                     "maxWeight": 1
                 },
                 {
@@ -100,87 +71,66 @@ See ```config.json.example``` or ```config-dev.json.example``` for examples.
             ]
         },
         "rss": {
-            "enabled": true, /*Enable RSS feed generation.
-                               By default it is enabled.*/
-            "ttl": 60, /*Time (in minutes) after the lapse of which
-                         RSS is generated again.*/
-            "postCount": 500 /*Maximum post count int the feed.*/
+            "enabled": true,
+            "ttl": 60,
+            "postCount": 500
         },
         "chat": {
-            "ttl": 10080 /*Time (in minutes) after which private chat messages
-                           are deleted if chat is inactive.*/
+            "ttl": 10080
         },
-        "youtubeApiKey": "" /*YouTube API key for video information retrieving.*/
+        "youtubeApiKey": ""
     },
-    "permissions": { /*User action permissions.*/
-        "seeUserIp": "ADMIN" /*Determines which users may see other users IPs.*/
+    "permissions": {
+        "seeUserIp": "ADMIN"
     },
     "site": {
-        "locale": "en", /*The site will be localized using this locale.*/
-        "protocol": "http", /*Default site protocol.
-                              If your site enorces SSL/TLS, change it to https.*/
-        "domain": "localhost:8080", /*Your site domain name.
-                                      You must change this.*/
-        "pathPrefix": "", /*Should be specified if there are several sites
-                            running on the same host.*/
-        "dateFormat": "MM/DD/YYYY HH:mm:ss", /*Most of the dates on the site
-                                              will be formatted using this.*/
-        "timeOffset": 0, /*Server GMT time offset.*/
-        "tripcodeSalt": "ololo", /*Salt added to user hashpass when generating
-                                   tripcodes. Change this to some secret string.*/
-        "maxSearchQueryLength": 50, /*Maximum allowed search query length.*/
+        "locale": "en",
+        "protocol": "http",
+        "domain": "localhost:8080",
+        "dateFormat": "MM/DD/YYYY HH:mm:ss",
+        "timeOffset": 0,
+        "tripcodeSalt": "ololo",
+        "maxSearchQueryLength": 50,
         "vkontakte": {
-            "integrationEnabled": false, /*Enables Vkontakte
-                                           (Russian social network) integration.
-                                           See also /markup.html*/
-            "appId": 0, /*Refer to https://vk.com/dev/main*/
-            "accessToken": "" /*Acquiring a token is described below.*/
+            "integrationEnabled": false,
+            "appId": "Your VK app ID",
+            "accessToken": "Your VK access token"
         },
         "twitter": {
-            "integrationEnabled": true /*Allows integration of twits into pages
-                                         by simply pasting the links.
-                                         See also /markup.html*/
+            "integrationEnabled": true
         },
-        "extraScripts": { /*Allows to add custom scripts to pages.*/
-            "boardPage": [ /*Pages are specified by template names.*/
-                { "fileName": "custom/myScript.js" }, /*Local script file name.*/
-                { "source": "http://ajax.aspnetcdn.com/ajax/jquery.validate/1.14.0/jquery.validate.min.js" } /*External script file link.*/
+        "extraScripts": {
+            "boardPage": [
+                { "fileName": "custom/myScript.js" },
+                { "source": "http://ajax.aspnetcdn.com/ajax/jquery.validate/1.14.0/jquery.validate.min.js" }
             ]
         }
     },
     "board": {
-        "bumpLimit": 500, /*Number of posts after which a thread stops being
-                            bumped when new posts are added.*/
-        "postLimit": 1000, /*Maximum number of posts per one thread.*/
-        "threadLimit": 200, /*Maximum number of threads per board.*/
-                            /*Archival threads does not count.*/
-        "threadsPerPage": 20, /*Well, that's obvious.*/
-        "archiveLimit": 0, /*Maximum number of threads to be archived.*/
-        "captchaEnabled": true, /*Enable/disable captcha. Defaults to true.*/
-        "captchaQuota": 10, /*Number of posts a user can make after solving
-                              captcha. The post made when solving captcha
-                              does NOT count. (So in this case we actually have
-                              11 posts per one captcha).*/
-        "launchDate": "", /*Site launch date in ISO date format.*/
-        "maxFileSize": 15728640, /*Maximum file size in bytes
-                                   (1 KB is 1024 bytes).*/
+        "bumpLimit": 500,
+        "postLimit": 1000,
+        "threadLimit": 200,
+        "threadsPerPage": 20,
+        "archiveLimit": 1000,
+        "captchaEnabled": true,
+        "captchaQuota": 10,
+        "launchDate": "2015-02-12T21:00:00",
+        "maxFileSize": 15728640,
         "b": {
-            "captchaQuota": 0 /*Overwrites global board settings.*/
+            "captchaQuota": 0
         },
         "soc": {
-            "hidden": true, /*The board will not appear in navigation bar,
-                              but will be accessible by URL.*/
-            "launchDate": "" /*This specific board launch date.*/
+            "hidden": true,
+            "launchDate": "2015-02-16T20:00:00"
         },
         "int": {
-            "showWhois": true /*Information about poster location
-                                (country/city/flag) will be shown.*/
+            "showWhois": true
         },
         "rf": {
-            "postingEnabled": false /*Enable/disable posting on a board.*/
+            "postingEnabled": false
         },
         "3dpd": {
-            "maxFileCount": 3 /*Maximum file count per post. Defaults to 1.*/
+            "maxFileCount": 3
         },
         "echo": {
             "acceptedExternalBoardLinks": [
@@ -189,38 +139,42 @@ See ```config.json.example``` or ```config-dev.json.example``` for examples.
                 "https?://410chan.org/[a-z]+/res/\\d+\\.html",
                 "https://boards.4chan.org/[a-z]+/thread/\\d+/[a-zA-Z0-9\\-_]+",
                 "https?://2ch.hk/[a-z]+/res/\\d+\\.html"
-            ] /*Accepted external thread links. Specific to /echo/ board.*/
+            ]
         }
     },
     "captcha": {
         "google-recaptcha": {
-            "privateKey": "", /*Captcha private key*/
-            "publicKey": "" /*Captcha public key (will be available to users)*/
+            "privateKey": "Your Google reCAPTCHA private key",
+            "publicKey": "Your Google reCAPTCHA public key"
         },
         "google-recaptcha-v1": {
-            "privateKey": "",
-            "publicKey": ""
+            "privateKey": "Your Google reCAPTCHA v1 private key",
+            "publicKey": "Your Google reCAPTCHA v1 public key"
         },
         "yandex-captcha-elatm": {
-            "privateKey": ""
+            "privateKey": "Your Yandex captcha private key"
         },
         "yandex-captcha-estd": {
-            "privateKey": ""
+            "privateKey": "Your Yandex captcha private key"
         },
         "yandex-captcha-rus": {
-            "privateKey": ""
+            "privateKey": "Your Yandex captcha private key"
         },
         "codecha": {
-            "privateKey": "",
-            "publicKey": ""
+            "privateKey": "Your Codecha private key",
+            "publicKey": "Your Codecha public key"
         }
     }
 }
 ```
 
-# Vkontakte
+#### Configuration options
 
-## Acquiring access token
+##### ``
+
+
+
+#### Acquiring Vkontakte access token
 
 To acquire Vkontakte access token, use this link:
 
