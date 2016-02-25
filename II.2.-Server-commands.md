@@ -11,7 +11,7 @@
 * [[stop|II.2. Server commands#stop]]
 * [[start|II.2. Server commands#start]]
 * [[reload-templates|II.2. Server commands#reload-templates]]
-* [[rerender-posts [board]|II.2. Server commands#rerender-posts-board]]
+* [[rerender-posts|II.2. Server commands#rerender-posts-board]]
 * [[regenerate|II.2. Server commands#regenerate]]
 * [[rebuild-search-index|II.2. Server commands#rebuild-search-index]]
 
