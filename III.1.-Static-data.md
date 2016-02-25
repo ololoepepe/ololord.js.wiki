@@ -1,6 +1,6 @@
 Static data is retrieved using HTTP `GET` method. No changes on the server side are made. The data returned is guaranteed to not change until the server is restarted, so it may be cached safely.
 
-#### Table of contents
+#### Сontents
 
 * [[Get base site description|III.1. Static data#get base site description]]
 * [[Get specific board description|III.1. Static data#get specific board description]]
