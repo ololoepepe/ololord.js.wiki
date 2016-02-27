@@ -1,5 +1,9 @@
 #### Contents
 
+* [[Create a post|III.3.a. Posts#create-a-post]]
+* [[Edit a post|III.3.a. Posts#edit-a-post]]
+* [[Delete a post|III.3.a. Posts#delete-a-post]]
+
 #### Requests
 
 ##### Create a post
