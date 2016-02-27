@@ -1,6 +1,53 @@
-## Markup text
+#### Contents
 
-### Request
+#### Requests
+
+##### Search for posts
+
+```
+/action/search
+```
+
+Searches for posts with the text/subject satisfying the search query. Returns an object containing the found posts. Queried words are highlighted.
+
+**Note:** Unlike other `POST` requests, this one does not change anything on the server.
+
+The required fields are:
+
+* `query` Search query containing space-separated entries in the following format:
+ + `+word` Post must contain the word.
+ + `-word` Post must NOT contain the word.
+ + `word` Post may contain the word.
+ + `"two words"` Phrase treated as an integral word. The above prefixes may be applied to the phrase.
+
+The optional fields are:
+
+* `boardName` Name of the board where to search for posts. `*` may be used to search on all boards (the default).
+
+Example:
+
+```
+/action/search { query=+test&boardName=d }
+
+{
+    "searchQuery": "+test",
+    "searchBoard": "d",
+    "phrases": [
+        "test"
+    ],
+    "searchResults": [
+        {
+            "boardName": "b",
+            "postNumber": 31194,
+            "threadNumber": 7770,
+            "subject": "",
+            "text": "A test post."
+        }
+    ]
+}
+```
+
+##### Markup text
 
 ```
 /action/markupText
@@ -141,50 +188,3 @@ Returns an empty object.
 ### Error
 
 On any error returns an error object. See [[Error object|Server API#error object]] for details.
-
-## Search for posts
-
-```
-/action/search
-```
-
-### Fields
-
-#### query
-
-Search query.
-
-* ```+word``` — post must contain the word
-* ```-word``` — post must NOT contain the word
-* ```word``` — post may contain the word
-* ```"two words"``` — phrase treated as an integral word
-
-#### boardName
-
-Name of the board where to search for posts. Use ```*``` to search on all boards.
-
-### Effect
-
-Searches for posts with the text/subject satisfying the search query.
-
-### Result
-
-Returns an object containing found posts. Queried words are highlighted.
-
-### Result exmaple
-
-```
-{
-    "searchQuery": "word",
-    "searchBoard": "b",
-    "searchResults": [
-        {
-            "boardName": "b",
-            "postNumber": 31194,
-            "threadNumber": 7770,
-            "subject": "root",
-            "text": "ome text <b><font color=\"red\">word</font></b> more text"
-        }
-    ]
-}
-```
