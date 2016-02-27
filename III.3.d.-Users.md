@@ -51,32 +51,38 @@ Example:
 }
 ```
 
-## Delall
-
-**Note:** a user must have access level ```MODER``` or higher to move a thread.
+##### Delete all user threads and posts on selected boards
 
 ```
 /action/delall
 ```
 
-### Fields
+Deletes all user's threads and posts on the specified boards. Returns an empty object.
 
-#### userIp
+**Note:** Your access level must be `MODER` or higher, and higher than the level of the target user.
 
-IP of a user whose posts are subject to deletion.
+The required fields are:
 
-#### boardName
+* `userIp` IP address of the user whose posts are subject to deletion.
 
-Name of a board on which the specified user's post must be deleted. Use ```*``` to delete the user's posts on all boards.
+Fields specifying the selected boards should follow the template: `board_BOARD`, where the `BOARD` part is a board name, and is equal to the field's value.
 
-### Effect
+Example:
 
-Deletes all user's posts on a specified board (or on all boards). Threads are deleted as threads (surprise!).
+```
+/action/delall { userIp=192.168.0.3&board_b=b&board_d=d }
 
-### Result
+{}
+```
 
-Returns an empty object.
+On any error, an error object is returned.
 
-### Error
+```
+/action/delall { userIp=192.168.0.3&board_b=b&board_c=c }
 
-On any error returns an error object. See [[Error object|Server API#error object]] for details.
+{
+    "title": "Error",
+    "errorMessage": "Error",
+    "errorDescription": "Invalid board"
+}
+```
