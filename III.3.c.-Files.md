@@ -1,48 +1,62 @@
-## Add files
+#### Contents
 
-### Request
+#### Requests
+
+##### Add files to a post
 
 ```
 /action/addFiles
 ```
 
-### Fields
+Adds specified files to the target post if total post count does not exceed the maximum file count for the board. Returns an object containing the post number, board name and thread number.
 
-#### boardName
+The required fields are:
 
-Name of the board of the target post.
+* `boardName` The board of the target post.
+* `postNumber` The number of the post to add files to.
 
-#### postNumber
+The optional fields are:
 
-Number of the target post.
+* `password` The password that was specified when the post was created. Not required if the `hashpass` cookie is set.
 
-#### file_\<id\>
+File field names should follow the template: `file_ID`, where `ID` is an identifier unique for each file.
 
-File. Optional on some boards. ```<id>``` should be unique and correspond to the ```file_<id>_rating``` field. Files with no data (zero size) are ignored.
+Files may also be specified as URLs, in which case the field name must follow the template: `file_url_ID`, where `ID` is an identifier unique for each file URL, and the value of the field should be either a URL (for example, `http://site.com/files/image.jpg`), or a special URL-like string, like: `vk://UID_TID/TITLE`, where `UID` is a Vkontakte user ID, `TID` is a Vkontakte audio track ID, and `TITLE` is a track title. In that case, the file or a Vkontakte audio-track will be downloaded by the server.
 
-#### file_url_\<id\>
+One more option to attach file(s) is to pass a list of file hashes, separated by commas as a value of the `fileHashes` field. In that case, the files will be copied if they exist in the database.
 
-File URL. Optional on some boards. ```<id>``` should be unique and correspond to the ```file_<id>_rating``` field. Files specified by URLs will be downloaded on the server side. Files with no data (zero size) are ignored.
+To set file rating, the `file_ID_rating` field may be used, where `ID` matches the ideintifier of `file_ID` or `file_url_ID` fields, or the hash of the corresponding file passed in the `fileHashes` field. The following file ratings are supported:
 
-#### file_\<id\>_rating
+* `SFW` Safe for work (no socially condemned content). The default.
+* `R-15` Restricted for 15 years (contains ecchi, idols, violence).
+* `R-18` Restricted for 18 years (genitalis, coitus, offensive religious/racist/nationalist content).
+* `R-18G` Restricted for 18 years, guidance advised (shemale, death, guro, scat, defecation, urination, etc.).
 
-Value: ```SFW```|```R-15```|```R-18```|```R-18G```. Optional. Defaults to ```SFW```. ```<id>``` must correspond to the ```file_<id>``` or ```file_url_<id>``` field.
+Example:
 
-#### password
+```
+/action/addFiles { boardName=b&postNumber=12345&file_url_1=http://site.com/files/image.png }
 
-This field is used to add files to a post if ```hashpass``` is not specified (either for the request or for the post).
+{
+    "boardName": "b",
+    "postNumber": 12345,
+    "threadNumber": 9000
+}
+```
 
-### Effect
+On any error, an error object is returned.
 
-Adds specified files to the target post if total post count does not exceed the maximum file count for the board.
+Example:
 
-### Result
+```
+/action/addFiles { boardName=b&postNumber=12345&file_url_1=http://site.com/files/image.png }
 
-Returns an object with short post description (```boardName```, ```threadNumber``` and ```postNumber``` fields).
-
-### Error
-
-On any error returns an error object. See [[Error object|Server API#error object]] for details.
+{
+    "title": "Error",
+    "errorMessage": "Error",
+    "errorDescription": "Too many files"
+}
+```
 
 ## Edit audio tags
 
