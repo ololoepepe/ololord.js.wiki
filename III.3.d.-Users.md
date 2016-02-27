@@ -16,14 +16,12 @@ The required fields are:
 
 * `userIp` IP address of the user to ban. May be specified either in IPv4 or IPv6 form.
 
-The optional fields are:
-
-Ban levels for each board is specified using the set of the following fields:
+Ban levels for each board are specified using the set of the following fields:
 
 * `banBoard_BOARD` Name of the board to ban a user on. The `BOARD` part of the field name must match it's value.
 * `banLevel_BOARD` Ban level on the corresponding board. **Optional.** The `BOARD` part of the field name must match the `BOARD` part of the field name of the `banBoard_BOARD` field. Possible values:
  + `NONE` Or any other value. The user will not be banned. The default.
- + `READ_ONLY` THe user will only be able to read threads/posts.
+ + `READ_ONLY` The user will only be able to read threads/posts.
  + `NO_ACCESS` The user will not be able to create or read threads/posts.
 * `banExpires_BOARD` Time (in the `YYYY/MM/DD HH:mm` format) when the ban expires. **Optional.** The `BOARD` part of the field name must match the `BOARD` part of the field name of the `banBoard_BOARD` field.
 * banReason_BOARD` Ban reason. A `string`. **Optional.** The `BOARD` part of the field name must match the `BOARD` part of the field name of the `banBoard_BOARD` field.
@@ -79,6 +77,53 @@ On any error, an error object is returned.
 
 ```
 /action/delall { userIp=192.168.0.3&board_b=b&board_c=c }
+
+{
+    "title": "Error",
+    "errorMessage": "Error",
+    "errorDescription": "Invalid board"
+}
+```
+
+##### Register a user
+
+```
+/api/registerUser
+```
+
+Registers a user, assigning the access levels for each board. Returns an object containing the user's hashpass.
+
+**Note:** Your access level must be `SUPERUSER`.
+
+The required fields are:
+
+* `password` Either a password or a hashpass. The password is stored as a SHA-1 hash in the database. Hashpass is recognized automatically.
+
+Access levels for each board are specified using the set of the following fields:
+
+* `accessLevelBoard_BOARD` Name of the board to assign the user's access level on. The `BOARD` part of the field name must match it's value.
+* `accessLevel_BOARD` Access level of the user on the corresponding board. **Optional.** The `BOARD` part of the field name must match the `BOARD` part of the field name of the `accessLevelBoard_BOARD` field. Possible values:
+ + `NONE` The user will not have any special privileges. The default.
+ + `USER` The user will have minimal registered user priveleges. See [[Registration and access levels|II.7.b. Registration and access levels]] for details.
+ + `MODER` The user will have moderator privileges. See [[Registration and access levels|II.7.b. Registration and access levels]] for details.
+ + `ADMIN` The user will have administrator privileges. See [[Registration and access levels|II.7.b. Registration and access levels]] for details.
+
+Example:
+
+```
+/api/registerUser { password=****************&accessLevelBoard_b=b&accessLevel_b=MODER }
+
+{
+    "hashpass": "****************************************"
+}
+```
+
+On any error, an error object is returned.
+
+Example:
+
+```
+/api/registerUser { password=****************&accessLevelBoard_c=c&accessLevel_c=MODER }
 
 {
     "title": "Error",
