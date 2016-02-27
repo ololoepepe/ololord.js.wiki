@@ -73,7 +73,7 @@ Example:
 /action/editPost
 ```
 
-Modifies an existing post. Returns an empry object.
+Modifies an existing post. Returns an object containing the edited post number and board name.
 
 **Note:** Your access level must be MODER or higher, and higher than the level of a user who created the post.
 
@@ -99,6 +99,11 @@ Example:
 
 ```
 /action/editPost { boardName=b&postNumber=12345&text=new_text }
+
+{
+    "boardName": "b",
+    "postNumber": 12345
+}
 ```
 
 On any error, an error object is returned:
@@ -115,36 +120,45 @@ Example:
 }
 ```
 
-## Delete post
-
-### Request
+##### Delete a post
 
 ```
 /action/deletePost
 ```
 
-### Fields
+Deletes the specified post. If a post is the first post in a thread, deletes the entire thread. Returns an object containing the deleted post number and board name.
 
-#### boardName
+The required fields are:
 
-Name of the board of the target post.
+* `boardName` The board of a post to delete.
+* `postNumber` The number of a post to delete.
 
-#### postNumber
+The optional fields are:
 
-Numbr of the target post.
+* `password` The password that was specified when the post was created. Not required if the `hashpass` cookie is set.
+* `archived` If the value of this field is `"true"`, and the post is the first post in the corresponding thread, the thread is deleted from the archive. Otherwise, the thread or the post is deleted as a normal post/thread. **Note:** deleting posts from an archived threads is not allowed.
 
-#### password
+Example:
 
-This field is used to delete a post if ```hashpass``` is not specified (either for the request or for the post).
+```
+/action/deletePost { boardName=b&postNumber=12345 }
 
-### Effect
+{
+    "boardName": "b",
+    "postNumber": 12345
+}
+```
 
-Deletes the specified post. If a post is the first post in a thread, deletes entire thread.
+On any error, an error object is returned:
 
-### Result
+Example:
 
-Returns an object with short thread description (```boardName``` and ```threadNumber``` fields).
+```
+/action/deletePost { boardName=b&postNumber=100500 }
 
-### Error
-
-On any error returns an error object. See [[Error object|Server API#error object]] for details.
+{
+    "title": "Error",
+    "errorMessage": "Error",
+    "errorDescription": "No such post"
+}
+```
