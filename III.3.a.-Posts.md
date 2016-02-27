@@ -30,7 +30,7 @@ The optional fields are:
 * `email` Either an e-mail or the special value `"sage"` (case-insensitive) to indicate that a post must not bump (lift up) the thread.
 * `name` User's name (nothing to do with the login, just any `string`).
 * `tripcode` If the value of this field is `"true"` and the user is logged in, a [tripcode](https://en.wikipedia.org/wiki/Imageboard#Tripcodes) is attached to the post.
-* `signAsOp` If the user who made this post and the user who made the first post of the thread (the OP) are the same user, the special `[OP]` sign is attached to the post.
+* `signAsOp` If the user who made this post and the user who made the first post of the thread (the OP) are the same user, the special `[OP]` sign is attached to the post if the value if `"true"`.
 * `subject` The subject of the post.
 
 You may also attach files to the post (at least one file is required if the `text` field is empty). File field names should follow the template: `file_ID`, where `ID` is an identifier unique for each file.
