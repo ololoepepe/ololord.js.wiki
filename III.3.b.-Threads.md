@@ -74,14 +74,14 @@ Example:
 /action/setThreadFixed
 ```
 
-Marks the target thread as fixed or not fixed. A fixed thread is displayed above regular non-fixed threads.  Returns an object containing the thread number and board name of the target thread.
+Marks the target thread as fixed or not fixed. A fixed thread is displayed above regular non-fixed threads. Returns an object containing the thread number and board name of the target thread.
 
 **Note:** Your access level must be MODER or higher, and higher than the level of a user who created the thread.
 
 The required fields are:
 
 * `boardName` Name of the board of the target thread.
-* `threadNumber` Numbr of the target thread.
+* `threadNumber` Number of the target thread.
 
 The required fields are:
 
@@ -112,73 +112,93 @@ Example:
 }
 ```
 
-## Set thread closed
-
-**Note:** a user must have access level ```MODER``` or higher to make a thread closed/opened.
+##### Mark a thread as closed
 
 ```
 /action/setThreadClosed
 ```
 
-### Fields
+Marks the target thread as closed or not closed. One can not create posts in a closed thread. Returns an object containing the thread number and board name of the target thread.
 
-#### boardName
+**Note:** Your access level must be MODER or higher, and higher than the level of a user who created the thread.
 
-Name of the board of the target thread.
+The required fields are:
 
-#### threadNumber
+* `boardName` Name of the board of the target thread.
+* `threadNumber` Number of the target thread.
 
-Numbr of the target thread.
+The required fields are:
 
-#### closed
+* `closed` Determines if a thread should be marked as closed or not. If the value is `"true"`, the thread is marked as closed, otherwise it is marked as not closed.
 
-Determines if a thread should be marked as closed or not. Values: ```true```|```false``` (strings, not booleans, because HTTP POST does not support booleans).
+Example:
 
-### Effect
+```
+/action/setThreadClosed { boardName=b&threadNumber=9000&closed=true }
 
-Marks the target thread as closed or not opened.
+{
+    "boardName": "b",
+    "threadNumber": 9000
+}
+```
 
-### Result
+On any error, an error object is returned.
 
-Returns an object with short thread description (```boardName``` and ```threadNumber``` fields).
+Example:
 
-### Error
+```
+/action/setThreadClosed { boardName=b&threadNumber=100500 }
 
-On any error returns an error object. See [[Error object|Server API#error object]] for details.
+{
+    "title": "Error",
+    "errorMessage": "Error",
+    "errorDescription": "No such thread"
+}
+```
 
-## Set thread unbumpable
-
-**Note:** a user must have access level ```MODER``` or higher to make a thread unbumpable.
+##### Mark a thread as unbumpable
 
 ```
 /action/setThreadUnbumpable
 ```
 
-### Fields
+Marks the target thread as unbumpable or bumpable. One's posts does not bump an (lift up) an unbumpable thread. Returns an object containing the thread number and board name of the target thread.
 
-#### boardName
+**Note:** Your access level must be MODER or higher, and higher than the level of a user who created the thread.
 
-Name of the board of the target thread.
+The required fields are:
 
-#### threadNumber
+* `boardName` Name of the board of the target thread.
+* `threadNumber` Numbr of the target thread.
 
-Numbr of the target thread.
+The optional fields are:
 
-#### unbumpable
+* `unbumpable` Determines if a thread should be marked as unbumpable or not. If the value is `"true"`, the thread is marked as unbumpable, otherwise it is marked as bumpable.
 
-Determines if a thread should be marked as unbumpable. Values: ```true```|```false``` (strings, not booleans, because HTTP POST does not support booleans).
+Example:
 
-### Effect
+```
+/action/setThreadUnbumpable { boardName=b&threadNumber=9000&unbumpable=true }
 
-Marks the target thread as unbumpable or bumpable. Unbumpable threads are not bumped on new posts.
+{
+    "boardName": "b",
+    "threadNumber": 9000
+}
+```
 
-### Result
+On any error, an error object is returned.
 
-Returns an object with short thread description (```boardName``` and ```threadNumber``` fields).
+Example:
 
-### Error
+```
+/action/setThreadUnbumpable { boardName=b&threadNumber=100500 }
 
-On any error returns an error object. See [[Error object|Server API#error object]] for details.
+{
+    "title": "Error",
+    "errorMessage": "Error",
+    "errorDescription": "No such thread"
+}
+```
 
 ## Move thread
 
