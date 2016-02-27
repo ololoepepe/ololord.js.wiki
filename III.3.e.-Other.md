@@ -47,57 +47,68 @@ Example:
 }
 ```
 
+On any error, an error object is returned:
+
+```
+/action/search { query=+test&boardName=c }
+
+{
+    "title": "Error",
+    "errorMessage": "Error",
+    "errorDescription": "Invalid board"
+}
+```
+
 ##### Markup text
 
 ```
 /action/markupText
 ```
 
-### Fields
+Applies markup to the text. Returns an object representing the parsed post draft.
 
-#### boardName
+**Note:** Unlike other `POST` requests, this one does not change anything on the server.
 
-Name of the board to create post on.
+The required fields are:
 
-#### email
+* `boardName` The board context to mark the post up within.
+* `text` The message.
+* `markupMode` List of markup rule groups used to render the `text`. Defaults to `"EXTENDED_WAKABA_MARK,BB_CODE"`. May contain the following strings (typically separated by a comma ","):
+ + `"EXTENDED_WAKABA_MARK"`
+ + `"BB_CODE"`
+* `tripcode` If the value of this field is `"true"` and the user is logged in, a [tripcode](https://en.wikipedia.org/wiki/Imageboard#Tripcodes) is generated and included in the resulting object.
+* `signAsOp` Has no effect, the value is just added to the resulting object if the value if `"true"`.
 
-Poster e-mail. Optional.
+Example:
 
-#### name
+```
+/action/markupText { boardName=b&text=[b]bold[/b] }
 
-Poster name. Optional.
+{
+    "boardName": "b",
+    "text": "<b>bold</b>",
+    "rawText": "[b]bold[/b]",
+    "options": {
+        "signAsOp": false,
+        "showTripcode": false
+    },
+    "createdAt": "2016-02-27T13:17:08.541Z"
+}
+```
 
-#### subject
+On any error, an error object is returned.
 
-Thread subject. Optional.
+Example:
 
-#### text
+```
+/action/markupText { boardName=c&text=[b]bold[/b] }
 
-Post text.
-
-#### signAsOp
-
-Value: ```true```|```false```. Optional. Defaults to ```false```. If ```true```, the ```[OP]``` sign will be added to the first thread post.
-
-#### tripcode
-
-Value: ```true```|```false```. Optional. Defaults to ```false```. If ```true``` and the ```hashpass``` cookie is not empty, the tripcode will be added to the post.
-
-#### markupMode
-
-Value: ```NONE```|```EXTENDED_WAKABA_MARK```|```BB_CODE```|```EXTENDED_WAKABA_MARK,BB_CODE```. Optional. Defaults to ```NONE```. The post text will be rendered using the specified markup mode.
-
-### Effect
-
-Applies markup to the text and name/e-mail/etc. Returns parsed post draft for further usage.
-
-### Result
-
-Returns an object representing the parsed post draft.
-
-### Error
-
-On any error returns an error object See [[Error object|Server API#error object]] for details.
+{
+    "title": "Error",
+    "errorMessage": "Error",
+    "errorDescription": "Invalid board"
+}
+```
 
 ## Send private chat message
 
