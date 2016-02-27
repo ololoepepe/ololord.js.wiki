@@ -186,3 +186,39 @@ Example:
     "errorDescription": "No such user"
 }
 ```
+
+##### Unregister a user
+
+```
+/api/unegisteredUser
+```
+
+Unregisteres a user. Returns an empty object.
+
+**Note:** Your access level must be `SUPERUSER`.
+
+The required fields are:
+
+* `hashpass` The hashpass of the user.
+
+Example:
+
+```
+/api/unegisteredUser { hashpass=**************************************** }
+
+{}
+```
+
+On any error, an error object is returned.
+
+Example:
+
+```
+/api/unegisteredUser { hashpass=**************************************** }
+
+{
+    "title": "Error",
+    "errorMessage": "Error",
+    "errorDescription": "No such user"
+}
+```
