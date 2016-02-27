@@ -1,5 +1,11 @@
 #### Contents
 
+* [[Ban a user|III.3.d. Users#ban-a-user]]
+* [[Delete all user threads and posts on selected boards|III.3.d. Users#delete-all-user-threads-and-posts-on-selected-boards]]
+* [[Register a user|III.3.d. Users#register-a-user]]
+* [[Update a register user access levels|III.3.d. Users#update-a-register-user-access-levels]]
+* [[Unregister a user|III.3.d. Users#unregister-a-user]]
+
 #### Requests
 
 ##### Ban a user
