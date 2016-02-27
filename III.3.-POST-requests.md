@@ -1,4 +1,4 @@
-The requests must be made using HTTP `POST` request. The methods makes changes on the server side. The data returned may change at any time, so it should not be cached.
+The requests must be made using HTTP `POST` request. Request body must be `multipart/form-data`-encoded. The methods makes changes on the server side. The data returned may change at any time, so it should not be cached.
 
 #### Сontents
 
