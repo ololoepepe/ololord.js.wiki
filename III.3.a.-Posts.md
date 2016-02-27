@@ -2,7 +2,7 @@
 
 #### Requests
 
-##### Create post
+##### Create a post
 
 ```
 /action/createPost
@@ -19,8 +19,8 @@ The required fields are:
 The optional fields are:
 
 * `text` The message. Must not be empty if no files are attached.
-* `password` The password that may be used to delete the post later. Stored as a SHA-1 hash in the database.
-* `markupMode` List of markup rule groups used to render the `text`. May contain the following strings (typically separated by a comma ","):
+* `password` The password that may be used to edit or delete the post later. Stored as a SHA-1 hash in the database.
+* `markupMode` List of markup rule groups used to render the `text`. Defaults to `"EXTENDED_WAKABA_MARK,BB_CODE"`. May contain the following strings (typically separated by a comma ","):
  + `"EXTENDED_WAKABA_MARK"`
  + `"BB_CODE"`
 * `email` Either an e-mail or the special value `"sage"` (case-insensitive) to indicate that a post must not bump (lift up) the thread.
@@ -67,46 +67,53 @@ Example:
 }
 ```
 
-## Edit post
-
-**For moderators and administrators only.**
+##### Edit a post
 
 ```
 /action/editPost
 ```
 
-See [[Create post|Server API#create post]] for details.
+Modifies an existing post. Returns an empry object.
 
-### Additional fields compared to [[Create post|Server API#create post]]
+**Note:** Your access level must be MODER or higher, and higher than the level of a user who created the post.
 
-#### postNumber
+The required fields are:
 
-The number of a post to edit.
+* `boardName` The board of a post to edit.
+* `postNumber` The number of a post to edit.
 
-### Removed fields compared to [[Create post|Server API#create post]]
+The optional fields are:
 
-* ```file_<id>```
-* ```file_url_<id>```
-* ```file_<id>_rating```
-* ```fileHashes```
-* ```file```
-* ```captchaEngine```
-* ```signAsOp```
-* ```tripcode```
-
-#### password
-
-This field is used to edit a post if ```hashpass``` is not specified (either for the request or for the post).
+* `text` The message. Must not be empty if no files are attached to the post.
+* `password` The password that was specified when the post was created. Not required if the `hashpass` cookie is set.
+* `markupMode` List of markup rule groups used to render the `text`. Defaults to `"EXTENDED_WAKABA_MARK,BB_CODE"`. May contain the following strings (typically separated by a comma ","):
+ + `"EXTENDED_WAKABA_MARK"`
+ + `"BB_CODE"`
+* `email` Either an e-mail or the special value `"sage"` (case-insensitive) to indicate that a post must not bump (lift up) the thread.
+* `name` User's name (nothing to do with the login, just any `string`).
+* `subject` The subject of the post.
 
 **Note:** users with access level ```MODER``` and higher may edit posts of the users with access level lower then their own.
 
-### Result
+Example:
 
-Returns an object with short post description (```boardName``` and ```postNumber``` fields).
+```
+/action/editPost { boardName=b&postNumber=12345&text=new_text }
+```
 
-### Error
+On any error, an error object is returned:
 
-On any error returns an error object. See [[Error object|Server API#error object]] for details.
+Example:
+
+```
+/action/editPost { boardName=b&postNumber=100500 }
+
+{
+    "title": "Error",
+    "errorMessage": "Error",
+    "errorDescription": "No such post"
+}
+```
 
 ## Delete post
 
