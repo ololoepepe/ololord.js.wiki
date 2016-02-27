@@ -1,5 +1,11 @@
 #### Contents
 
+* [[Create a thread|III.3.b. Threads#Create a thread]]
+* [[Mark a thread as fixed|III.3.b. Threads#mark-a-thread-as-fixed]]
+* [[Mark a thread as closed|III.3.b. Threads#mark-a-thread-as-closed]]
+* [[Mark a thread as unbumpable|III.3.b. Threads#mark-a-thread-as-unbumpable]]
+* [[Move a thread to another board|III.3.b. Threads#move-a-thread-to-another-board]]
+
 #### Requests
 
 ##### Create a thread
