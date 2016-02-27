@@ -1,5 +1,9 @@
 #### Contents
 
+* [[Add files to a post|III.3.c. Files#add-files-to-a-post]]
+* [[Delete a file|III.3.c. Files#delete-a-file]]
+* [[Edit audio tags of a file|III.3.c. Files#edit-audio-tags-of-a-file]]
+
 #### Requests
 
 ##### Add files to a post
