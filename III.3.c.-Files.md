@@ -58,80 +58,92 @@ Example:
 }
 ```
 
-## Edit audio tags
-
-**Note:** This request will only succeed if the target file is an audio file (mime type is ```audio/*```).
-
-### Request
-
-```
-/action/editAudioTags
-```
-
-### Fields
-
-#### fileName
-
-Name of the file.
-
-#### album
-
-Track album.
-
-#### artist
-
-Track artist.
-
-#### title
-
-Track title.
-
-#### year
-
-Track release year.
-
-#### password
-
-This field is used to edit audio tags of a post if ```hashpass``` is not specified (either for the request or for the post).
-
-### Effect
-
-Changes the specified audio file's tags.
-
-### Result
-
-Returns an object with short post description (```boardName```, ```threadNumber``` and ```postNumber``` fields).
-
-### Error
-
-On any error returns an error object. See [[Error object|Server API#error object]] for details.
-
-## Delete file
-
-### Request
+## Delete a file
 
 ```
 /action/deleteFile
 ```
 
-### Fields
+Deletes the specified file. If the corresponding post text is null and there are no other files attached to the post, the operation will fail. Returns an object containing the post number, board name and thread number.
 
-#### fileName
+The required fields are:
 
-Name of the file to delete.
+* `fileName` The name of the target file.
 
-#### password
+The optional fields are:
 
-This field is used to delete a file if ```hashpass``` is not specified (either for the request or for the corresponding post).
+* `password` The password that was specified when the post the file is attached to was created. Not required if the `hashpass` cookie is set.
 
-### Effect
+Example:
 
-Deletes the specified file. If the corresponding post text is null and there are no other files attached to the post, the operation will fail.
+```
+/action/deleteFile { fileName=1456149490808.jpg }
 
-### Result
+{
+    "boardName": "b",
+    "postNumber": 12345,
+    "threadNumber": 9000
+}
+```
 
-Returns an object with short post description (```boardName```, ```threadNumber``` and ```postNumber``` fields).
+On any error, an error object is returned.
 
-### Error
+Example:
 
-On any error returns an error object. See [[Error object|Server API#error object]] for details.
+```
+/action/deleteFile { fileName=1456149490808.png }
+
+{
+    "title": "Error",
+    "errorMessage": "Error",
+    "errorDescription": "No such file"
+}
+```
+
+##### Edit audio tags of a file
+
+```
+/action/editAudioTags
+```
+
+Changes the specified audio file's tags. Returns an object containing the post number, board name and thread number.
+
+The required fields are:
+
+* `fileName` The name of the target file.
+
+The optional fields are:
+
+* `album` Track album.
+* `artist` Track artist.
+* `title` Track title.
+* `year` Track release year.
+* `password` The password that was specified when the post the file is attached to was created. Not required if the `hashpass` cookie is set.
+
+**Note:** This request will only succeed if the target file is an audio file (mime type is `audio/*`).
+
+Example:
+
+```
+/action/editAudioTags { fileName=1456102254423.mp3&title=the_title }
+
+{
+    "boardName": "b",
+    "postNumber": 12345,
+    "threadNumber": 9000
+}
+```
+
+On any error, an error object is returned.
+
+Example:
+
+```
+/action/editAudioTags { fileName=1456080943512.jpg&title=the_title }
+
+{
+    "title": "Error",
+    "errorMessage": "Error",
+    "errorDescription": "Not an audio file"
+}
+```
