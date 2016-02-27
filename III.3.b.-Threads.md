@@ -1,84 +1,72 @@
-## Create thread
+#### Contents
 
-### Request
+#### Requests
+
+##### Create a thread
 
 ```
 /action/createThread
 ```
 
-### Fields
+Creates a new thread on the specified board. Returns an object containing the created thread number and board name.
 
-#### boardName
+The required fields are:
 
-Name of the board to create thread on.
+* `boardName` The board to create the post on.
+* Captcha challenge and response fields. Depends on the captcha engine used. Not required if the captcha uota for the user is greater than 0.
 
-#### captchaEngine
+The optional fields are:
 
-Identifier of captcha engine used to solve/check captcha. Optional if user captcha quota is greater than 0 for the board.
+* `text` The message. Must not be empty if no files are attached.
+* `password` The password that may be used to edit or delete the thread later. Stored as a SHA-1 hash in the database.
+* `markupMode` List of markup rule groups used to render the `text`. Defaults to `"EXTENDED_WAKABA_MARK,BB_CODE"`. May contain the following strings (typically separated by a comma ","):
+ + `"EXTENDED_WAKABA_MARK"`
+ + `"BB_CODE"`
+* `email` an e-mail.
+* `name` User's name (nothing to do with the login, just any `string`).
+* `tripcode` If the value of this field is `"true"` and the user is logged in, a [tripcode](https://en.wikipedia.org/wiki/Imageboard#Tripcodes) is attached to the post.
+* `signAsOp` The special `[OP]` sign is attached to the post if the value is `"true"`.
+* `subject` The subject of the post.
 
-#### \<captcha\>
+You may also attach files to the post (at least one file is required if the `text` field is empty). File field names should follow the template: `file_ID`, where `ID` is an identifier unique for each file.
 
-Actual field(s) name(s) depends on the captcha engine used. See [[Captcha engines|Server API#captcha engines]] for details. Optional if user captcha quota is greater than 0 for the board.
+Files may also be specified as URLs, in which case the field name must follow the template: `file_url_ID`, where `ID` is an identifier unique for each file URL, and the value of the field should be either a URL (for example, `http://site.com/files/image.jpg`), or a special URL-like string, like: `vk://UID_TID/TITLE`, where `UID` is a Vkontakte user ID, `TID` is a Vkontakte audio track ID, and `TITLE` is a track title. In that case, the file or a Vkontakte audio-track will be downloaded by the server.
 
-#### fileHashes
+One more option to attach file(s) is to pass a list of file hashes, separated by commas as a value of the `fileHashes` field. In that case, the files will be copied if they exist in the database.
 
-List of comma-separated file hashes. Optional. If corresponding files exist on the server, they will be copied and used just as normal attached files.
+To set file rating, the `file_ID_rating` field may be used, where `ID` matches the ideintifier of `file_ID` or `file_url_ID` fields, or the hash of the corresponding file passed in the `fileHashes` field. The following file ratings are supported:
 
-#### email
+* `SFW` Safe for work (no socially condemned content). The default.
+* `R-15` Restricted for 15 years (contains ecchi, idols, violence).
+* `R-18` Restricted for 18 years (genitalis, coitus, offensive religious/racist/nationalist content).
+* `R-18G` Restricted for 18 years, guidance advised (shemale, death, guro, scat, defecation, urination, etc.).
 
-Poster e-mail. Optional.
+**Note:** On most boards, you *have* to attach at least one file to create a new thread.
 
-#### name
+Example:
 
-Poster name. Optional.
+```
+/action/createThread { boardName=b&file_url_1=http://site.com/files/image.png }
 
-#### subject
+{
+    "boardName": "b",
+    "threadNumber": 12345
+}
+```
 
-Thread subject. Optional.
+On any error, an error object is returned.
 
-#### text
+Example:
 
-Post text. Optional if one or more files are attached (including file hashes and file URLs).
+```
+/action/createThread { boardName=b&text=some_text }
 
-#### signAsOp
-
-Value: ```true```|```false```. Optional. Defaults to ```false```. If ```true```, the ```[OP]``` sign will be added to the first thread post.
-
-#### tripcode
-
-Value: ```true```|```false```. Optional. Defaults to ```false```. If ```true``` and the ```hashpass``` cookie is not empty, the tripcode will be added to the post.
-
-#### password
-
-Password, which may be used to delete the thread later. Optional.
-
-#### markupMode
-
-Value: ```NONE```|```EXTENDED_WAKABA_MARK```|```BB_CODE```|```EXTENDED_WAKABA_MARK,BB_CODE```. Optional. Defaults to ```NONE```. The post text will be rendered using the specified markup mode.
-
-#### file_\<id\>
-
-File. Optional on some boards. ```<id>``` should be unique and correspond to the ```file_<id>_rating``` field. Files with no data (zero size) are ignored.
-
-#### file_url_\<id\>
-
-File URL. Optional on some boards. ```<id>``` should be unique and correspond to the ```file_<id>_rating``` field. Files specified by URLs will be downloaded on the server side. Files with no data (zero size) are ignored.
-
-#### file_\<id\>_rating
-
-Value: ```SFW```|```R-15```|```R-18```|```R-18G```. Optional. Defaults to ```SFW```. ```<id>``` must correspond to the ```file_<id>``` or ```file_url_<id>``` field.
-
-### Effect
-
-Creates a new thread on the specified board.
-
-### Result
-
-Returns an object with short thread description (```boardName``` and ```threadNumber``` fields).
-
-### Error
-
-On any error returns an error object. See [[Error object|Server API#error object]] for details.
+{
+    "title": "Error",
+    "errorMessage": "Error",
+    "errorDescription": "Attempt to create a thread without attaching a file"
+}
+```
 
 ## Move thread
 
