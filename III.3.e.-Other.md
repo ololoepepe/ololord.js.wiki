@@ -1,5 +1,11 @@
 #### Contents
 
+* [[Search for posts|III.3.e. Other#search-for-posts]]
+* [[Markup text|III.3.e. Other#markup-text]]
+* [[Send private chat message|III.3.e. Other#send-private-chat-message]]
+* [[Delete private chat messages|III.3.e. Other#delete-private-chat-messages]]
+* [[Set synchronization data|III.3.e. Other#set-synchronization-data]]
+
 #### Requests
 
 ##### Search for posts
