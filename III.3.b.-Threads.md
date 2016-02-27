@@ -120,14 +120,14 @@ Example:
 
 Marks the target thread as closed or not closed. One can not create posts in a closed thread. Returns an object containing the thread number and board name of the target thread.
 
-**Note:** Your access level must be MODER or higher, and higher than the level of a user who created the thread.
+**Note:** Your access level must be `MODER` or higher, and higher than the level of a user who created the thread.
 
 The required fields are:
 
 * `boardName` Name of the board of the target thread.
 * `threadNumber` Number of the target thread.
 
-The required fields are:
+The optional fields are:
 
 * `closed` Determines if a thread should be marked as closed or not. If the value is `"true"`, the thread is marked as closed, otherwise it is marked as not closed.
 
@@ -164,7 +164,7 @@ Example:
 
 Marks the target thread as unbumpable or bumpable. One's posts does not bump an (lift up) an unbumpable thread. Returns an object containing the thread number and board name of the target thread.
 
-**Note:** Your access level must be MODER or higher, and higher than the level of a user who created the thread.
+**Note:** Your access level must be `MODER` or higher, and higher than the level of a user who created the thread.
 
 The required fields are:
 
@@ -200,42 +200,47 @@ Example:
 }
 ```
 
-## Move thread
-
-**Note:** a user must have access level ```MODER``` or higher to move a thread.
-
-### Request
+##### Move a thread to another board
 
 ```
 /action/moveThread
 ```
 
-### Fields
+Moves the specified thread to another board. Post numbers are changed, post links are changed, and attached files are moved. Post search index and other stuff are changed accordingly. Returns an object containing the target board name and the new thread number on the target board.
 
-#### boardName
+**Note:** Your access level must be `MODER` or higher, and higher than the level of a user who created the thread.
 
-Name of the board of the target thread.
+The required fields are:
 
-#### threadNumber
+* `boardName` Name of the board of the target thread.
+* `threadNumber` Number of the target thread.
+* `targetBoardName` Name of the board to move the target thread to. Must not be equal to `boardName`.
 
-Numbr of the target thread.
+The optional fields are:
 
-#### targetBoardName
+* `password` The password that was specified when the thread was created. Not required if the `hashpass` cookie is set.
 
-Name of the board to move the thread to.
+Example:
 
-#### password
+```
+/action/moveThread { boardName=b&threadNumber=9000&targetBoardName=a }
 
-This field is used to move a thread if ```hashpass``` is not specified (either for the request or for the corresponding post).
+{
+    "boardName": "a",
+    "threadNumber": 1337
+}
+```
 
-### Effect
+On any error, an error object is returned.
 
-Moves the specified thread to another board. Post numbers are changed, post links are changed, and attached files are moved. Post search index and other stuff are changed accordingly.
+Example:
 
-### Result
+```
+/action/moveThread { boardName=b&threadNumber=9000&targetBoardName=c }
 
-Returns an object with short thread description (```boardName``` and ```threadNumber``` fields).
-
-### Error
-
-On any error returns an error object. See [[Error object|Server API#error object]] for details.
+{
+    "title": "Error",
+    "errorMessage": "Error",
+    "errorDescription": "Invalid board"
+}
+```
