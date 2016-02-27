@@ -148,60 +148,72 @@ Example:
 }
 ```
 
-## Delete private chat messages
+##### Delete private chat messages
 
 ```
 /action/deleteChatMessages
 ```
 
-### Fields
+Detaches the the chat identified by the board name and the post number from the user. Messages are **NOT** deleted and will be accessible by the interlocutor. This action does **NOT** prevent the user from receiving messages with the specified chat identifier if the interlocutor sends one again. Returns an empty object.
 
-#### boardName
+The required fields are:
 
-Name of the board of the target user's post.
+* `boardName` Name of the board of the target user's post.
+* `postNumber` Number of the target user's post.
 
-#### postNumber
+Example:
 
-Number of the target user's post.
+```
+/action/deleteChatMessages { boardName=b&postNumber=9000 }
 
-### Effect
+{}
+```
 
-Detaches the the chat identified by ```boardName``` and ```postNumber``` from the user. Messages are **NOT** deleted and will be accessible by the interlocutor. This action does **NOT** prevent the user from receiving messages with the specified chat identifier if the interlocutor sends one again.
+On any error, an error object is returned.
 
-### Result
+Example:
 
-Returns an empty object.
+```
+/action/deleteChatMessages { boardName=c&postNumber=9000 }
 
-### Error
+{
+    "title": "Error",
+    "errorMessage": "Error",
+    "errorDescription": "Invalid board"
+}
+```
 
-On any error returns an error object. See [[Error object|Server API#error object]] for details.
-
-## Set synchronization data
+##### Set synchronization data
 
 ```
 /action/synchronize
 ```
 
-### Fields
-
-#### key
-
-A key used to retrieve the data.
-
-#### data
-
-The data itself. Must be a stringified JSON.
-
-### Effect
-
-Stores user synchronization data (browser localStorage and cookies content) on the server to synchronize with other devices.
+Stores user synchronization data (browser localStorage and cookies content) on the server to synchronize with other devices. Returns an empty object.
 
 **Note:** By default, the data is deleted within 5 minutes after being stored.
 
-### Result
+The required fields are:
 
-Returns an empty object.
+* `key` A key used to retrieve the data.
+* `data` The data itself. Must be a stringified JSON.
 
-### Error
+```
+/action/synchronize { key=my_key&data=... }
 
-On any error returns an error object. See [[Error object|Server API#error object]] for details.
+{}
+```
+
+On any error, an error object is returned.
+
+Example:
+
+```
+/action/synchronize { data=... }
+
+{
+    "title": "Error",
+    "errorMessage": "Error",
+    "errorDescription": "No key specified"
+}
+```
