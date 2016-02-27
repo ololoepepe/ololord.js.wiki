@@ -99,6 +99,10 @@ The required fields are:
 
 * `password` Either a password or a hashpass. The password is stored as a SHA-1 hash in the database. Hashpass is recognized automatically.
 
+The optional fields are:
+
+* `ips` The list of IP addresses separated by spaces. These addresses are used to prevent the deletion of user posts by another user (accidentally or intentionally). May be specified in either IPv4 or IPv6 form.
+
 Access levels for each board are specified using the set of the following fields:
 
 * `accessLevelBoard_BOARD` Name of the board to assign the user's access level on. The `BOARD` part of the field name must match it's value.
@@ -111,7 +115,7 @@ Access levels for each board are specified using the set of the following fields
 Example:
 
 ```
-/api/registerUser { password=****************&accessLevelBoard_b=b&accessLevel_b=MODER }
+/api/registerUser { password=****************&accessLevelBoard_b=b&accessLevel_b=MODER&ips=192.168.0.1 }
 
 {
     "hashpass": "****************************************"
@@ -129,5 +133,56 @@ Example:
     "title": "Error",
     "errorMessage": "Error",
     "errorDescription": "Invalid board"
+}
+```
+
+##### Update a register user access levels
+
+```
+/api/updateRegisteredUser
+```
+
+Updates a registered user access level information, assigning the access levels for each board. Returns an empty object.
+
+**Note:** Your access level must be `SUPERUSER`.
+
+The required fields are:
+
+* `hashpass` The hashpass of the user.
+
+The optional fields are:
+
+* `ips` The list of IP addresses separated by spaces. These addresses are used to prevent the deletion of user posts by another user (accidentally or intentionally). May be specified in either IPv4 or IPv6 form.
+
+Access levels for each board are specified using the set of the following fields:
+
+* `accessLevelBoard_BOARD` Name of the board to assign the user's access level on. The `BOARD` part of the field name must match it's value.
+* `accessLevel_BOARD` Access level of the user on the corresponding board. **Optional.** The `BOARD` part of the field name must match the `BOARD` part of the field name of the `accessLevelBoard_BOARD` field. Possible values:
+ + `NONE` The user will not have any special privileges. The default.
+ + `USER` The user will have minimal registered user priveleges. See [[Registration and access levels|II.7.b. Registration and access levels]] for details.
+ + `MODER` The user will have moderator privileges. See [[Registration and access levels|II.7.b. Registration and access levels]] for details.
+ + `ADMIN` The user will have administrator privileges. See [[Registration and access levels|II.7.b. Registration and access levels]] for details.
+
+Example:
+
+```
+/api/updateRegisteredUser { hashpass=****************************************&accessLevelBoard_b=b&accessLevel_b=MODER&ips=192.168.0.1 }
+
+{
+    "hashpass": "****************************************"
+}
+```
+
+On any error, an error object is returned.
+
+Example:
+
+```
+/api/updateRegisteredUser { hashpass=****************************************&accessLevelBoard_b=b&accessLevel_b=MODER }
+
+{
+    "title": "Error",
+    "errorMessage": "Error",
+    "errorDescription": "No such user"
 }
 ```
