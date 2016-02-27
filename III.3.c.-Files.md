@@ -58,7 +58,7 @@ Example:
 }
 ```
 
-## Delete a file
+##### Delete a file
 
 ```
 /action/deleteFile
