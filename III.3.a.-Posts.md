@@ -20,59 +20,7 @@ Returns an object with short post description (```boardName``` and ```postNumber
 
 On any error returns an error object See [[Error object|Server API#error object]] for details.
 
-## Markup text
 
-### Request
-
-```
-/action/markupText
-```
-
-### Fields
-
-#### boardName
-
-Name of the board to create post on.
-
-#### email
-
-Poster e-mail. Optional.
-
-#### name
-
-Poster name. Optional.
-
-#### subject
-
-Thread subject. Optional.
-
-#### text
-
-Post text.
-
-#### signAsOp
-
-Value: ```true```|```false```. Optional. Defaults to ```false```. If ```true```, the ```[OP]``` sign will be added to the first thread post.
-
-#### tripcode
-
-Value: ```true```|```false```. Optional. Defaults to ```false```. If ```true``` and the ```hashpass``` cookie is not empty, the tripcode will be added to the post.
-
-#### markupMode
-
-Value: ```NONE```|```EXTENDED_WAKABA_MARK```|```BB_CODE```|```EXTENDED_WAKABA_MARK,BB_CODE```. Optional. Defaults to ```NONE```. The post text will be rendered using the specified markup mode.
-
-### Effect
-
-Applies markup to the text and name/e-mail/etc. Returns parsed post draft for further usage.
-
-### Result
-
-Returns an object representing the parsed post draft.
-
-### Error
-
-On any error returns an error object See [[Error object|Server API#error object]] for details.
 
 ## Edit post
 
