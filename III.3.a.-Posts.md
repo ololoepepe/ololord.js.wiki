@@ -79,7 +79,7 @@ Example:
 
 Modifies an existing post. Returns an object containing the edited post number and board name.
 
-**Note:** Your access level must be MODER or higher, and higher than the level of a user who created the post.
+**Note:** Your access level must be `MODER` or higher, and higher than the level of a user who created the post.
 
 The required fields are:
 
@@ -96,8 +96,6 @@ The optional fields are:
 * `email` Either an e-mail or the special value `"sage"` (case-insensitive) to indicate that a post must not bump (lift up) the thread.
 * `name` User's name (nothing to do with the login, just any `string`).
 * `subject` The subject of the post.
-
-**Note:** users with access level ```MODER``` and higher may edit posts of the users with access level lower then their own.
 
 Example:
 
