@@ -110,37 +110,43 @@ Example:
 }
 ```
 
-## Send private chat message
+##### Send private chat message
 
 ```
 /action/sendChatMessage
 ```
 
-### Fields
+Adds the message to the chat identified by the board name and the post number. The operation fails if another two users are already using the chat identified by the board name and the post number. Returns an empty object.
 
-#### boardName
+**Note:** If no new messages are appended to the chat within 7 days (the default, may be changed using the configuration file), the chat is deleted from the database.
 
-Name of the board of the target user's post.
+The required fields are:
 
-#### postNumber
+* `boardName` Name of the board of the target user's post.
+* `postNumber` Number of the target user's post.
+* `text` The message.
 
-Number of the target user's post.
+Example:
 
-#### text
+```
+/action/sendChatMessage { boardName=b&postNumber=9000&text=hello }
 
-Text of the message.
+{}
+```
 
-### Effect
+On any error, an error object is returned.
 
-Adds the message to the chat identified by ```boardName``` and ```postNumber```.
+Example:
 
-### Result
+```
+/action/sendChatMessage { boardName=b&postNumber=9000&text=hi }
 
-Returns an empty object.
-
-### Error
-
-On any error returns an error object. See [[Error object|Server API#error object]] for details.
+{
+    "title": "Error",
+    "errorMessage": "Error",
+    "errorDescription": "Somebody is chatting here already"
+}
+```
 
 ## Delete private chat messages
 
