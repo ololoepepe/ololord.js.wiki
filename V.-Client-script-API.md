@@ -7,6 +7,9 @@
  + [[Variables available on every page|V. Client script API#variables-available-on-every-page]]
  + [[Variables available on the board/thread/catalog/archive pages only|V. Client script API#variables-available-on-the-boardthreadcatalogarchive-pages-only]]
 * [[Classes|V. Client script API#classes]]
+ + [[lord.PopupMessage|V. Client script API#lordpopupmessage]]
+ + [[lord.OverlayProgressBar|V. Client script API#lordoverlayprogressbar]]
+ + [[lord.MovablePlayer|V. Client script API#lordmovableplayer]]
 * [[Functions|V. Client script API#functions]]
 
 #### General information
