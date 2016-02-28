@@ -6,7 +6,6 @@
 * [[Variables|V. Client script API#variables]]
  + [[Variables available on every page|V. Client script API#variables-available-on-every-page]]
  + [[Variables available on the board/thread/catalog/archive pages only|V. Client script API#variables-available-on-the-board/thread/catalog/archive-pages-only]]
-
 * [[Classes|V. Client script API#classes]]
 * [[Functions|V. Client script API#functions]]
 
