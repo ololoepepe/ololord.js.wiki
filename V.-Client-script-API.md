@@ -27,3 +27,11 @@ ololord.js uses the following 3rdparty JavaScript libraries:
 [Twitter](https://dev.twitter.com/web/embedded-tweets) and [Vkontakte](https://vk.com/dev/openapi) embedding API and scripts are also available on the board/thread/catalog/archive pages.
 
 **Note:** jQuery uses a non-ES6 compliant version of promises. The `$.ajax()` method is wrapped in a promise, so it must be used with standard `.then()` and `.catch()` methods. You may use `$._ajax` if you want the default jQuery promises.
+
+#### Conatants
+
+#### Variables
+
+#### Classes
+
+#### Functions
