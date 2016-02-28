@@ -2,7 +2,7 @@
 
 * [[General information|V. Client script API#general-information]]
 * [[3rdparty libraries|V. Client script API#3rdparty-libraries]]
-* [[Conatants|V. Client script API#conatants]]
+* [[Constants|V. Client script API#constants]]
 * [[Variables|V. Client script API#variables]]
 * [[Classes|V. Client script API#classes]]
 * [[Functions|V. Client script API#functions]]
@@ -37,7 +37,7 @@ ololord.js uses the following 3rdparty JavaScript libraries:
 
 **Note:** jQuery uses a non-ES6 compliant version of promises. The `$.ajax()` method is wrapped in a promise, so it must be used with standard `.then()` and `.catch()` methods. You may use `$._ajax` if you want the default jQuery promises.
 
-#### Conatants
+#### Constants
 
 #### Variables
 
