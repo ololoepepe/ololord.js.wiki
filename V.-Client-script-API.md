@@ -104,7 +104,7 @@ ololord.js uses the following 3rdparty JavaScript libraries:
 
 Represents a popup message.
 
-[Popup message](img/popup-message-no-new-posts.png)
+![Popup message](img/popup-message-no-new-posts.png)
 
 * `lord.PopupMessage(text[, options])` Constructor. `text` is either some text, raw HTML, or a DOM node, depending on the `options.type` value (by default it is treated as text). Possible options:
  + `timeout` Timeout (in milliseconds) after which the popup will be hidden. Default: `5000` (5 seconds).
