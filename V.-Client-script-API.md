@@ -166,3 +166,6 @@ Represents a movable overlay player. The player may show both static images (.jp
 * `lord.isAudioType(mimeType)` Returns true if `mimeType` is one of MIME-types for an audio (starts with `audio/`). Otherwise returns false.
 * `lord.isAudioType(mimeType)` Returns true if `mimeType` is one of MIME-types for an image (starts with `image/`). Otherwise returns false.
 * `lord.isVideoType(mimeType)` Returns true if `mimeType` is one of MIME-types for a video (starts with `video/`). Otherwise returns false.
+* `lord.getCookie(name[, defValue])` Returns a cookie with the name `name`. If the cookie with this name does not exists, returns `defValue` (if specified), or `undefined`. The cookie is returned as a `string` (as it is stored by the browser).
+* `lord.setCookie(name, value, options)` Stored a cookie with name `name` and value `value` as a `string`. If `options` contains the `expires` property, the property is converted from a `Date` object to a string. See [this article](http://www.w3schools.com/js/js_cookies.asp) for details.
+* `lord.deleteCookie(name)` Deletes a cookie with the name `name`.
