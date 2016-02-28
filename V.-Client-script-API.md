@@ -104,10 +104,16 @@ ololord.js uses the following 3rdparty JavaScript libraries:
 
 Represents a popup message.
 
-show
-hide
-resetTimeout
-resetText
+[Popup message](img/popup-message-no-new-posts.png)
+
+* `lord.PopupMessage(text[, options])` Constructor. `text` is either some text, raw HTML, or a DOM node, depending on the `options.type` value (by default it is treated as text). Possible options:
+ + `timeout` Timeout (in milliseconds) after which the popup will be hidden. Default: `5000` (5 seconds).
+ + `type` Type of the `text` parameter. Possible values: `html`, `node`, `critical`, `warning`, or any other string. If the type is `critical` or `warning`, the `text` parameter is treated as text, but additional CSS class names are added to the popup.
+ + `classNames` A `string` containing additional CSS class names to be set for the popup. Does not override the default class names.
+* `show()` Shows the popup in the top right corner (CSS `position` is `static`). The hide timer is started.
+* `hide()` Hides the popup even if the hide timer has not fired yet.
+* `resetTimeout(timeout)` Resets the timeout (the hide timer is restarted).
+* `resetText(text[, options])` Resets the popup content. The hide timer is not affected.
 
 ##### `lord.OverlayProgressBar`
 
