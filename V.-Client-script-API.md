@@ -149,10 +149,16 @@ Represents a movable overlay player. The player may show both static images (.jp
     + `minimumContentHeight` Minimum allowed content height (to prevent downscaling too much).
     + `loop` If casts to `boolean` `true`, and the content is either audio or video, it will be played in a loop.
     + `play` If casts to a `number` greater than `0`, and the content is either audio or video, it will be played immediately after the `play` milliseconds have passed.
-* `on` Test.
-show
-hide
-reset
-showScalePopup
+* `on(eventType, handler)` Installs an event handler `handler` for vents of type `eventType`. A `handler` is passed an object containing the following fields:
+    + `type` The event type. Matches the `eventType` the handler was installed for.
+    + `action` The function that will be called if the event is not cancelled.
+    + `cancel` The function that may be used inside the `handler` to cancel the event.
+
+    The available event types are:
+    + `requestClose` The event that is triggered if a user clicks on the player content (not on it's controls). The event's `action` is `this.hide()`.
+* `show` Appends the player to the page's DOM, making it visbile.
+* `hide` Removes the player from the page's DOM. If the content is either an audio or a video, it is paused.
+* `reset` Resets the size of the player and, if the content is either an audio or a video, it's `currentTime`. Implicitly called once the object is constructed.
+* `showScalePopup` Shows the popup, containing the player's size and scale (in percents) in the top right corner of the page for 1 second.
 
 #### Functions
