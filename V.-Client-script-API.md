@@ -137,18 +137,18 @@ Represents a movable overlay player. The player may show both static images (.jp
 ![Movable player: image](img/movable-player-image.png)
 ![Movable player: audio](img/movable-player-audio.png)
 
-* `lord.MovablePlayer(fileInfo[, options])` Constructor. `fileInfo` must be an object, containing the following fields:
- + `href` The URL of the content to be shown.
- + `mimeTpe` MIME-type of the content (`image/*`, `audio/*` and `video/*` are supported).
- + `width` Width of the content. A `number`.
- + `height` Height of the content. A `number`.
-
-Possible options:
- + `imageZoomSensitivity` Zoom sensitivity (in percents). The value must be between `1` and `100`. The default is `25`.
- + `minimumContentWidth` Minimum allowed content width (to prevent downscaling too much).
- + `minimumContentHeight` Minimum allowed content height (to prevent downscaling too much).
- + `loop` If casts to `boolean` `true`, and the content is either audio or video, it will be played in a loop.
- + `play` If casts to a `number` greater than `0`, and the content is either audio or video, it will be played immediately after the `play` milliseconds have passed.
+* `lord.MovablePlayer(fileInfo[, options])` Constructor.
+ - `fileInfo` must be an object, containing the following fields:
+  + `href` The URL of the content to be shown.
+  + `mimeTpe` MIME-type of the content (`image/*`, `audio/*` and `video/*` are supported).
+  + `width` Width of the content. A `number`.
+  + `height` Height of the content. A `number`.
+ - Possible options:
+  + `imageZoomSensitivity` Zoom sensitivity (in percents). The value must be between `1` and `100`. The default is `25`.
+  + `minimumContentWidth` Minimum allowed content width (to prevent downscaling too much).
+  + `minimumContentHeight` Minimum allowed content height (to prevent downscaling too much).
+  + `loop` If casts to `boolean` `true`, and the content is either audio or video, it will be played in a loop.
+  + `play` If casts to a `number` greater than `0`, and the content is either audio or video, it will be played immediately after the `play` milliseconds have passed.
 * `on` Test.
 show
 hide
