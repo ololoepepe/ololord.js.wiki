@@ -102,6 +102,8 @@ ololord.js uses the following 3rdparty JavaScript libraries:
 
 ##### `lord.PopupMessage`
 
+Represents a popup message.
+
 show
 hide
 resetTimeout
