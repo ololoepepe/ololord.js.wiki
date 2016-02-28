@@ -115,6 +115,17 @@ Represents a popup message.
 * `resetTimeout(timeout)` Resets the timeout (the hide timer is restarted).
 * `resetText(text[, options])` Resets the popup content. The hide timer is not affected.
 
+It is recommended to use the `lord.showPopup(text[, options])` function to show popups. This method creates the popup, calls it's `show()` method and returns the object.
+
+Example:
+
+```
+var popup = lord.showPopup("<font color='red'>ALARMA!!!</font>", { type: "html", timeout: 10 * lord.Second });
+setTimeout(function() {
+    popup.resetText("<font color='green'>False alert.</font>", { type: "html" });
+}, 5 * lord.Second);
+```
+
 ##### `lord.OverlayProgressBar`
 
 progress
