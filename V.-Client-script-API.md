@@ -55,6 +55,46 @@ ololord.js uses the following 3rdparty JavaScript libraries:
 
 #### Variables
 
+##### Variables available on every page
+
+* `lord.popups` An array of `lord.PopupMessage` objects. Default: `[]` (an empty array).
+* `lord.unloading` Used internally to prevent showing popups when the page is about to be closed/refreshed. Default: `false`.
+* `lord.models` An object-map of models used by doT.js. Populated at the page load. Default: `{}` (an empty object).
+* `lord.partials` An object-map of partials used by doT.js. Populated at the page load. Default: `{}` (an empty object).
+* `lord.templates` An object-map of templates used by doT.js. Populated at the page load. Default: `{}` (an empty object).
+* `lord.chatDialog` Holds a link to the private chat dialog if it is opened, otherwise is `null`. Default: `null`.
+* `lord.lastChatCheckDate` An ISO Date object representation of last private chat check date. Default: `lord.getLocalObject("lastChatCheckDate", null)`.
+* `lord.notificationQueue` An array of notifications to be shown. Default: `[]` (an empty array).
+* `lord.pageProcessors` An array of functions called after the page is loaded. Default: `[lord.processFomattedDate]`. May be populated from the user script to add custom page processing.
+* `lord.postProcessors` An array of functions called after the page is loaded. Default: `[lord.processFomattedDate, function() { /*an anonymous function*/ }]`. May be populated from the user script to add custom posts processing.
+* `lord.currentTracks` An object-map of audio tracks added to the built-in player. Default: `{}` (an empty object). Populated on the page load.
+* `lord.lastWindowSize` An object-map containing the last window width and height. Default: `{ width: $(window).width(), height: $(window).height() }`. Updated every time the window is resized.
+
+##### Variables available on the board/thread/catalog/archive pages only
+
+lord.postPreviews = {};
+lord.lastPostPreview = null;
+lord.lastPostPreviewTimer = null;
+lord.postPreviewMask = null;
+lord.movablePlayers = {};
+lord.currentMovablePlayer = null;
+lord.lastPostFormPosition = "";
+lord.files = null;
+lord.filesMap = null;
+lord.spells = null;
+lord.worker = new Worker("/js/worker.js");
+lord.workerTasks = {};
+lord.customPostFormField = {};
+lord.customPostFormOption = {};
+lord.customPostMenuAction = {};
+lord.customEditPostDialogPart = {};
+lord.customPostHeaderPart = {};
+lord.customPostBodyPart = {};
+lord.autoUpdateTimer = null;
+lord.blinkTimer = null;
+lord.pageVisible = "visible";
+lord.loadingImage = null;
+
 #### Classes
 
 #### Functions
