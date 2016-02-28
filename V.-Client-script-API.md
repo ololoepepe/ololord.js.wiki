@@ -13,6 +13,8 @@
 
 All constants, variables, classes and functions of the ololord.js client script API is incapsulated inside the global `lord` object (declared as `var lord = lord || {};`). There are 3 files: `api.js`, `base.js`, and `board.js`. The latter is only available on the board/thread/catalog/archive pages, while the former two are available on every page. The `api.js` file contains variables, classes and constants, while the `base.js` contains some "real" code, which executes on the page load.
 
+**Note:** Constants, variables, classes and functions, that are used internally, are not described here.
+
 #### 3rdparty libraries
 
 ololord.js uses the following 3rdparty JavaScript libraries:
@@ -47,7 +49,6 @@ ololord.js uses the following 3rdparty JavaScript libraries:
 * `lord.Day` 86400000 milliseconds. Value: `24 * lord.Hour`.
 * `lord.Year` 31536000000 milliseconds. Value: `365 * lord.Day`.
 * `lord.Billion` It is actually 2 billion. Used for setting "never" expiring cookies. Value: `2 * 1000 * 1000 * 1000`.
-* `lord.SettingsStoredInCookies` An array of setting names that are stored in cookies. Used internally. Value: `["deviceType"]`.
 * `lord.keyboardMap` An array of keyboard key names. Indexes correspond to `KeyboardEvent`'s key codes.
 * `lord.WindowID` Unique identifier of a browser window. A value generated with `uuid.v4()` call.
 * `lord.DefaultSpells` Default [spells](https://github.com/SthephanShinkufag/Dollchan-Extension-Tools) (post hiding/modification script) code. Value: `"#wipe(samelines,samewords,longwords,symbols,capslock,numbers,whitespace)"`.
@@ -60,7 +61,6 @@ ololord.js uses the following 3rdparty JavaScript libraries:
 ##### Variables available on every page
 
 * `lord.popups` An array of `lord.PopupMessage` objects. Default: `[]` (an empty array).
-* `lord.unloading` Used internally to prevent showing popups when the page is about to be closed/refreshed. Default: `false`.
 * `lord.models` An object-map of models used by doT.js. Populated at the page load. Default: `{}` (an empty object).
 * `lord.partials` An object-map of partials used by doT.js. Populated at the page load. Default: `{}` (an empty object).
 * `lord.templates` An object-map of templates used by doT.js. Populated at the page load. Default: `{}` (an empty object).
@@ -88,18 +88,36 @@ ololord.js uses the following 3rdparty JavaScript libraries:
 * `lord.filesMap` The same as `lord.files`, but an object-map (file href's are keys). Default: `null`.
 * `lord.spells` A list of parsed [spells](https://github.com/SthephanShinkufag/Dollchan-Extension-Tools) (post hiding/modification script). Default: `null`.
 * `lord.worker` A Web worker, created every time a page is loaded using the code: `new Worker("/js/worker.js")`.
-* `lord.workerTasks` An object-map of tasks performed by the worker. Used internally to call the corresponding callbacks. Default: `{}` (an empty object).
 * `lord.customPostFormField` An array-map of custom post form field generation functions. May be populated manually. Default: `{}` (an empty object). See `public/js/echo.js` for an example.
 * `lord.customPostFormOption` An array-map of custom post form option generation functions. May be populated manually. Default: `{}` (an empty object). See `public/js/echo.js` for an example (none of the ololord.js boards uses this variable, but is it almost the same as `lord.customPostFormField`).
 * `lord.customEditPostDialogPart` An array-map of custom edit dialog field generation functions. May be populated manually. Default: `{}` (an empty object). See `public/js/rpg.js` for an example.
 * `lord.customPostHeaderPart` An array-map of custom post header part generation functions. May be populated manually. Default: `{}` (an empty object). See `public/js/soc.js` for an example.
 * `lord.customPostBodyPart` An array-map of custom post body part generation functions. May be populated manually. Default: `{}` (an empty object). See `public/js/rpg.js` for an example.
 * `lord.customPostMenuAction` An array-map of custom post menu action generation functions. May be populated manually. Default: `{}` (an empty object). See `public/js/rpg.js` for an example (none of the ololord.js boards uses this variable, but is it almost the same as `lord.customPostBodyPart`).
-* `lord.autoUpdateTimer` The timer used internally to automatically check for new posts in a thread. Default: `null`.
-* `lord.blinkTimer` The timer used internally to make the favicon blink in a browser tab on new posts. Default: `null`.
-* `lord.pageVisible` The variable used internally to track the page (browser tab) visibility state. Default: "visible".
-* `lord.loadingImage` The cached "loading" indicator. Used internally. Default: `null`.
 
 #### Classes
+
+##### `lord.PopupMessage`
+
+show
+hide
+resetTimeout
+resetText
+
+##### `lord.OverlayProgressBar`
+
+progress
+show
+showDelayed
+hide
+hideDelayed
+
+##### `lord.MovablePlayer`
+
+on
+show
+hide
+reset
+showScalePopup
 
 #### Functions
