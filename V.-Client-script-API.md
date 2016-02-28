@@ -142,6 +142,7 @@ Represents a movable overlay player. The player may show both static images (.jp
  + `mimeTpe` MIME-type of the content (`image/*`, `audio/*` and `video/*` are supported).
  + `width` Width of the content. A `number`.
  + `height` Height of the content. A `number`.
+
 Possible options:
  + `imageZoomSensitivity` Zoom sensitivity (in percents). The value must be between `1` and `100`. The default is `25`.
  + `minimumContentWidth` Minimum allowed content width (to prevent downscaling too much).
