@@ -162,3 +162,7 @@ Represents a movable overlay player. The player may show both static images (.jp
 * `showScalePopup` Shows the popup, containing the player's size and scale (in percents) in the top right corner of the page for 1 second.
 
 #### Functions
+
+* `lord.isAudioType(mimeType)` Returns true if `mimeType` is one of MIME-types for an audio (starts with `audio/`). Otherwise returns false.
+* `lord.isAudioType(mimeType)` Returns true if `mimeType` is one of MIME-types for an image (starts with `image/`). Otherwise returns false.
+* `lord.isVideoType(mimeType)` Returns true if `mimeType` is one of MIME-types for a video (starts with `video/`). Otherwise returns false.
