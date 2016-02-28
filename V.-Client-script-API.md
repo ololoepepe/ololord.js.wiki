@@ -128,11 +128,7 @@ setTimeout(function() {
 
 ##### `lord.OverlayProgressBar`
 
-progress
-show
-showDelayed
-hide
-hideDelayed
+**Warning:** The API of this class has to be changed, because it is very "dirty". Planned for ololord.js v1.1.0.
 
 ##### `lord.MovablePlayer`
 
