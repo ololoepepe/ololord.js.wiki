@@ -49,11 +49,9 @@ ololord.js uses the following 3rdparty JavaScript libraries:
 * `lord.keyboardMap` An array of keyboard key names. Indexes correspond to `KeyboardEvent`'s key codes.
 * `lord.WindowID` Unique identifier of a browser window. A value generated with `uuid.v4()` call.
 * `lord.DefaultSpells` Default [spells](https://github.com/SthephanShinkufag/Dollchan-Extension-Tools) (post hiding/modification script) code. Value: `"#wipe(samelines,samewords,longwords,symbols,capslock,numbers,whitespace)"`.
-lord.DefaultHotkeys = {
-    "dir": {},
-    "rev": {}
-};
-
+* `lord.DefaultHotkeys` An object containing direct (`dir`) and reverse (`rev`) object-maps of hotkeys. Maps are populated with the `lord._defineHotkey` function.
+* `lord.MovablePlayerBorderWidth` The width of a movable player. Value: `5`. **Note:** Only available on board/thread/catalog/archive pages.
+* `lord.BaseScaleFactor` The default scale factor. Value: `10 * 1000 * 1000 * 1000`. This base factor is used to overcome floating point calculation precision. **Note:** Only available on board/thread/catalog/archive pages.
 
 #### Variables
 
