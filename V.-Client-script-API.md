@@ -74,28 +74,31 @@ ololord.js uses the following 3rdparty JavaScript libraries:
 
 ##### Variables available on the board/thread/catalog/archive pages only
 
-lord.postPreviews = {};
-lord.lastPostPreview = null;
-lord.lastPostPreviewTimer = null;
-lord.postPreviewMask = null;
-lord.movablePlayers = {};
-lord.currentMovablePlayer = null;
-lord.lastPostFormPosition = "";
-lord.files = null;
-lord.filesMap = null;
-lord.spells = null;
-lord.worker = new Worker("/js/worker.js");
-lord.workerTasks = {};
-lord.customPostFormField = {};
-lord.customPostFormOption = {};
-lord.customPostMenuAction = {};
-lord.customEditPostDialogPart = {};
-lord.customPostHeaderPart = {};
-lord.customPostBodyPart = {};
-lord.autoUpdateTimer = null;
-lord.blinkTimer = null;
-lord.pageVisible = "visible";
-lord.loadingImage = null;
+* `lord.postPreviews` An object-map of cached post previews. Default: `{}` (an empty object).
+* `lord.lastPostPreview` The last opened post preview, or `null` if no preview is currently visible. Default: `null`.
+* `lord.lastPostPreviewTimer` A timer used to hide the last post preview if the mouse leaves it. Default: `null`.
+* `lord.postPreviewMask` An overlay mask added to the page when showing post previews on mobile devices. Default: `null`.
+* `lord.movablePlayers` An object-map of cached movable players. Default: `{}` (an empty object).
+* `lord.currentMovablePlayer` Currently visible movable player. Default: `null`.
+* `lord.lastPostFormPosition` The last post form position. Default: `""` (an empty `string`). Possible values:
+ + `"Top"` The post form was at the top of the page.
+ + `"Bottom"` The post form was at the bottom of the page.
+ + `""` The post form was hidden or shown near a post (quick reply mode).
+* `lord.files` An array of file infos to navigate through. Default: `null`. Populated at the page load, and every time a post is added/edited/deleted.
+* `lord.filesMap` The same as `lord.files`, but an object-map (file href's are keys). Default: `null`.
+* `lord.spells` A list of parsed [spells](https://github.com/SthephanShinkufag/Dollchan-Extension-Tools) (post hiding/modification script). Default: `null`.
+* `lord.worker` A Web worker, created every time a page is loaded using the code: `new Worker("/js/worker.js")`.
+* `lord.workerTasks` An object-map of tasks performed by the worker. Used internally to call the corresponding callbacks. Default: `{}` (an empty object).
+* `lord.customPostFormField` An array-map of custom post form field generation functions. May be populated manually. Default: `{}` (an empty object). See `public/js/echo.js` for an example.
+* `lord.customPostFormOption` An array-map of custom post form option generation functions. May be populated manually. Default: `{}` (an empty object). See `public/js/echo.js` for an example (none of the ololord.js boards uses this variable, but is it almost the same as `lord.customPostFormField`).
+* `lord.customEditPostDialogPart` An array-map of custom edit dialog field generation functions. May be populated manually. Default: `{}` (an empty object). See `public/js/rpg.js` for an example.
+* `lord.customPostHeaderPart` An array-map of custom post header part generation functions. May be populated manually. Default: `{}` (an empty object). See `public/js/soc.js` for an example.
+* `lord.customPostBodyPart` An array-map of custom post body part generation functions. May be populated manually. Default: `{}` (an empty object). See `public/js/rpg.js` for an example.
+* `lord.customPostMenuAction` An array-map of custom post menu action generation functions. May be populated manually. Default: `{}` (an empty object). See `public/js/rpg.js` for an example (none of the ololord.js boards uses this variable, but is it almost the same as `lord.customPostBodyPart`).
+* `lord.autoUpdateTimer` The timer used internally to automatically check for new posts in a thread. Default: `null`.
+* `lord.blinkTimer` The timer used internally to make the favicon blink in a browser tab on new posts. Default: `null`.
+* `lord.pageVisible` The variable used internally to track the page (browser tab) visibility state. Default: "visible".
+* `lord.loadingImage` The cached "loading" indicator. Used internally. Default: `null`.
 
 #### Classes
 
