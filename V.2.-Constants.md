@@ -1,3 +1,5 @@
+**Note:** Constants, that are used internally, are not described here.
+
 * `lord.Second` 1000 milliseconds. Value: `1000`.
 * `lord.Minute` 60000 milliseconds. Value: `60 * lord.Second`.
 * `lord.Hour` 3600000 milliseconds. Value: `60 * lord.Minute`.
