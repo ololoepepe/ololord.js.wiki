@@ -76,4 +76,54 @@ Creates a new object from the object `obj` by applying the function `f` to each 
 
 Creates an array from the valuye of the object `obj`. Returns the array.
 
-##### ``
+##### `lord.removeChildren = function(el)`
+##### `lord.removeSelf = function(el)`
+##### `lord.wrap = function(el, wrapper)`
+##### `lord.last = function(arr)`
+##### `lord.gently = function(obj, f, options)`
+##### `lord.regexp = function(s)`
+##### `lord.id = function(id)`
+##### `lord.query = function(query, parent)`
+##### `lord.queryOne = function(query, parent)`
+##### `lord.name = function(name, parent)`
+##### `lord.nameOne = function(name, parent)`
+##### `lord.addClass = function(element, classNames)`
+##### `lord.hasClass = function(element, className)`
+##### `lord.removeClass = function(element, classNames)`
+##### `lord.node = function(type, text)`
+##### `lord.toCenter = function(element, sizeHintX, sizeHintY, border)`
+##### `lord.reloadPage = function()`
+##### `lord.showPopup = function(text, options)`
+##### `lord.showNotification = function(title, body, icon)`
+##### `lord.text = function(id)`
+##### `lord.deviceType = function(expected)`
+##### `lord.showDialog = function(body, options)`
+##### `lord.isHashpass = function(s)`
+##### `lord.generateImageHash = function(imageData, sizeX, sizeY)`
+##### `lord.getPlainText = function(node)`
+##### `lord.activateTab = function(a)`
+##### `lord.notificationsEnabled = function()`
+##### `lord.soundEnabled = function()`
+##### `lord.playSound = function()`
+##### `lord.hash = function(hash)`
+##### `lord.data = function(key, el, bubble)`
+##### `lord.scriptWorkaround = function(parent)`
+##### `lord.addTemplate = function(name, html)`
+##### `lord.template = function(templateName, model, noparse)`
+##### `lord.createDocumentFragment = function(html)`
+##### `lord.createStylesheetLink = function(href, prefix)`
+##### `lord.createScript = function(src, prefix)`
+##### `lord.compareRegisteredUserLevels = function(l1, l2)`
+##### `lord.compareRatings = function(r1, r2)`
+##### `lord.model = function(modelName)`
+##### `lord.get = function(what, enableCache)`
+##### `lord.api = function(entity, parameters, prefix)`
+##### `lord.post = function(action, formData, progressBarContext, progressBarOptions)`
+##### `lord.now = function()`
+##### `lord.settings = function()`
+##### `lord.setSettings = function(model)`
+##### `lord.checkError = function(result)`
+##### `lord.handleError = function(error)`
+##### `lord.toMap = function(arr, keyGenerator)`
+##### `lord.readAs = function(blob, method)`
+##### `lord.series = function(arr, f)`
