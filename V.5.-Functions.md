@@ -168,21 +168,87 @@ A shortcut for `lord.query("[name='" + name + "']")`.
 
 A shortcut for `lord.queryOne("[name='" + name + "']")`.
 
-##### `lord.addClass = function(element, classNames)`
-##### `lord.hasClass = function(element, className)`
-##### `lord.removeClass = function(element, classNames)`
-##### `lord.node = function(type, text)`
-##### `lord.toCenter = function(element, sizeHintX, sizeHintY, border)`
-##### `lord.reloadPage = function()`
-##### `lord.showPopup = function(text, options)`
-##### `lord.showNotification = function(title, body, icon)`
-##### `lord.text = function(id)`
-##### `lord.deviceType = function(expected)`
-##### `lord.showDialog = function(body, options)`
-##### `lord.isHashpass = function(s)`
-##### `lord.generateImageHash = function(imageData, sizeX, sizeY)`
-##### `lord.getPlainText = function(node)`
-##### `lord.activateTab = function(a)`
+##### `lord.addClass(element, classNames)`
+
+Adds CSS class(es) `classNames` to the element `element`. `classNames` must be a `string`. Multiple classes are passes like so: `"class1 class2"`.
+
+Example:
+
+```
+var el = lord.id("theElement");
+lord.addClass(el, "coolElement"); //Adds .coolElement class
+lord.addClass(el, "even cooler element"); //Adds .even, .cool, and .element classes
+```
+
+##### `lord.hasClass(element, className)`
+
+Returns `true` if the element `element` has CSS class `className`. Otherwise returns `false`.
+
+##### `lord.removeClass(element, classNames)`
+
+Removes CSS class(es) `classNames` from the element `element`. `classNames` must be a `string`. Multiple classes are passes like so: `"class1 class2"`.
+
+Example:
+
+```
+var el = lord.id("theElement");
+lord.removeClass(el, "coolElement"); //Removss .coolElement class
+lord.removeClass(el, "even cooler element"); //Removes .even, .cool, and .element classes
+```
+
+##### `lord.node(type[, text])`
+
+A shortcut for `document.createElement(type)`. If the value of `type` is `"text"`, a shortcut for `document.createTextNode(text || "")`.
+
+##### `lord.toCenter(element[, sizeHintX[, sizeHintY[, border]]])`
+
+Places the element `element` at the center of the window. If `sizeHintX` or `sizeHintY` are not valid numbers, `element.offsetWidth` and `element.offsetHeight` values are used. If `border` is a valid number, it's doubled value is added to element's width and height when calculating the position.
+
+##### `lord.reloadPage()`
+
+A shortcut for `document.location.reload(true)`.
+
+##### `lord.showPopup(text[, options])`
+
+Creates an instance of `lord.PopupMessage` with the values `text` and `options` being passed to it's constructor. Then, calls the created object's `.show()` method and returns the object.
+
+##### `lord.showNotification(title[, body[, icon]])`
+
+Requests permission to show desktop notifications, then shows a notification with `title`, `body` and `icon` values being passed to it's constructor.
+
+##### `lord.text(id)`
+
+A wrapper for `lord.model("tr").tr[id]`. Returns a translation with identifier `id`, if exists. Otherwise, returns the identifier itself.
+
+##### `lord.deviceType([expected])`
+
+If `expected` is a `string`, retunrs `true` if current device type matchs that string (either `"desktop"` or `"mobile"`). If `expected` casts to `boolean` `false`, returns the device type as a sting.
+
+Example:
+
+```
+lord.deviceType("mobile") //true on mobile devices, false on desktop devices
+lord.deviceType() //"mobile" on mobile devices, "desktop" on desktop devices
+```
+
+##### `lord.showDialog(body, options)`
+
+TODO
+
+##### `lord.generateImageHash(imageData, sizeX, sizeY)`
+
+Generates a special hash for the `ArrayBuffer` `imageData`. `sizeX` and `sizeY` must be valid numbers (image dimensions). The algorithm is taken form the [Dollchan Extension Tools](https://github.com/SthephanShinkufag/Dollchan-Extension-Tools) script.
+
+##### `lord.getPlainText(node)`
+
+Returns the plain text contents of the element `node` without the HTML markup. End of lines are treated as expected, unlike the native `.textContent`. This method is *much slower* than `.textContent`, though.
+
+**Note:** The code for this function was found [somwhere on the Internet](http://clubajax.org/plain-text-vs-innertext-vs-textcontent/), I did not write it myself.
+
+##### `lord.activateTab(a)`
+
+Used in conjunction with.
+
 ##### `lord.notificationsEnabled = function()`
 ##### `lord.soundEnabled = function()`
 ##### `lord.playSound = function()`
