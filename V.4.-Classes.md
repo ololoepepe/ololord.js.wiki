@@ -86,18 +86,18 @@ The available event types are:
 
 *  `requestClose` The event that is triggered if a user clicks on the player content (not on it's controls). The event's `action` is `this.hide()`.
 
-##### `show`
+##### `show()`
 
 Appends the player to the page's DOM, making it visbile.
 
-##### `hide`
+##### `hide()`
 
 Removes the player from the page's DOM. If the content is either an audio or a video, it is paused.
 
-##### `reset`
+##### `reset()`
 
 Resets the size of the player and, if the content is either an audio or a video, it's `currentTime`. Implicitly called once the object is constructed.
 
-##### `showScalePopup`
+##### `showScalePopup()`
 
 Shows the popup, containing the player's size and scale (in percents) in the top right corner of the page for 1 second.
