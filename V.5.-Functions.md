@@ -247,13 +247,47 @@ Returns the plain text contents of the element `node` without the HTML markup. E
 
 ##### `lord.activateTab(a)`
 
-Used in conjunction with.
+An alternative to jQuery UI Tabs.
 
-##### `lord.notificationsEnabled = function()`
-##### `lord.soundEnabled = function()`
-##### `lord.playSound = function()`
-##### `lord.hash = function(hash)`
-##### `lord.data = function(key, el, bubble)`
+Example:
+
+```
+<!--HTML-->
+<ul>
+    <li data-index="0" class="activated"><a onclick="lord.activateTab(this); return false;">Tab 1</a></li>
+    <li data-index="1"><a onclick="lord.activateTab(this); return false;">Tab 2</a></li>
+    <li data-index="2"><a onclick="lord.activateTab(this); return false;">Tab 3</a></li>
+</ul>
+<div>
+    <div data-index="0">
+        Content 1
+    </div>
+    <div data-index="1" style="display: none;">
+        Content 2
+    </div>
+    <div data-index="2" style="display: none;">
+        Content 3
+    </div>
+</div>
+```
+
+##### `lord.notificationsEnabled()`
+
+A shortcut for `lord.getLocalObject("showAutoUpdateDesktopNotifications", true)`.
+
+##### `lord.soundEnabled()`
+
+A shortcut for `lord.getLocalObject("playAutoUpdateSound", false)`.
+
+##### `lord.playSound()`
+
+Creates an `audio` element and plays a special notification sound (`public/audio/signal.ogg`). The element is cached, so this functon is used to do the caching.
+
+##### `lord.hash([hash])`
+
+If `hash` is `undefined`, returns current page hash without the `#` symbol. Otherwise, sets the page hash to `hash`. If the current hash is the same as `hash`, the hash is first set to en ampty string, and then back to `hash` (this hack makes the page scroll anyway).
+
+##### `lord.data(key, el, bubble)`
 ##### `lord.scriptWorkaround = function(parent)`
 ##### `lord.addTemplate = function(name, html)`
 ##### `lord.template = function(templateName, model, noparse)`
