@@ -1,3 +1,5 @@
+**Note:** Functions that are used internally are not described here.
+
 * `lord.isAudioType(mimeType)` Returns true if `mimeType` is one of MIME-types for an audio (starts with `audio/`). Otherwise returns false.
 * `lord.isAudioType(mimeType)` Returns true if `mimeType` is one of MIME-types for an image (starts with `image/`). Otherwise returns false.
 * `lord.isVideoType(mimeType)` Returns true if `mimeType` is one of MIME-types for a video (starts with `video/`). Otherwise returns false.
