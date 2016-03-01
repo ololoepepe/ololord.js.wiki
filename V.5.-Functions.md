@@ -76,17 +76,98 @@ Creates a new object from the object `obj` by applying the function `f` to each 
 
 Creates an array from the valuye of the object `obj`. Returns the array.
 
-##### `lord.removeChildren = function(el)`
-##### `lord.removeSelf = function(el)`
-##### `lord.wrap = function(el, wrapper)`
-##### `lord.last = function(arr)`
-##### `lord.gently = function(obj, f, options)`
-##### `lord.regexp = function(s)`
-##### `lord.id = function(id)`
-##### `lord.query = function(query, parent)`
-##### `lord.queryOne = function(query, parent)`
-##### `lord.name = function(name, parent)`
-##### `lord.nameOne = function(name, parent)`
+##### `lord.removeChildren(el)`
+
+Removes all child nodes from the node `el`.
+
+##### `lord.removeSelf(el)`
+
+Removes the node `el` from it's parent node.
+
+##### `lord.wrap(el, wrapper)`
+
+Wraps the node `el` with the node `wrapper`.
+
+Example:
+
+```
+<!--HTML before-->
+
+<div class="parent">
+    <span id="theSpan">som text</span>
+</div>
+```
+
+```
+/*JS*/
+
+var font = lord.node("font");
+font.color = "red";
+
+lord.wrap(lord.id("theSpan"), font);
+```
+
+```
+<!--HTML after-->
+
+<div class="parent">
+    <font color="red">
+        <span id="theSpan">som text</span>
+    </font>
+</div>
+```
+##### `lord.last(arr)`
+
+A shortcut for `arr.slice(-1)[0]`.
+
+**Note:** Do not use this function. It is very likely to be removed in the future releases (if not yet).
+
+##### `lord.gently(obj, f, options)`
+
+Applies the function `f` to every value of object/array `obj`. If `obj` is an array, the index of an element is passed to `f` as the second argument. Otherwise, the corresponding key is passed.
+
+The application is done by portions with some timeout to prevent UI blocking.
+
+Possible options:
+
+* `delay` The delay between data portions processing. Default: `undefined` (no delay).
+* `n` Count of elements to be processed at one time. Default: `1`.
+* `promise` If casts to `boolean` `true`, it is assumed that `f` returns a promise, so `.then()` will be called on it's result every time. Default: `false`.
+
+Returns a promise that resolves when all processing is finished.
+
+##### `lord.regexp(s)`
+
+Parses a string representation of a `RegExp`. Returs the resulting `RegExp`.
+
+Example:
+
+```
+var rxParsed = lord.regexp("/^(test)\s(text)/gi");
+/*Equivalent to:*/
+var rxNative = /^(test)\s(text)/gi;
+```
+
+##### `lord.id(id)`
+
+A shortcut for `document.getElementById(id)`.
+
+##### `lord.query(query[, parent])`
+
+A shortcut for `(parent || doucment).querySelectorAll(query)`. The only difference is that the result is always an instance of `Array`.
+
+##### `lord.queryOne(query[, parent])`
+
+A shortcut for `(parent || doucment).querySelectorAll(query)`.
+
+##### `lord.name(name[, parent])`
+
+A shortcut for `lord.query("[name='" + name + "']")`.
+
+##### `lord.nameOne(name[, parent])`
+
+A shortcut for `lord.queryOne("[name='" + name + "']")`.
+
 ##### `lord.addClass = function(element, classNames)`
 ##### `lord.hasClass = function(element, className)`
 ##### `lord.removeClass = function(element, classNames)`
