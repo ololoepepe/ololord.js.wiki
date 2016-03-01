@@ -1,8 +1,10 @@
- + [[lord.PopupMessage|V. Client script API#lordpopupmessage]]
- + [[lord.OverlayProgressBar|V. Client script API#lordoverlayprogressbar]]
- + [[lord.MovablePlayer|V. Client script API#lordmovableplayer]]
+* [[lord.PopupMessage|V.4. Classes#lordpopupmessage]]
+* [[lord.OverlayProgressBar|V.4. Classes#lordoverlayprogressbar]]
+* [[lord.MovablePlayer|V.4. Classes#lordmovableplayer]]
 
-##### `lord.PopupMessage`
+**Note:** Classes, that are used internally, are not described here.
+
+#### `lord.PopupMessage`
 
 Represents a popup message.
 
@@ -28,11 +30,11 @@ setTimeout(function() {
 }, 5 * lord.Second);
 ```
 
-##### `lord.OverlayProgressBar`
+#### `lord.OverlayProgressBar`
 
 **Warning:** The API of this class has to be changed, because it is very "dirty". Planned for ololord.js v1.1.0.
 
-##### `lord.MovablePlayer`
+#### `lord.MovablePlayer`
 
 Represents a movable overlay player. The player may show both static images (.jpg, .png, etc.) and audio/video content (using HTML `audio` and `video` elements).
 
