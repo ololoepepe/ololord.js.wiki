@@ -1,3 +1,7 @@
+ + [[lord.PopupMessage|V. Client script API#lordpopupmessage]]
+ + [[lord.OverlayProgressBar|V. Client script API#lordoverlayprogressbar]]
+ + [[lord.MovablePlayer|V. Client script API#lordmovableplayer]]
+
 ##### `lord.PopupMessage`
 
 Represents a popup message.
