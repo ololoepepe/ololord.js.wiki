@@ -1,5 +1,7 @@
- + [[Variables available on every page|V. Client script API#variables-available-on-every-page]]
- + [[Variables available on the board/thread/catalog/archive pages only|V. Client script API#variables-available-on-the-boardthreadcatalogarchive-pages-only]]
+* [[Variables available on every page|V.3. Variables#variables-available-on-every-page]]
+* [[Variables available on the board/thread/catalog/archive pages only|V.3. Variables#variables-available-on-the-boardthreadcatalogarchive-pages-only]]
+
+**Note:** Variables, that are used internally, are not described here.
 
 #### Variables available on every page
 
