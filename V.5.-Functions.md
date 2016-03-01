@@ -347,10 +347,37 @@ Returns `-1` if the registered level `l1` is less than `l2`, `1` if `l1` is grea
 
 Returns `-1` if the file rating `r1` is less than `r2`, `1` if `r1` is greated than `r2`, and `0` if the ratings are equal. The ratings are: `"SFW"`, `"R-15"`, `"R-18"`, `"R-18G"`.
 
-##### `lord.model = function(modelName)`
-##### `lord.get = function(what, enableCache)`
-##### `lord.api = function(entity, parameters, prefix)`
-##### `lord.post = function(action, formData, progressBarContext, progressBarOptions)`
+##### `lord.model(modelName)`
+
+If `modelName` is a `string`, returns the model. If it is an `Array`, returns the models listed in that array merged into one model. Some additional data is added to the model. See the implementation in `public/js/api.js` for details.
+
+##### `lord.get(what[, enableCache])`
+
+Synchronous `GET` request. `what` is the URL. If `enableCache` does not cast to `boolean` `true`, a special `"_random_=" + Math.random()` query part is appended to prevent caching. The result is returned as a `string`.
+
+##### `lord.api(entity[, parameters[, prefix]])`
+
+Asynchronous ololord.js Web API call. If `parameters` object is specified, it's key-value pairs are converted to the request query. `Array` values are allowed. If `prefix` is specified, it is used as a request path prefix, otherwise, `"api"` is used as a prefix. **Note:** The ".json" suffix is appended to the path automatically. Do not include it.
+
+Example:
+
+```
+/*Get user IP address*/
+lord.api("userIp", { boardName: "b", postNumber: 9000 }).then(function(result) {
+   //...
+});
+
+/*Get last post numbers on the /b/ and /d/ boards*/
+lord.api("lastPostNumbers", { boardNames: ["b", "d"] }).then(function(result) {
+   //...
+});
+
+/*Get the thread with number 9000 on the /b/ board*/
+lord.api(9000, {}, "b/res").then(function(result) {
+   //...
+});
+```
+##### `lord.post(action, formData, progressBarContext, progressBarOptions)`
 ##### `lord.now = function()`
 ##### `lord.settings = function()`
 ##### `lord.setSettings = function(model)`
