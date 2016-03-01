@@ -1,3 +1,5 @@
+#### Contents
+
 * [[Variables available on every page|V.3. Variables#variables-available-on-every-page]]
 * [[Variables available on the board/thread/catalog/archive pages only|V.3. Variables#variables-available-on-the-boardthreadcatalogarchive-pages-only]]
 
