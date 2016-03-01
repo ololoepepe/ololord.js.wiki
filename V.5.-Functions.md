@@ -357,7 +357,7 @@ Synchronous `GET` request. `what` is the URL. If `enableCache` does not cast to 
 
 ##### `lord.api(entity[, parameters[, prefix]])`
 
-Asynchronous ololord.js Web API call. If `parameters` object is specified, it's key-value pairs are converted to the request query. `Array` values are allowed. If `prefix` is specified, it is used as a request path prefix, otherwise, `"api"` is used as a prefix. **Note:** The ".json" suffix is appended to the path automatically. Do not include it.
+Asynchronous ololord.js `GET` Web API call. jQuery `.ajax()` method is used. `entity` is the requested resource name. If `parameters` object is specified, it's key-value pairs are converted to the request query. `Array` values are allowed. If `prefix` is specified, it is used as a request path prefix, otherwise, `"api"` is used as a prefix. **Note:** The ".json" suffix is appended to the path automatically. Do not include it.
 
 Example:
 
@@ -377,7 +377,25 @@ lord.api(9000, {}, "b/res").then(function(result) {
    //...
 });
 ```
-##### `lord.post(action, formData, progressBarContext, progressBarOptions)`
+##### `lord.post(action, formData[, progressBarContext[, progressBarOptions]])`
+
+Asynchronous ololord.js `POST` Web API call. jQuery `.post()` method is used. `action` is the action requestd. `formData` is a `FormData` instance.
+
+**Warning:** `progressBarContext` and `progressBarOptions` options are to be changed in the next release, so they are not described here. Do not use them.
+
+Example:
+
+```
+/*Sending a private chat message*/
+var formData = new FormData();
+formData.append("boardName", "b");
+formData.append("postNumber", 9000);
+formData.append("text", "Hello!");
+lord.post("/" + lord.data("sitePathPrefix") + "action/sendChatMessage", formData).then(function(result) {
+    //...
+});
+```
+
 ##### `lord.now = function()`
 ##### `lord.settings = function()`
 ##### `lord.setSettings = function(model)`
