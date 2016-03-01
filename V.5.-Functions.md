@@ -287,15 +287,66 @@ Creates an `audio` element and plays a special notification sound (`public/audio
 
 If `hash` is `undefined`, returns current page hash without the `#` symbol. Otherwise, sets the page hash to `hash`. If the current hash is the same as `hash`, the hash is first set to en ampty string, and then back to `hash` (this hack makes the page scroll anyway).
 
-##### `lord.data(key, el, bubble)`
-##### `lord.scriptWorkaround = function(parent)`
-##### `lord.addTemplate = function(name, html)`
-##### `lord.template = function(templateName, model, noparse)`
-##### `lord.createDocumentFragment = function(html)`
-##### `lord.createStylesheetLink = function(href, prefix)`
-##### `lord.createScript = function(src, prefix)`
-##### `lord.compareRegisteredUserLevels = function(l1, l2)`
-##### `lord.compareRatings = function(r1, r2)`
+##### `lord.data(key[, el, bubble])`
+
+Kind of shortcut for `(el || document.body).dataset[key]`. If `bubble` casts to `boolean` `true`, and the current element does not have `key` in it's dataset, the search is performed in the element's parent node until `document.body` is reached.
+
+##### `lord.scriptWorkaround([parent])`
+
+A workaround for `scripts` elements with an `async` attribute, appended to the page. Queries all the elements inside `parent` (or `document`, if not specified) and replaces them with a non-async version.
+
+**Note:** Normally, you should not use this method explicitly.
+
+##### `lord.addTemplate(name, html)`
+
+Adds a doT.js template `html` with name `name` to the template map.
+
+**Note:** Normally, you should not use this method explicitly.
+
+##### `lord.template(templateName[, model[, noparse]])`
+
+If `model` is not specified, returns a doT.js with the name `templateName`. Otherwise, applies the template to `model`, generating HTML. If `noparse` casts to `boolean` `true`, the HTML is returned as is, otherwise a DOM node is created and returned.
+
+##### `lord.createDocumentFragment(html)`
+
+Creates a [document fragment](http://www.w3schools.com/jsref/met_document_createdocumentfragment.asp) and inserts nodes created from `html` into it. Using this method does not block the UI as badly as inserting the html into the page directly (but it may still be slow on large amount of nodes).
+
+##### `lord.createStylesheetLink(href[, prefix])`
+
+Creates a stylesheet `link` element with source `href`, and inserts it into the `document.head`. If `prefix` casts to `boolean` `true`, the `href` is prefixed with standard site prefix.
+
+Example:
+
+```
+/*Assuming a CSS file is in the public/css dir:*/
+lord.createStylesheetLink("my-style.css", true);
+
+/*Assuming a CSS file is an external file:*/
+lord.createStylesheetLink("//site.com/files/external-style.css");
+```
+
+##### `lord.createScript(src, prefix)`
+
+Creates a `script` element with source `src`, and inserts it into the `document.head`. If `prefix` casts to `boolean` `true`, the `href` is prefixed with standard site prefix.
+
+Example:
+
+```
+/*Assuming a JS file is in the public/js dir:*/
+lord.createScript("my-script", true);
+
+/*Assuming a JS file is an external file:*/
+lord.createScript("//site.com/files/external-script.js");
+```
+
+##### `lord.compareRegisteredUserLevelsfunction(l1, l2)`
+
+Returns `-1` if the registered level `l1` is less than `l2`, `1` if `l1` is greated than `l2`, and `0` if the levels are equal. The levels are: `"USER"`, `"MODER"`, `"ADMIN"`, `"SUPERUSER"`.
+
+##### `lord.compareRatings(r1, r2)`
+
+Returns `-1` if the file rating `r1` is less than `r2`, `1` if `r1` is greated than `r2`, and `0` if the ratings are equal. The ratings are: `"SFW"`, `"R-15"`, `"R-18"`, `"R-18G"`.
+
 ##### `lord.model = function(modelName)`
 ##### `lord.get = function(what, enableCache)`
 ##### `lord.api = function(entity, parameters, prefix)`
