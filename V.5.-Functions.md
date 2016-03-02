@@ -231,9 +231,17 @@ lord.deviceType("mobile") //true on mobile devices, false on desktop devices
 lord.deviceType() //"mobile" on mobile devices, "desktop" on desktop devices
 ```
 
-##### `lord.showDialog(body, options)`
+##### `lord.showDialog(body[, options])`
 
-TODO
+Shows a modal dialog using jQuery UI. Returns a promise that resolves with a `boolean` value, indicating whether the dialog action was accepted (`true`) or rejected (`false`). `body` must be a DOM node (it does not have to be in the DOM tree of the page).
+
+`options` is an object-map of options. Possible values:
+
+* `title` The title that will be shown in the dialog header. May be a translation identifier.
+* `buttons` An array containing special button names (`"ok"`, `"cancel"`, `"close"`), or objects describing the buttons with the following fields:
+ + `text` The text of a button. May be a translation identifier.
+ + `action` A function that is executed when the button is clicked. If a function returns a `boolean` value, the dialog is accepted/rejected, depending on the value.
+* `afterShow` A function that will be called immediately after the dialog is shown. May be used, for example, to adjust some sizes, which is not possible until the dialog is appended to the DOM tree.
 
 ##### `lord.generateImageHash(imageData, sizeX, sizeY)`
 
