@@ -117,11 +117,80 @@ Value: Stringified JSON. Fields:
  + `password` Hashed (SHA-1) user password. May be `null`.
 * `bannedFor` Determines whether the post author was banned for this post. May be `true` or `false`.
 
-##### ``
-##### ``
-##### ``
-##### ``
-##### ``
+##### `referencedPosts:<boardName>:<postNumber>`
+
+A map of posts referenced by this post for each post (both archived and not archived) on each board.
+
+Type: multiple sets. `<boardName>` and `<threadNumber>` are the additional parts of the key.
+
+Key: A combination of the referenced post board name and number separated by a semicolon (`<boardName>:<postNumber>`).
+
+Value: Stringified JSON. Fields:
+
+* `boardName` The post's board name.
+* `postNumber` The number of the post.
+* `threadNumber` The number of the thread this post belongs to.
+* `createdAt` Post creation date and time in ISO format.
+
+##### `referringPosts:<boardName>:<postNumber>`
+
+A map of posts referring to this post for each post (both archived and not archived) on each board.
+
+Type: multiple sets. `<boardName>` and `<threadNumber>` are the additional parts of the key.
+
+Key: A combination of the referring post board name and number separated by a semicolon (`<boardName>:<postNumber>`).
+
+Value: Stringified JSON. Fields:
+
+* `boardName` The post's board name.
+* `postNumber` The number of the post.
+* `threadNumber` The number of the thread this post belongs to.
+
+##### `postFileInfoNames:<boardName>:<postNumber>`
+
+A list of files attached to this post each post (both archived and not archived) on each board.
+
+Type: multiple unordered sets. `<boardName>` and `<threadNumber>` are the additional parts of the key.
+
+Values: Names of the files.
+
+##### `postExtraData`
+
+Extra data for each post (both archived and not archived) on each board.
+
+Type: Hash.
+
+Key: A combination of post board name and number separated by a semicolon (`<boardName>:<postNumber>`).
+
+Value: Depends on the post board. May be `null`, `string`, `number`, or a stringified `object`.
+
+##### `fileInfos`
+
+Information about each file attached to each post.
+
+Type: Hash.
+
+Key: File name.
+
+Value: Stringified JSON. Fields:
+
+* `boardName` The name of the board of the post this file is attached to.
+* `dimensions` File dimensions information. An `object` or `null`.
+ + `height` The height of the file.
+ + `width` The width of the file.
+* `extraData` Extra data. Depends on the file type. May be an `object` or `null`.
+* `hash` Hexadecimal representation of the file SHA-1 hash.
+* `mimeType` MIME-type of the file.
+* `name` THe name of the file.
+* `postNumber` The number of the post this file is attached to.
+* `rating` The content rating. May be `"SFW"`, `"R-15"`, `"R-18"`, or `"R-18G"`.
+* `size` The size of the file (in bytes).
+* `thumb` File thumbnail information. An `object`.
+ + `dimensions` File thumb dimensions information. An `object`.
+  - `height` The height of the file thumb.
+  - `width` The width of the file thumb.
+ + `name` The name of the file.
+
 ##### ``
 ##### ``
 ##### ``
