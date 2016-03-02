@@ -121,7 +121,7 @@ Value: Stringified JSON. Fields:
 
 A map of posts referenced by this post for each post (both archived and not archived) on each board.
 
-Type: multiple sets. `<boardName>` and `<threadNumber>` are the additional parts of the key.
+Type: multiple hashes. `<boardName>` and `<threadNumber>` are the additional parts of the key.
 
 Key: A combination of the referenced post board name and number separated by a semicolon (`<boardName>:<postNumber>`).
 
@@ -136,7 +136,7 @@ Value: Stringified JSON. Fields:
 
 A map of posts referring to this post for each post (both archived and not archived) on each board.
 
-Type: multiple sets. `<boardName>` and `<threadNumber>` are the additional parts of the key.
+Type: multiple hashes. `<boardName>` and `<threadNumber>` are the additional parts of the key.
 
 Key: A combination of the referring post board name and number separated by a semicolon (`<boardName>:<postNumber>`).
 
@@ -207,11 +207,53 @@ Values: Stringified JSON. Fields:
 * `mimeType` MIME-type of the file.
 * `rating` The content rating. May be `"SFW"`, `"R-15"`, `"R-18"`, or `"R-18G"`.
 
-##### ``
-##### ``
-##### ``
-##### ``
-##### ``
+##### `postSearchIndex:<token>`
+
+A list of post search index token information.
+
+Type: multiple unordered sets. `<token>` is the additional part of the key.
+
+Values: Stringified JSONs. Fields:
+
+* `boardName` Name of the board of the post the token information is related to.
+* `postNumber` Number of the post the token information is related to.
+* `source` Part of the post the token is related to. Either `"rawText"` or `"subject"`.
+* `position` Position of the token in the post raw text or subject. `0`, `1`, and so on.
+
+##### `voteUsers:<postNumber>`
+
+A list of IP addresses of the users who voted in the voting attached to the post on the /rpg/ board.
+
+Type: multiple unordered sets. `<postNumber>` is the additional part of the key.
+
+Values: IP addresses in the normalized IPv6 form.
+
+##### `voteVariantUsers:<postNumber>:<ID>`
+
+A list of IP addresses of the users who voted for the specific variant in the voting attached to the post on the /rpg/ board.
+
+Type: multiple unordered sets. `<postNumber>` and `<ID>` are the additional parts of the key.
+
+Values: IP addresses in the normalized IPv6 form.
+
+##### `postsPlannedForDeletion`
+
+A list of posts planned for deletion on each board. **Note:** Used for debug and error recovery if post deletion fails.
+
+Type: Unordered set.
+
+Values: A combination of post board name and number separated by a semicolon (`<boardName>:<postNumber>`).
+
+##### `captchaQuotas`
+
+Captcha quota for each user on each board.
+
+Type: Hash.
+
+Key: A combination of board name and user IP address in IPv6 form separated by a semicolon (`<boardName>:<IP>`).
+
+Value: The quota (an integer `number` greater or equal to zero).
+
 ##### ``
 ##### ``
 ##### ``
