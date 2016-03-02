@@ -1,3 +1,35 @@
+#### Contents
+
+* [[ `postCounters`|IV. Database schema#-postcounters]]
+* [[ `threads:<boardName>`|IV. Database schema#-threadsboardname]]
+* [[ `archivedThreads:<boardName>`|IV. Database schema#-archivedthreadsboardname]]
+* [[ `threadUpdateTimes:<boardName>`|IV. Database schema#-threadupdatetimesboardname]]
+* [[ `threadPostNumbers:<boardName>:<threadNumber>`|IV. Database schema#-threadpostnumbersboardnamethreadnumber]]
+* [[ `threadsPlannedForDeletion`|IV. Database schema#-threadsplannedfordeletion]]
+* [[ `posts`|IV. Database schema#-posts]]
+* [[ `referencedPosts:<boardName>:<postNumber>`|IV. Database schema#-referencedpostsboardnamepostnumber]]
+* [[ `referringPosts:<boardName>:<postNumber>`|IV. Database schema#-referringpostsboardnamepostnumber]]
+* [[ `postFileInfoNames:<boardName>:<postNumber>`|IV. Database schema#-postfileinfonamesboardnamepostnumber]]
+* [[ `postExtraData`|IV. Database schema#-postextradata]]
+* [[ `fileInfos`|IV. Database schema#-fileinfos]]
+* [[ `fileHashes:<hash>`|IV. Database schema#-filehasheshash]]
+* [[ `postSearchIndex:<token>`|IV. Database schema#-postsearchindextoken]]
+* [[ `voteUsers:<postNumber>`|IV. Database schema#-voteuserspostnumber]]
+* [[ `voteVariantUsers:<postNumber>:<ID>`|IV. Database schema#-votevariantuserspostnumberid]]
+* [[ `postsPlannedForDeletion`|IV. Database schema#-postsplannedfordeletion]]
+* [[ `captchaQuotas`|IV. Database schema#-captchaquotas]]
+* [[ `registeredUserLevels:<hash>`|IV. Database schema#-registereduserlevelshash]]
+* [[ `registeredUserHashes`|IV. Database schema#-registereduserhashes]]
+* [[ `registeredUserIps:<hash>`|IV. Database schema#-registereduseripshash]]
+* [[ `superuserHashes`|IV. Database schema#-superuserhashes]]
+* [[ `userPostNumbers:<IP>:<boardName>`|IV. Database schema#-userpostnumbersipboardname]]
+* [[ `bannedUserIps`|IV. Database schema#-banneduserips]]
+* [[ `userBans:<IP>:<boardName>`|IV. Database schema#-userbansipboardname]]
+* [[ `chats:<hash>`|IV. Database schema#-chatshash]]
+* [[ `chat:<boardName>:<postNumber>`|IV. Database schema#-chatboardnamepostnumber]]
+* [[ `synchronizationData:<key>`|IV. Database schema#-synchronizationdatakey]]
+* [[ `deletedThreads`|IV. Database schema#-deletedthreads]]
+
 **Note:** See also [Redis data types documentation](http://redis.io/topics/data-types).
 
 #### Schema
