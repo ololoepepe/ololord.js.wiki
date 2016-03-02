@@ -4,7 +4,7 @@
 
 Returns true if `mimeType` is one of MIME-types for an audio (starts with `audio/`). Otherwise returns false.
 
-##### `lord.isAudioType(mimeType)`
+##### `lord.isImageType(mimeType)`
 
 Returns true if `mimeType` is one of MIME-types for an image (starts with `image/`). Otherwise returns false.
 
