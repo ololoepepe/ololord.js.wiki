@@ -1,3 +1,5 @@
+**Note:** See also [Redis data types documentation](http://redis.io/topics/data-types).
+
 #### Schema
 
 ##### `postCounters`
@@ -321,10 +323,39 @@ Value: Stringified JSON. Fields:
 * `postNumber` The number of the post for which the ban was assigned. Either an integer `number` greater than zeor, or `null`.
 * `createdAt` Ban creation date and time in ISO format.
 
-##### ``
-##### ``
-##### ``
-##### ``
-##### ``
+##### `chats:<hash>`
 
-**Note:** See also [Redis data types documentation](http://redis.io/topics/data-types).
+A list of chats for each user.
+
+Type: multiple unordered sets. `<hash>` is the additional part of the key.
+
+Values: A combination of post board name and number separated by a semicolon (`<boardName>:<postNumber>`).
+
+##### `chat:<boardName>:<postNumber>`
+
+A list of messages in each chat.
+
+Type: multiple ordered sets. `<boardName>` and `<postNumber>` are the additional parts of the key.
+
+Values: Stringified JSONs. Fields:
+
+* `text` The text of the message.
+* `date` The date and time the message was sent in ISO format.
+* `senderHash` Hash of the sender (either hashpass, or a SHA-1 hash of the IP address).
+* `receiverHash` Hash of the receiver (either hashpass, or a SHA-1 hash of the IP address).
+
+##### `synchronizationData:<key>`
+
+A list of synchronization data.
+
+Type: multiple unordered sets. `<key>` is the additional part of the key.
+
+Values: Stringified JSONs (user local settings synchronization data).
+
+##### `deletedThreads`
+
+A list of all threads deleted while the application was running. Cleared on every application launch.
+
+Type: Unordered set.
+
+Values: A combination of thread board name and number separated by a semicolon (`<boardName>:<threadNumber>`).
