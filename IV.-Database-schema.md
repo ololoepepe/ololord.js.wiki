@@ -195,7 +195,7 @@ Value: Stringified JSON. Fields:
 
 A list of brief file information objects for each files with the same hash on each board.
 
-Type: Unordered set.
+Type: Multiple unordered sets. `<hash>` is the additional part of the key.
 
 Values: Stringified JSON. Fields:
 
@@ -264,8 +264,24 @@ Key: Board name.
 
 Value: User access level. Either `"ADMIN"`, `"MODER"`, or `"USER"`.
 
-##### ``
-##### ``
+##### `registeredUserHashes`
+
+Registered user hashes for each user IP address.
+
+Type: Hash.
+
+Key: User IP address in IPv6 normalized form.
+
+Value: User hashpass (a hexadecimal representation of a SHA-1 hash).
+
+##### `registeredUserIps:<hash>`
+
+A list of registered user IP addresses for each registered user.
+
+Type: multiple unorderes sets. `<hash>` is the additional part of the key.
+
+Values: User IP addresses in IPv6 normalized form.
+
 ##### ``
 ##### ``
 ##### ``
