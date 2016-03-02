@@ -306,7 +306,21 @@ Type: Unordered set.
 
 Values: Banned user IP addresses in IPv6 normalized form.
 
-##### ``
+##### `userBans:<IP>:<boardName>`
+
+Ban level information for each banned user on each board.
+
+Type: A single value. `<IP>` and `<boardName>` are the additional parts of the key.
+
+Value: Stringified JSON. Fields:
+
+* `boardName` The name of the board of the post for which the ban was assigned. May be `null`.
+* `expiresAt` The date and time when the ban expires in ISO format, or `null` (if the ban never expires).
+* `level` The ban level. Either `"READ_ONLY"`, or `"NO_ACCESS"`.
+* `reason` The reason for which the ban was assigned.
+* `postNumber` The number of the post for which the ban was assigned. Either an integer `number` greater than zeor, or `null`.
+* `createdAt` Ban creation date and time in ISO format.
+
 ##### ``
 ##### ``
 ##### ``
