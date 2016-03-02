@@ -189,9 +189,24 @@ Value: Stringified JSON. Fields:
  + `dimensions` File thumb dimensions information. An `object`.
   - `height` The height of the file thumb.
   - `width` The width of the file thumb.
- + `name` The name of the file.
+ + `name` The name of the file thumb.
 
-##### ``
+##### `fileHashes:<hash>`
+
+A list of brief file information objects for each files with the same hash on each board.
+
+Type: Unordered set.
+
+Values: Stringified JSON. Fields:
+
+* `name` The name of the file.
+* `thumb` File thumbnail information. An `object`.
+ + `name` The name of the file thumb.
+* `size` The size of the file (in bytes).
+* `boardName` The name of the board of the post this file is attached to.
+* `mimeType` MIME-type of the file.
+* `rating` The content rating. May be `"SFW"`, `"R-15"`, `"R-18"`, or `"R-18G"`.
+
 ##### ``
 ##### ``
 ##### ``
