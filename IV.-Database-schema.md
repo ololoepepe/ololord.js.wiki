@@ -1,33 +1,62 @@
 #### Schema
 
-| Key name                                  | Value key             | Value value   | Type      |
-| ----------------------------------------- | --------------------- | ------------- | --------- |
-| postCounters                              | boardName             | pn            | HASH      |
-| threads:boardName                         | threadNumber          | JSON(...)     | HASH-M    |
-| archivedThreads:boardName                 | threadNumber          | JSON(...)     | HASH-M    |
-| threadUpdateTimes:boardName               | threadNumber          | time          | HASH-M    |
-| threadPostNumbers:boardName:threadName    |                       | pn            | SET-M     |
-| threadsPlannedForDeletion                 |                       | bn:tn         | SET       |
-| posts                                     | boardName:postNumber  | JSON(...)     | HASH      |
-| referencedPosts:boardName:postNumber      | boardName:postNumber  | JSON(...)     | HASH-M    |
-| referringPosts:boardName:postNumber       | boardName:postNumber  | JSON(...)     | HASH-M    |
-| postFileInfoNames:boardName:postNumber    |                       | fn            | SET-M     |
-| postExtraData                             | boardName:postNumber  | JSON          | HASH      |
-| fileInfos                                 | fileName              | JSON(...)     | HASH      |
-| fileHashes:hash                           |                       | JSON(...)     | SET-M     |
-| postSearchIndex:token                     |                       | JSON(...)     | SET-M     |
-| voteUsers:postNumber                      |                       | IP            | SET-M     |
-| voteVariantUsers:postNumber:ID            |                       | IP            | SET-M     |
-| postsPlannedForDeletion                   |                       | bn:pn         | SET       |
-| captchaQuotas                             | boardName:IP          | quota         | HASH      |
-| registeredUsers                           | hashpass              | JSON(...)     | HASH      |
-| registeredUserHashes                      | IP                    | hash          | HASH      |
-| userPostNumbers:IP:boardName              |                       | pn            | SET-M     |
-| userBans:IP:boardName                     |                       | JSON(...)     | KEY-M     |
-| chats:hash                                |                       | bn:pn         | HASH-M    |
-| chat:boardName:postNumber                 |                       | JSON(...)     | ZSET-M    |
-| synchronizationData:key                   |                       | JSON(...)     | SET-M     |
-| deletedThreads                            |                       | bn:tn         | SET       |
+##### `postCounters`
+
+Type: hash.
+
+Key: board name.
+
+Value: last post number on the board.
+
+##### `threads:<boardName>`
+
+Type: multiple hashes. `<boardName>` is the additional part of the key.
+
+Key: thread number.
+
+Value: Stringified JSON. Fields:
+
+* `archived` Determines if the thread is archived. Possible values: `true`/`false`.
+* `boardName` The thread's board name.
+* `closed` Determines if the thread is closed. Possible values: `true`/`false`.
+* `createdAt` Thread creation date and time in ISO format.
+* `fixed` Determines if the thread is fixed. Possible values: `true`/`false`.
+* `number` The number of the thread.
+* `user` Thread author information. An `object`.
+ + `hashpass` User hashpass (hex representation of a SHA-1 hash). May be `null`.
+ + `ip` IP-address of the user in normalized IPv6 form.
+ + `level` User access level. `"SUPERUSER"`, `"ADMIN"`, `"MODER"`, `"USER"`, or `null`.
+ + `password` Hashed (SHA-1) user password. May be `null`.
+* `unbumpable Determines if the thread is unbumpable. Possible values: `true`/`false`.
+
+##### ``
+##### ``
+##### ``
+##### ``
+##### ``
+##### ``
+##### ``
+##### ``
+##### ``
+##### ``
+##### ``
+##### ``
+##### ``
+##### ``
+##### ``
+##### ``
+##### ``
+##### ``
+##### ``
+##### ``
+##### ``
+##### ``
+##### ``
+##### ``
+##### ``
+##### ``
+##### ``
+##### ``
 
 #### Value types
 
