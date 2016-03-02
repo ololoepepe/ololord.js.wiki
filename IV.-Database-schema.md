@@ -254,7 +254,16 @@ Key: A combination of board name and user IP address in IPv6 form separated by a
 
 Value: The quota (an integer `number` greater or equal to zero).
 
-##### ``
+##### `registeredUserLevels:<hash>`
+
+Registered user levels for each user on each board.
+
+Type: multiple hashes. `<hash>` is the additional part of the key.
+
+Key: Board name.
+
+Value: User access level. Either `"ADMIN"`, `"MODER"`, or `"USER"`.
+
 ##### ``
 ##### ``
 ##### ``
