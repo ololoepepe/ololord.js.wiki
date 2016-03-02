@@ -381,7 +381,7 @@ lord.api(9000, {}, "b/res").then(function(result) {
 
 Asynchronous ololord.js `POST` Web API call. jQuery `.post()` method is used. `action` is the action requestd. `formData` is a `FormData` instance.
 
-**Warning:** `progressBarContext` and `progressBarOptions` options are to be changed in the next release, so they are not described here. Do not use them.
+**Warning:** `progressBarContext` and `progressBarOptions` arguments are to be changed in the next release, so they are not described here. Do not use them.
 
 Example:
 
@@ -396,11 +396,55 @@ lord.post("/" + lord.data("sitePathPrefix") + "action/sendChatMessage", formData
 });
 ```
 
-##### `lord.now = function()`
-##### `lord.settings = function()`
-##### `lord.setSettings = function(model)`
-##### `lord.checkError = function(result)`
-##### `lord.handleError = function(error)`
-##### `lord.toMap = function(arr, keyGenerator)`
-##### `lord.readAs = function(blob, method)`
-##### `lord.series = function(arr, f)`
+##### `lord.now()`
+
+A shortcut for `new Date()`. More clear.
+
+##### `lord.settings()`
+
+Returns an object-map of user settings stored in `localStorage` and in cookies.
+
+##### `lord.setSettings(model)`
+
+Stores user settings, that `model` object contains, in `localStorage` and in cookies.
+
+##### `lord.checkError(result)`
+
+If `result` is an error, returns `true`. Otherwise returns `false`. The algorithm is not described here, because this function is used internally. You *may* use it at your own risk.
+
+##### `lord.handleError(error)`
+
+Logs the `error` and shows the corresponding popup message. The algorithm is a bit tricky, so it is not explained here.
+
+Example:
+
+```
+lord.api(/*Some Web API call*/).then(function() {
+    //...
+}).catch(lord.handleError); //Yep, you do not have to bind the context
+
+try {
+    //...
+} catch(err) {
+    lord.handleError(err);
+}
+```
+
+##### `lord.toMap(arr, keyGenerator)`
+
+Transforms the `Array` `arr` into an object by applying the function `keyGenerator` to each element. Returns the created object.
+
+##### `lord.readAs(blob[, method])`
+
+A promisified version of `FileReader.prototype.readAs` methods. `blob` must be an instance of `Blob` or `File`. `method` may take the following values:
+
+* `ArrayBuffer` The default.
+* `BinaryString`
+* `DataURL`
+* `Text`
+
+The function creates an instance `FileReader`, calls `FileReader.prototype["readAs" + method]()` on that instance, and returns a promise that resolves to the result.
+
+##### `lord.series(arr, f)`
+
+Succesively applies the function `f` to each elenent of `arr`, assuming that `f` returns a promise. Waits for each promise, then applies `f` to the next element. `arr` may be either `Array`, or a map-like `object`. Returns  the last promise.
