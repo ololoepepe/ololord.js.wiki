@@ -92,7 +92,30 @@ Key: A combination of post board name and number separated by a semicolon (`<boa
 
 Value: Stringified JSON. Fields:
 
-* ``
+* `boardName` The post's board name.
+* `createdAt` Post creation date and time in ISO format.
+* `email` Post author email. A `string` or `null`.
+* `geolocation` Post author geolocation data. An `object`.
+ + `cityName` Identified city name. May be `null`.
+ + `countryCode` Identified country code. May be `null`.
+ + `countryName` Identified country name. May be `null`.
+* `markup` An `Array` of markup modes applied to the post text. May contain `"EXTENDED_WAKABA_MARK"` and/or `"BB_CODE"`.
+* `name` Post author name. A `string` or `null`.
+* `number` The number of the post.
+* `options` Post options. An `object`.
+ + `showTripcode` Determines if a tripcode is to be shown for the post. May be `true` or `false`.
+ + `signAsOp` Determines whether the post is marked to have the "OP" sign. May be `true` or `false`.
+* `rawText` Raw post text. A `string` or `null`.
+* `subject` Post subject. A `string` or `null`.
+* `text` Marked up post text. A `string` or `null`.
+* `threadNumber` The number of the thread this post belongs to.
+* `updatedAt` Last post update date and time in ISO format. May be `null` if the post was never updated.
+* `user` Post author information. An `object`.
+ + `hashpass` User hashpass (hex representation of a SHA-1 hash). May be `null`.
+ + `ip` IP-address of the user in normalized IPv6 form.
+ + `level` User access level. `"SUPERUSER"`, `"ADMIN"`, `"MODER"`, `"USER"`, or `null`.
+ + `password` Hashed (SHA-1) user password. May be `null`.
+* `bannedFor` Determines whether the post author was banned for this post. May be `true` or `false`.
 
 ##### ``
 ##### ``
@@ -118,11 +141,4 @@ Value: Stringified JSON. Fields:
 ##### ``
 ##### ``
 
-#### Value types
-
-* ```ZSET``` — ordered set
-* ```SET-M``` — multi-set (using multiple keys)
-* ```HASH-M``` — multi-hash (using multiple keys)
-* ```ZSET-M``` — ordered multi-set (using multiple keys)
-
-**Note:** Refer to http://redis.io/topics/data-types
+**Note:** See also [Redis data types documentation](http://redis.io/topics/data-types).
