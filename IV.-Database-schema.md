@@ -282,9 +282,30 @@ Type: multiple unorderes sets. `<hash>` is the additional part of the key.
 
 Values: User IP addresses in IPv6 normalized form.
 
-##### ``
-##### ``
-##### ``
+##### `superuserHashes`
+
+Superuser hashes.
+
+Type: Unordered set.
+
+Values: User hashpasses (hexadecimal representations of SHA-1 hashes).
+
+##### `userPostNumbers:<IP>:<boardName>`
+
+A list of post numbers for each user IP address on each board.
+
+Type: multiple unordered sets. `<IP>` and `<boardName>` are the additional parts of the key.
+
+Key: Post numbers.
+
+##### `bannedUserIps`
+
+A list of IP addresses of the banned users.
+
+Type: Unordered set.
+
+Values: Banned user IP addresses in IPv6 normalized form.
+
 ##### ``
 ##### ``
 ##### ``
