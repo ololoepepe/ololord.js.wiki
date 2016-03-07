@@ -32,16 +32,16 @@ The same as `USER`, plus the following:
 * May delete all posts/threads (selected by IP address) of a user with access level lower than `MODER`.
 * May access the limited version of the `/manage.html` page (only the `Bans` tab is available).
 
-#### `ADMIN`
+##### `ADMIN`
 
 The same as `MODER`, but may manipulate on posts/threads of users with access level `MODER`.
 
 Plus the following:
 
-* May see the IP address of any user, who made a post. **NOTE:** Access levele rquired for this feature may be decreased/increased with the help of configuration file.
+* May see the IP address of any user, who made a post. **NOTE:** You can change (increase/decrease) access level in the [[configuration file|II.1.c.-permissions#permissionsseeuserip]].
 
-#### `SUPERUSER`
+##### `SUPERUSER`
 
-Almost no restrictions. A superuser is a superuser on any board. A superuser may only be added with the server commad only.
+Almost no restrictions. A superuser is a superuser on any board. A superuser may only be added with the server command only.
 
 Superusers also have access to the full version of the `/manage.html` page (`Users` tab is available, may manage users).
