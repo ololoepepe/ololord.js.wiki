@@ -2,7 +2,7 @@ ololord.js uses the following 3rdparty JavaScript libraries:
 
 * `promise-polyfill` Lightweight ES6 Promise polyfill for the browser and node. A+ Compliant. [Link](https://github.com/taylorhakes/promise-polyfill).
 * `doT.js` The fastest + concise javascript template engine for Node.js and browsers. [Link](http://olado.github.io/doT/index.html).
-* `megre` Used to merge multiple objects into one object. [Link](https://github.com/yeikos/js.merge).
+* `merge` Used to merge multiple objects into one object. [Link](https://github.com/yeikos/js.merge).
 * `uuid` RFC-compliant UUID lib. [Link](https://github.com/broofa/node-uuid).
 * `Moment.js` A lib to parse, validate, manipulate, and display dates. [Link](http://momentjs.com/).
 * `JSZip` A library for creating, reading and editing .zip files, with a lovely and simple API. [Link](https://stuk.github.io/jszip/). Plus the `jszip-utils` addon. [Link](https://github.com/Stuk/jszip-utils).
