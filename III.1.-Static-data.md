@@ -250,7 +250,7 @@ Example:
 #### Get list of template partials
 
 ```
-/misc/partisls.json
+/misc/partials.json
 ```
 
 Returns an array of all available template partials.
