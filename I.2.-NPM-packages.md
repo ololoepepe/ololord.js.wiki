@@ -19,6 +19,7 @@ You have to install the following packages:
 * `imagemagick` ^0.1.3
 * `ioredis` ^1.15.1
 * `ip-address` ^5.0.2
+* `jdenticon` ^1.3.2
 * `log4js` ^0.6.29
 * `merge` ^1.2.0
 * `mkpath` ^1.0.0
@@ -34,10 +35,10 @@ You have to install the following packages:
 * `xml2js` ^0.4.15
 * `xregexp` ^3.0.0
 
-One-line command:
+To install the required NPM packages, type the following:
 
 ```
-npm install big-integer canvas cheerio cookie-parser cute-localize ddos-express deep-equal dot escape-html express express-cluster express-device fast-csv fluent-ffmpeg fs-ext highlight.js imagemagick ioredis ip-address log4js merge mkpath moment multiparty musicmetadata promisify-node q-io random-js read sqlite3 uuid xml2js xregexp
+npm install
 ```
 
 **Note:** Don't forget to install all dependencies first.
