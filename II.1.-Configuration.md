@@ -126,7 +126,8 @@ Example:
         "launchDate": "2015-02-12T21:00:00",
         "maxFileSize": 15728640,
         "b": {
-            "captchaQuota": 0
+            "captchaQuota": 0,
+            "skippedGetOrder": 3
         },
         "soc": {
             "hidden": true,
