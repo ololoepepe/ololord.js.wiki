@@ -18,6 +18,7 @@
 * [[board.postingEnabled|II.1.a. board#boardpostingenabled]]
 * [[board.postLimit|II.1.a. board#boardpostlimit]]
 * [[board.showWhois|II.1.a. board#boardshowwhois]]
+* [[board.skippedGetOrder|II.1.a. board#boardskippedgetorder]]
 * [[board.supportedCaptchaEngines|II.1.a. board#boardsupportedcaptchaengines]]
 * [[board.supportedFileTypes|II.1.a. board#boardsupportedfiletypes]]
 * [[board.threadLimit|II.1.a. board#boardthreadlimit]]
@@ -161,11 +162,17 @@ This is how it looks like:
 
 ![Geolocation info](img/geolocation-info.png)
 
+##### `board.skippedGetOrder`
+
+The order (exponent, `Math.pow(10, N)`) of the post numbers to be skipped. For example, if `3` is specified, every 1000-th post number will be skipped (instead of 1000 it will be 1001, instead of 2000 it will be 2001, and so on). Useful on small boards to prevent non-legitimate [GET](http://knowyourmeme.com/memes/get)s.
+
+Default: `0` (no post number is skipped).
+
 ##### `board.supportedCaptchaEngines`
 
 An adday of captcha engine identifiers. The user must solve a captcha corresponding to one of the captcha engines specified in the array to be able to create a post.
 
-Default: identifiers all captcha engines loaded at application startup.
+Default: identifiers of all captcha engines loaded at application startup.
 
 See also: [[II.6.h. Captcha engines|II.6.h. Captcha engines]]
 
