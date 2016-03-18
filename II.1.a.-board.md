@@ -25,6 +25,7 @@
 * [[board.threadLimit|II.1.a. board#boardthreadlimit]]
 * [[board.threadsPerPage|II.1.a. board#boardthreadsperpage]]
 * [[board.title|II.1.a. board#boardtitle]]
+* [[board.useDefaultBoards|II.1.a. board#boardusedefaultboards]]
 
 #### Options
 
@@ -242,3 +243,9 @@ In the example above, the post limit is set to `2000` for all boards, except /b/
 Title of the board.
 
 Defaults to the title specified in board constructor.
+
+##### `board.useDefaultBoards`
+
+Determines if the default board set should be loaded.
+
+Default: `true`.
