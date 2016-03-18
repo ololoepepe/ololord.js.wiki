@@ -4,6 +4,7 @@
 * [[board.bumpLimit|II.1.a. board#boardbumplimit]]
 * [[board.captchaEnabled|II.1.a. board#boardcaptchaenabled]]
 * [[board.captchaQuota|II.1.a. board#boardcaptchaquota]]
+* [[board.defaultUserName|II.1.a. board#boarddefaultusername]]
 * [[board.enabled|II.1.a. board#boardenabled]]
 * [[board.hidden|II.1.a. board#boardhidden]]
 * [[board.launchDate|II.1.a. board#boardlaunchdate]]
@@ -23,6 +24,7 @@
 * [[board.supportedFileTypes|II.1.a. board#boardsupportedfiletypes]]
 * [[board.threadLimit|II.1.a. board#boardthreadlimit]]
 * [[board.threadsPerPage|II.1.a. board#boardthreadsperpage]]
+* [[board.title|II.1.a. board#boardtitle]]
 
 #### Options
 
@@ -51,6 +53,12 @@ Defaults to `true`.
 Determines how many additional posts a user may leave having solved one captcha.
 
 Defaults to `0` (each post requires solving a captcha).
+
+##### `board.defaultUserName`
+
+The default user name used if noty specified on post creation.
+
+Defaults to the name specified in the `options.defaultUserName` of the board constructod, or to `"Anonymous"` if not specified.
 
 ##### `board.enabled`
 
@@ -228,3 +236,9 @@ Example:
 ```
 
 In the example above, the post limit is set to `2000` for all boards, except /b/, for which the limit is set to `1500`.
+
+##### `board.title`
+
+Title of the board.
+
+Defaults to the title specified in board constructor.
