@@ -56,7 +56,7 @@ Defaults to `0` (each post requires solving a captcha).
 
 ##### `board.defaultUserName`
 
-The default user name used if noty specified on post creation.
+The default user name used if not specified on post creation.
 
 Defaults to the name specified in the `options.defaultUserName` of the board constructod, or to `"Anonymous"` if not specified.
 
