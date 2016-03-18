@@ -40,12 +40,14 @@ All three files will be automatically loaded by ololord.js.
 
 # Board API
 
-### `Board(id, title)`
+### `Board(id, title[, options])`
 
 Constructor.
 
 * `id` The string captcha engine identifier.
 * `title` Human-readable title. Either a string, or a result of `Tools.translate.noop` (translation object).
+* `options` Additional options:
+ + `defaultUserName` The default user name used if not specified on post creation.
 
 Example:
 
