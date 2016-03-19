@@ -1,3 +1,16 @@
+#### Contents
+
+* [[Add a file or directory|III.2.f. Superuser only content#add-a-file-or-directory]]
+* [[Edit file content|III.2.f. Superuser only content#edit-file-content]]
+* [[Rename a file or directory|III.2.f. Superuser only content#rename-a-file-or-directory]]
+* [[Delete a file or directory|III.2.f. Superuser only content#delete-a-file-or-directory]]
+* [[Regenerate the cache|III.2.f. Superuser only content#regenerate-the-cache]]
+* [[Rerender posts|III.2.f. Superuser only content#rerender-posts]]
+* [[Rebuild post search index|III.2.f. Superuser only content#rebuild-post-search-index]]
+* [[Reload boards, config and/or templates|III.2.f. Superuser only content#reload-boards-config-andor-templates]]
+
+#### Requests
+
 ##### Add a file or directory
 
 ```
@@ -160,7 +173,7 @@ Boards are specified using `board_BOARD` fields. The `BOARD` part of the field n
 Example:
 
 ```
-/action/superuserRerenderPosts {}
+/action/superuserRerenderPosts { board_b=b&board_d=d }
 
 {}
 ```
@@ -183,6 +196,34 @@ Example:
 
 ```
 /action/superuserRebuildSearchIndex {}
+
+{}
+```
+
+On any error, an error object is returned.
+
+##### Reload boards, config and/or templates
+
+```
+/action/superuserReload
+```
+
+Reloads boards, configuration, and/or templates. Connection with the server is lost, manual page reload is required.
+
+**Note:** Your access level must be `SUPERUSER`.
+
+The optional fields are:
+
+* `boards` If specified and the value is `"true"` (a `string`), boards are reloaded.
+* `config` If specified and the value is `"true"` (a `string`), configuration are reloaded.
+* `templates` If specified and the value is `"true"` (a `string`), templates are reloaded.
+
+Any combination of the above fields is allowed.
+
+Example:
+
+```
+/action/superuserReload { boards=true&config=true&templates=true }
 
 {}
 ```
