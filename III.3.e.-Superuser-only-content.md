@@ -122,3 +122,69 @@ Example:
 ```
 
 On any error, an error object is returned.
+
+##### Regenerate the cache
+
+```
+/action/superuserRegenerateCache
+```
+
+Regenerates the cach. Connection with the server is lost, manual page reload is required.
+
+**Note:** Your access level must be `SUPERUSER`.
+
+No field is required.
+
+Example:
+
+```
+/action/superuserRegenerateCache {}
+
+{}
+```
+
+On any error, an error object is returned.
+
+##### Rerender posts
+
+```
+/action/superuserRerenderPosts
+```
+
+Rerenders the posts on the specified boards or on all boards if no board is specified. Connection with the server is lost, manual page reload is required.
+
+**Note:** Your access level must be `SUPERUSER`.
+
+Boards are specified using `board_BOARD` fields. The `BOARD` part of the field name must match it's value.
+
+Example:
+
+```
+/action/superuserRerenderPosts {}
+
+{}
+```
+
+On any error, an error object is returned.
+
+##### Rebuild post search index
+
+```
+/action/superuserRebuildSearchIndex
+```
+
+Regenerates the cach. An empty object is returned.
+
+**Note:** Your access level must be `SUPERUSER`.
+
+No field is required.
+
+Example:
+
+```
+/action/superuserRebuildSearchIndex {}
+
+{}
+```
+
+On any error, an error object is returned.
