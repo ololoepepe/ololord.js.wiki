@@ -1,3 +1,10 @@
+#### Contents
+
+* [[Get file tree for a directory|III.2.f. Superuser only content#get-file-tree-for-a-directory]]
+* [[Get the content of a file|III.2.f. Superuser only content#get-the-content-of-a-file]]
+
+#### Requests
+
 ##### Get file tree for a directory
 
 ```
