@@ -140,6 +140,13 @@ A list of extra scripts (JavaScript), that will be inserted into the page. The s
 * `{ fileName: theFileName }` The `src` attribute of a `script` tag will be set to `theFileName` prefixed by the site path prefix (see [[I.4. Basic configuration|I.4. Basic configuration]]) and the "js/" suffix.
 * `{ value: theValue }` The `value` will be used as a raw `script` tag content.
 
+#### `Board.extraStylesheets()`
+
+A list of extra stylesheets (CSS), that will be inserted into the page. The stylesheets may be specified using one of the following format:
+
+* `{ source: theSource }` The `href` attribute of a `link` tag will be set to `theSource` exactly.
+* `{ fileName: theFileName }` The `href` attribute of a `link` tag will be set to `theFileName` prefixed by the site path prefix (see [[I.4. Basic configuration|I.4. Basic configuration]]) and the "js/" suffix.
+
 #### `Board.testParameters(req, fields, files[, creatingThread])`
 
 Used to test post form values and files when creating a thread or a post.
