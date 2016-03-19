@@ -6,4 +6,5 @@ The requests must be made using HTTP `POST` request. Request body must be `multi
 * [[Threads|III.3.b. Threads]]
 * [[Files|III.3.c. Files]]
 * [[Users|III.3.d. Users]]
-* [[Other|III.3.e. Other]]
+* [[Superuser only content|III.3.e. Superuser only content]]
+* [[Other|III.3.f. Other]]
