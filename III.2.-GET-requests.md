@@ -7,4 +7,5 @@ The requests must be made using HTTP `GET` method. No changes on the server side
 * [[Files|III.2.c. Files]]
 * [[Users|III.2.d. Users]]
 * [[Captcha|III.2.e. Captcha]]
-* [[Other|III.2.f. Other]]
+* [[Superuser only content|III.2.g. Superuser only content]]
+* [[Other|III.2.g. Other]]
