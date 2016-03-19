@@ -1,8 +1,8 @@
 #### Contents
 
-* [[Get file headers for URL|III.2.f. Other#get-file-headers-for-url]]
-* [[Get private chat messages|III.2.f. Other#get-private-chat-messages]]
-* [[Get synchronization data|III.2.f. Other#get-synchronization-data]]
+* [[Get file headers for URL|III.2.g. Other#get-file-headers-for-url]]
+* [[Get private chat messages|III.2.g. Other#get-private-chat-messages]]
+* [[Get synchronization data|III.2.g. Other#get-synchronization-data]]
 
 #### Requests
 
