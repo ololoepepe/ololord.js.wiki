@@ -10,6 +10,8 @@
 * [[remove-superuser|II.2. Server commands#remove-superuser]]
 * [[stop|II.2. Server commands#stop]]
 * [[start|II.2. Server commands#start]]
+* [[reload-boards|II.2. Server commands#reload-boards]]
+* [[reload-config|II.2. Server commands#reload-config]]
 * [[reload-templates|II.2. Server commands#reload-templates]]
 * [[rerender-posts|II.2. Server commands#rerender-posts-board]]
 * [[regenerate|II.2. Server commands#regenerate]]
@@ -118,6 +120,32 @@ Example:
 
 ```
 ololord.js> start
+[17677] Listening on port 8080...
+OK
+```
+
+##### `reload-boards`
+
+Causes all worker processes to close existing connections and to stop listening for new connections, and reloads the boards. After that, causes the workers to start listen for connections again. Useful when you add, remove or edit some boards.
+
+Example:
+
+```
+ololord.js> reload-boards
+[17677] Closed
+[17677] Listening on port 8080...
+OK
+```
+
+##### `reload-config [fileName]`
+
+Causes all worker processes to close existing connections and to stop listening for new connections, and reloads the configuration file. If `fileName` is specified, it is used as a new config file. After that, causes the workers to start listen for connections again. Useful when you edit configuration file.
+
+Example:
+
+```
+ololord.js> reload-config ./config-dev.json
+[17677] Closed
 [17677] Listening on port 8080...
 OK
 ```
