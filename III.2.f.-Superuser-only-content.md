@@ -13,6 +13,8 @@
 
 Returns the file tree for the specified directory in the HTML form ready to use with jQueryFileTree.
 
+**Note:** Your access level must be `SUPERUSER`.
+
 Example:
 
 ```
@@ -44,6 +46,8 @@ Example:
 ```
 
 Returns the content of the specified file.
+
+**Note:** Your access level must be `SUPERUSER`.
 
 Example:
 
