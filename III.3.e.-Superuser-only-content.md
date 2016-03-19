@@ -1,13 +1,13 @@
 #### Contents
 
-* [[Add a file or directory|III.2.f. Superuser only content#add-a-file-or-directory]]
-* [[Edit file content|III.2.f. Superuser only content#edit-file-content]]
-* [[Rename a file or directory|III.2.f. Superuser only content#rename-a-file-or-directory]]
-* [[Delete a file or directory|III.2.f. Superuser only content#delete-a-file-or-directory]]
-* [[Regenerate the cache|III.2.f. Superuser only content#regenerate-the-cache]]
-* [[Rerender posts|III.2.f. Superuser only content#rerender-posts]]
-* [[Rebuild post search index|III.2.f. Superuser only content#rebuild-post-search-index]]
-* [[Reload boards, config and/or templates|III.2.f. Superuser only content#reload-boards-config-andor-templates]]
+* [[Add a file or directory|III.3.e. Superuser only content#add-a-file-or-directory]]
+* [[Edit file content|III.3.e. Superuser only content#edit-file-content]]
+* [[Rename a file or directory|III.3.e. Superuser only content#rename-a-file-or-directory]]
+* [[Delete a file or directory|III.3.e. Superuser only content#delete-a-file-or-directory]]
+* [[Regenerate the cache|III.3.e. Superuser only content#regenerate-the-cache]]
+* [[Rerender posts|III.3.e. Superuser only content#rerender-posts]]
+* [[Rebuild post search index|III.3.e. Superuser only content#rebuild-post-search-index]]
+* [[Reload boards, config and/or templates|III.3.e. Superuser only content#reload-boards-config-andor-templates]]
 
 #### Requests
 
