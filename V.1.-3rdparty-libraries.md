@@ -17,6 +17,7 @@ ololord.js uses the following 3rdparty JavaScript libraries:
  + `jQuery knob` Nice, downward compatible, touchable, jQuery dial. [Link](https://github.com/aterrien/jQuery-Knob). **Note:** Only available on the board/thread/catalog/archive pages.
  + `jQuery DateTimePicker` jQuery plugin select date and time. [Link](http://xdsoft.net/jqplugins/datetimepicker/). **Note:** Only available if a user is logged in as a moderator.
  + `jQuiteLight` jQuery smart search query highlight plugin. [Link](https://github.com/iamwebdesigner/jQuiteLight). **Note:** Only available on the `/search.html` page.
+ + `jQueryFileTree` Configurable, AJAX file browser plugin for jQuery. [Link](https://github.com/jqueryfiletree/jqueryfiletree).
 
 [Twitter](https://dev.twitter.com/web/embedded-tweets) and [Vkontakte](https://vk.com/dev/openapi) embedding API and scripts are also available on the board/thread/catalog/archive pages.
 
