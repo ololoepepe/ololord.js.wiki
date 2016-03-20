@@ -17,6 +17,11 @@ See: [Developer's Guide](https://developers.google.com/recaptcha/intro) for more
 * `recaptcha_challenge_field` The challenge.
 * `recaptcha_response_field` User response.
 
+##### Node captcha
+
+* `nodeCaptchaChallenge` The challenge.
+* `nodeCaptchaResponse` User response.
+
 ##### Yandex captcha
 
 * `yandexCaptchaChallenge` The challenge.
@@ -58,6 +63,27 @@ Example:
     "errorDescription": "Invalid board"
 }
 ```
+
+##### Get Node captcha challenge
+
+```
+api/nodeCaptchaImage.json
+```
+
+Returns an object containing challenge and challenge file name. Files are located at `./public/node-captcha`.
+
+Example:
+
+```
+/api/nodeCaptchaImage.json
+
+{
+    "challenge": "550e8400-e29b-41d4-a716-446655440000",
+    "fileName": "1458478662244.png"
+}
+```
+
+On any error returns an error object.
 
 ##### Get Yandex captcha challenge
 
