@@ -67,7 +67,7 @@ Example:
 ##### Get Node captcha challenge
 
 ```
-api/nodeCaptchaImage.json
+/api/nodeCaptchaImage.json
 ```
 
 Returns an object containing challenge and challenge file name. Files are located at `./public/node-captcha`.
