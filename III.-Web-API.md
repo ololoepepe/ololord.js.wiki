@@ -13,6 +13,7 @@
  + [[Threads|III.3.b. Threads]]
  + [[Files|III.3.c. Files]]
  + [[Users|III.3.d. Users]]
- + [[Other|III.3.e. Other]]
+ + [[Superuser only content|III.3.e. Superuser only content]]
+ + [[Other|III.3.f. Other]]
 
 **Important:** You should specify `hashpass` cookie (SHA-1 hash of your password) for the server to be able to identify you as a registered user/moder/admin. Example: `hashpass=fddebfd492adb4d664b6631ca8c61070c8aaf720`.
