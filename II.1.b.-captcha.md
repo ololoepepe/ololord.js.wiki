@@ -6,6 +6,17 @@
 * [[google-recaptcha.publicKey|II.1.b. captcha#google-recaptchapublickey]]
 * [[google-recaptcha-v1.privateKey|II.1.b. captcha#google-recaptcha-v1privatekey]]
 * [[google-recaptcha-v1.publicKey|II.1.b. captcha#google-recaptcha-v1publickey]]
+* [[node-captcha.background|II.1.b. captcha#nodecaptchabackground]]
+* [[node-captcha.color|II.1.b. captcha#nodecaptchacolor]]
+* [[node-captcha.complexity|II.1.b. captcha#nodecaptchacomplexity]]
+* [[node-captcha.height|II.1.b. captcha#nodecaptchaheight]]
+* [[node-captcha.lineWidth|II.1.b. captcha#nodecaptchalinewidth]]
+* [[node-captcha.noise|II.1.b. captcha#nodecaptchanoise]]
+* [[node-captcha.noiseColor|II.1.b. captcha#nodecaptchanoisecolor]]
+* [[node-captcha.size|II.1.b. captcha#nodecaptchasize]]
+* [[node-captcha.spacing|II.1.b. captcha#nodecaptchaspacing]]
+* [[node-captcha.ttl|II.1.b. captcha#nodecaptchattl]]
+* [[node-captcha.width|II.1.b. captcha#nodecaptchawidth]]
 * [[yandex-captcha-elatm.privateKey|II.1.b. captcha#yandex-captcha-elatmprivatekey]]
 * [[yandex-captcha-estd.privateKey|II.1.b. captcha#yandex-captcha-estdprivatekey]]
 * [[yandex-captcha-rus.privateKey|II.1.b. captcha#yandex-captcha-rusprivatekey]]
@@ -47,6 +58,72 @@ Default: `""` (empty `string`).
 Google reCAPTCHA service public key (old v1 version).
 
 Default: `""` (empty `string`).
+
+##### `node-captcha.background`
+
+Image background color. A CSS RGB color string.
+
+Default: `"rgb(255,255,255)"`.
+
+##### `node-captcha.color`
+
+Image text color. A CSS RGB color string.
+
+Default: `"rgb(0,0,0)"`.
+
+##### `node-captcha.complexity`
+
+Image complexity. An integer between 0 and 6.
+
+Default: `1`.
+
+##### `node-captcha.height`
+
+Image height.
+
+Default: `60`.
+
+##### `node-captcha.lineWidth`
+
+Image text line width. An integer.
+
+Default: `4`.
+
+##### `node-captcha.noise`
+
+If `true`, the noise is enabled. Otherwise, it is disabled.
+
+Default: `true`.
+
+##### `node-captcha.noiseColor`
+
+Image noise color. A CSS RGB color string.
+
+Default: `node-captcha.color`.
+
+##### `node-captcha.size`
+
+Generated character count. An integer.
+
+Default: `6`.
+
+##### `node-captcha.spacing`
+
+Spacing between characters in the image. An integer.
+
+Default: `4`.
+
+##### `node-captcha.ttl`
+
+A TTL for a generated challenge. An integer (milliseconds).
+
+Default: `300000` (5 minutes).
+
+##### `node-captcha.width`
+
+Image width.
+
+Default: `(node-captcha.height * node-captcha.size) / 1.8` (`200`).
 
 ##### `yandex-captcha-elatm.privateKey`
 
