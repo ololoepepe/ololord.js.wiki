@@ -2,6 +2,7 @@
 
 * [[Captcha fields|III.2.e. Captcha#captcha-fields]]
 * [[Get captcha quota|III.2.e. Captcha#get-captcha-quota]]
+* [[Get Node captcha challenge|III.2.e. Captcha#get-node-captcha-challenge]]
 * [[Get Yandex captcha challenge|III.2.e. Captcha#get-yandex-captcha-challenge]]
 * [[Get Codecha challenge|III.2.e. Captcha#get-codecha-challenge]]
 
