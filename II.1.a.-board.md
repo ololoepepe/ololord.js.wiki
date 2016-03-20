@@ -17,6 +17,7 @@
 * [[board.maxPasswordLength|II.1.a. board#boardmaxpasswordlength]]
 * [[board.maxSubjectLength|II.1.a. board#boardmaxsubjectlength]]
 * [[board.opModeration|II.1.a. board#boardopmoderation]]
+* [[board.permissions|II.1.a. board#boardpermissions]]
 * [[board.postingEnabled|II.1.a. board#boardpostingenabled]]
 * [[board.postLimit|II.1.a. board#boardpostlimit]]
 * [[board.showWhois|II.1.a. board#boardshowwhois]]
@@ -155,6 +156,10 @@ Default: `15000`.
 If set to `true`, thead OP will be able to edit/delete other users' posts in his/her thread.
 
 Default: `false`.
+
+##### `board.permissions`
+
+Overwrites permissions for a specific board. See [[II.1.c. permissions|II.1.c. permissions]] for details.
 
 ##### `board.postingEnabled`
 
