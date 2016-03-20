@@ -152,7 +152,7 @@ Default: `15000`.
 
 ##### `board.opModeration`
 
-If set to `true`, thead OP will be able to edit/delete other users' posts.
+If set to `true`, thead OP will be able to edit/delete other users' posts in his/her thread.
 
 Default: `false`.
 
