@@ -79,7 +79,7 @@ Example:
 
 Modifies an existing post. Returns an object containing the edited post number and board name.
 
-**Note:** Your access level must be `MODER` or higher, and higher than the level of a user who created the post.
+**Note:** Your access level must be `MODER` or higher (unless OP moderation is enabled), and higher than the level of a user who created the post.
 
 The required fields are:
 
