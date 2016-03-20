@@ -16,6 +16,7 @@
 * [[board.maxNameLength|II.1.a. board#boardmaxnamelength]]
 * [[board.maxPasswordLength|II.1.a. board#boardmaxpasswordlength]]
 * [[board.maxSubjectLength|II.1.a. board#boardmaxsubjectlength]]
+* [[board.opModeration|II.1.a. board#boardopmoderation]]
 * [[board.postingEnabled|II.1.a. board#boardpostingenabled]]
 * [[board.postLimit|II.1.a. board#boardpostlimit]]
 * [[board.showWhois|II.1.a. board#boardshowwhois]]
@@ -148,6 +149,12 @@ Default: `150`.
 Maximum allowed post `text` field length (in symbols).
 
 Default: `15000`.
+
+##### `board.opModeration`
+
+If set to `true`, thead OP will be able to edit/delete other users' posts.
+
+Default: `false`.
 
 ##### `board.postingEnabled`
 
