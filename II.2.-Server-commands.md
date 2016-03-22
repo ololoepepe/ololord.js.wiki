@@ -1,6 +1,7 @@
 #### Contents
 
-* [[quit or q|II.2. Server commands#quit-or-q]]
+* [[quit or exit or q|II.2. Server commands#quit-or-exit-or-q]]
+* [[respawn|II.2. Server commands#respawn]]
 * [[help|II.2. Server commands#help]]
 * [[set|II.2. Server commands#set-path-value]]
 * [[get|II.2. Server commands#get-path]]
@@ -19,9 +20,13 @@
 
 #### Commands
 
-##### `quit` or `q`
+##### `quit` or `exit` or `q`
 
 Quit the application (`process.exit(0);` is used).
+
+##### `respawn [exitCode]`
+
+Respawns worker processes. Current processes exit with `exitCode` or `0`, if not specified.
 
 ##### `help`
 
