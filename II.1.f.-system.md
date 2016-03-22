@@ -1,5 +1,7 @@
 #### Contents
 
+* [[system.embedScripts|II.1.f. system#systemembedscripts]]
+* [[system.embedStylesheets|II.1.f. system#systemembedstylesheets]]
 * [[system.fileDownloadProxy|II.1.f. system#systemfiledownloadproxy]]
 * [[system.fileDownloadProxyAuth|II.1.f. system#systemfiledownloadproxyauth]]
 * [[system.log.backups|II.1.f. system#systemlogbackups]]
@@ -15,6 +17,20 @@
 * [[system.workerCount|II.1.f. system#systemworkercount]]
 
 #### Options
+
+##### `system.embedScripts`
+
+If `true`, scripts will be embedded into the pages. This should make pages load faster when using mobile devices with high ping.
+
+Default: `true`.
+
+##### `system.embedStylesheets`
+
+If `true`, stylesheets will be embedded into the pages. This should make pages load faster when using mobile devices with high ping.
+
+Default: `true`.
+
+**Note:** Currently no built-in stylesheets are embedded into the page, because that breaks the dependencies (images specified with `url`).
 
 ##### `system.fileDownloadProxy`
 
