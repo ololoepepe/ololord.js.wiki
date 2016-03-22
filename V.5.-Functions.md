@@ -13,7 +13,6 @@
 * [[lord.setSessionObject|V.5. Functions#lordsetsessionobjectkey-value]]
 * [[lord.removeSessionObject|V.5. Functions#lordremovesessionobjectkey]]
 * [[lord.hasOwnProperties|V.5. Functions#lordhasownpropertiesobj]]
-* [[lord.filterIn|V.5. Functions#lordfilterinobj-f]]
 * [[lord.removeChildren|V.5. Functions#lordremovechildrenel]]
 * [[lord.removeSelf|V.5. Functions#lordremoveselfel]]
 * [[lord.wrap|V.5. Functions#lordwrapel-wrapper]]
@@ -120,10 +119,6 @@ Removes the value stored in [sessionStorage](http://www.w3schools.com/html/html5
 ##### `lord.hasOwnProperties(obj)`
 
 Returns `true` if the object `obj` has at least one own property (`Object.prototype.hasOwnProperties()` method is used to perform the chech). Otherwise returns `false`.
-
-##### `lord.filterIn(obj, f)`
-
-Creates a new object from the object `obj` by applying the function `f` to each key-value pair of the object `obj`, the value being the first argument, and the key being the second one. The new object is populated by those key-value pairs only, for which the function `f` returns a value which casts to `boolean` `true`. Returns the new object. **Warning:** Pay attention to that this function creates **an object**, unlike other functions from this group.
 
 ##### `lord.removeChildren(el)`
 
