@@ -12,7 +12,6 @@
 * [[lord.getSessionObject|V.5. Functions#lordgetsessionobjectkey-defvalue]]
 * [[lord.setSessionObject|V.5. Functions#lordsetsessionobjectkey-value]]
 * [[lord.removeSessionObject|V.5. Functions#lordremovesessionobjectkey]]
-* [[lord.in|V.5. Functions#lordinarr-val-strict]]
 * [[lord.arr|V.5. Functions#lordarrobj]]
 * [[lord.hasOwnProperties|V.5. Functions#lordhasownpropertiesobj]]
 * [[lord.forIn|V.5. Functions#lordforinobj-f]]
@@ -120,10 +119,6 @@ Stores `value` in [sessionStorage](http://www.w3schools.com/html/html5_webstorag
 ##### `lord.removeSessionObject(key)`
 
 Removes the value stored in [sessionStorage](http://www.w3schools.com/html/html5_webstorage.asp) under key `key`. Returns `true` on success, otherwise returns `false`. All errors thrown are catched, you do not need to catch them manually.
-
-##### `lord.in(arr, val[, strict])`
-
-Returns `true` if the array `arr` contains the value `val`. Otherwise returns false. If `strict` casts to `boolean` `true`, the comparison is strict (`===`), otherwise it is not strict (`==`).
 
 ##### `lord.arr(obj)`
 
