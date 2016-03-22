@@ -13,7 +13,6 @@
 * [[lord.setSessionObject|V.5. Functions#lordsetsessionobjectkey-value]]
 * [[lord.removeSessionObject|V.5. Functions#lordremovesessionobjectkey]]
 * [[lord.hasOwnProperties|V.5. Functions#lordhasownpropertiesobj]]
-* [[lord.forIn|V.5. Functions#lordforinobj-f]]
 * [[lord.mapIn|V.5. Functions#lordmapinobj-f]]
 * [[lord.filterIn|V.5. Functions#lordfilterinobj-f]]
 * [[lord.removeChildren|V.5. Functions#lordremovechildrenel]]
@@ -122,10 +121,6 @@ Removes the value stored in [sessionStorage](http://www.w3schools.com/html/html5
 ##### `lord.hasOwnProperties(obj)`
 
 Returns `true` if the object `obj` has at least one own property (`Object.prototype.hasOwnProperties()` method is used to perform the chech). Otherwise returns `false`.
-
-##### `lord.forIn(obj, f)`
-
-Applies the function `f` to each key-value pair of the object `obj`, the value being the first argument, and the key being the second one.
 
 ##### `lord.mapIn(obj, f)`
 
