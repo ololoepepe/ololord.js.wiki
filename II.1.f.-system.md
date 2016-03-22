@@ -30,7 +30,7 @@ If `true`, stylesheets will be embedded into the pages. This should make pages l
 
 Default: `true`.
 
-**Note:** Currently no built-in stylesheets are embedded into the page, because that breaks the dependencies (images specified with `url`).
+**Note:** Some built-in stylesheets are not embedded into the page intentionally, because embedding breaks the dependencies (images specified with `url`).
 
 ##### `system.fileDownloadProxy`
 
