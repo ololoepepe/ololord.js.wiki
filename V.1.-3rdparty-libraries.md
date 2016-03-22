@@ -11,6 +11,7 @@ ololord.js uses the following 3rdparty JavaScript libraries:
 * `CodeMirror` Versatile text editor. The JavaScript and CSS markup is used only. [Link](https://codemirror.net/). **Note:** Only available if user JS/CSS highlighting is enabled (by default it is disabled).
 * `React` Library for building user interfaces. Used for `Literally Canvas`. The version with addons is used. [Link](https://facebook.github.io/react/). **Note:** Only available if drawing is enabled (the default).
 * `Literally Canvas` Extensible, open source, HTML5 drawing widget. [Link](http://literallycanvas.com/). **Note:** Only available if drawing is enabled (the default).
+* `Underscore.js` a utility-belt library for JavaScript that provides support for the usual functional suspects without extending any core JavaScript objects. [Link](http://underscorejs.org/).
 * `jQuery` v1.11.3. Plus the following plugins:
  + `isInViewport` An ultra-light jQuery plugin that tells you if an element is in the viewport but with a twist. [Link](https://github.com/zeusdeux/isInViewport).
  + `jQuery UI` A curated set of user interface interactions, effects, widgets, and themes built on top of the jQuery. [Link](https://jqueryui.com/).
