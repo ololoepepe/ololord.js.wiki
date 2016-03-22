@@ -2,7 +2,8 @@ You have to install the following packages:
 
 * `big-integer` ^1.6.7
 * `canvas` ^1.3.1
-* `cheerio` 0.19.0
+* `cheerio` ^0.19.0
+* `commander` ^2.9.0
 * `cookie-parser` ^1.4.0
 * `cute-localize` ^0.1.8
 * `ddos-express` ^0.1.1
