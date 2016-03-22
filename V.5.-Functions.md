@@ -13,7 +13,6 @@
 * [[lord.setSessionObject|V.5. Functions#lordsetsessionobjectkey-value]]
 * [[lord.removeSessionObject|V.5. Functions#lordremovesessionobjectkey]]
 * [[lord.hasOwnProperties|V.5. Functions#lordhasownpropertiesobj]]
-* [[lord.removeSelf|V.5. Functions#lordremoveselfel]]
 * [[lord.wrapNode|V.5. Functions#lordwrapnodeel-wrapper]]
 * [[lord.last|V.5. Functions#lordlastarr]]
 * [[lord.gently|V.5. Functions#lordgentlyobj-f-options]]
@@ -114,10 +113,6 @@ Removes the value stored in [sessionStorage](http://www.w3schools.com/html/html5
 ##### `lord.hasOwnProperties(obj)`
 
 Returns `true` if the object `obj` has at least one own property (`Object.prototype.hasOwnProperties()` method is used to perform the chech). Otherwise returns `false`.
-
-##### `lord.removeSelf(el)`
-
-Removes the node `el` from it's parent node.
 
 ##### `lord.wrapNode(el, wrapper)`
 
