@@ -12,7 +12,6 @@
 * [[lord.getSessionObject|V.5. Functions#lordgetsessionobjectkey-defvalue]]
 * [[lord.setSessionObject|V.5. Functions#lordsetsessionobjectkey-value]]
 * [[lord.removeSessionObject|V.5. Functions#lordremovesessionobjectkey]]
-* [[lord.arr|V.5. Functions#lordarrobj]]
 * [[lord.hasOwnProperties|V.5. Functions#lordhasownpropertiesobj]]
 * [[lord.forIn|V.5. Functions#lordforinobj-f]]
 * [[lord.mapIn|V.5. Functions#lordmapinobj-f]]
@@ -119,10 +118,6 @@ Stores `value` in [sessionStorage](http://www.w3schools.com/html/html5_webstorag
 ##### `lord.removeSessionObject(key)`
 
 Removes the value stored in [sessionStorage](http://www.w3schools.com/html/html5_webstorage.asp) under key `key`. Returns `true` on success, otherwise returns `false`. All errors thrown are catched, you do not need to catch them manually.
-
-##### `lord.arr(obj)`
-
-Creates an array from the array-like object `obj`. Returns the array. `obj` properties must be numeric, and it must have the `length` property.
 
 ##### `lord.hasOwnProperties(obj)`
 
