@@ -1,4 +1,4 @@
-# Launching and quiting
+#### Launching and quiting
 
 Launching ololord.js is pretty simple:
 
@@ -35,7 +35,7 @@ q
 
 or press `Ctrl+C` (the latter is **not recommended**).
 
-# Specifying configuration file
+#### Specifying configuration file
 
 By default, the `./config.json` configuration file is used. You may specify any other configuration file using the `-c` or `--config-file` command line options. The path may be relative:
 
