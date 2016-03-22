@@ -60,7 +60,6 @@
 * [[lord.setSettings|V.5. Functions#lordsetsettingsmodel]]
 * [[lord.checkError|V.5. Functions#lordcheckerrorresult]]
 * [[lord.handleError|V.5. Functions#lordhandleerrorerror]]
-* [[lord.toMap|V.5. Functions#lordtomaparr-keygenerator]]
 * [[lord.readAs|V.5. Functions#lordreadasblob-method]]
 * [[lord.series|V.5. Functions#lordseriesarr-f]]
 
@@ -481,10 +480,6 @@ try {
     lord.handleError(err);
 }
 ```
-
-##### `lord.toMap(arr, keyGenerator)`
-
-Transforms the `Array` `arr` into an object by applying the function `keyGenerator` to each element. Returns the created object.
 
 ##### `lord.readAs(blob[, method])`
 
