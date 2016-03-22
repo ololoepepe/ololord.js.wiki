@@ -15,7 +15,7 @@
 * [[lord.hasOwnProperties|V.5. Functions#lordhasownpropertiesobj]]
 * [[lord.removeChildren|V.5. Functions#lordremovechildrenel]]
 * [[lord.removeSelf|V.5. Functions#lordremoveselfel]]
-* [[lord.wrap|V.5. Functions#lordwrapel-wrapper]]
+* [[lord.wrapNode|V.5. Functions#lordwrapnodeel-wrapper]]
 * [[lord.last|V.5. Functions#lordlastarr]]
 * [[lord.gently|V.5. Functions#lordgentlyobj-f-options]]
 * [[lord.regexp|V.5. Functions#lordregexps]]
@@ -128,7 +128,7 @@ Removes all child nodes from the node `el`.
 
 Removes the node `el` from it's parent node.
 
-##### `lord.wrap(el, wrapper)`
+##### `lord.wrapNode(el, wrapper)`
 
 Wraps the node `el` with the node `wrapper`.
 
