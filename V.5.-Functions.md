@@ -13,8 +13,6 @@
 * [[lord.setSessionObject|V.5. Functions#lordsetsessionobjectkey-value]]
 * [[lord.removeSessionObject|V.5. Functions#lordremovesessionobjectkey]]
 * [[lord.hasOwnProperties|V.5. Functions#lordhasownpropertiesobj]]
-* [[lord.wrapNode|V.5. Functions#lordwrapnodeel-wrapper]]
-* [[lord.last|V.5. Functions#lordlastarr]]
 * [[lord.gently|V.5. Functions#lordgentlyobj-f-options]]
 * [[lord.regexp|V.5. Functions#lordregexps]]
 * [[lord.id|V.5. Functions#lordidid]]
@@ -113,44 +111,6 @@ Removes the value stored in [sessionStorage](http://www.w3schools.com/html/html5
 ##### `lord.hasOwnProperties(obj)`
 
 Returns `true` if the object `obj` has at least one own property (`Object.prototype.hasOwnProperties()` method is used to perform the chech). Otherwise returns `false`.
-
-##### `lord.wrapNode(el, wrapper)`
-
-Wraps the node `el` with the node `wrapper`.
-
-Example:
-
-```
-<!--HTML before-->
-
-<div class="parent">
-    <span id="theSpan">som text</span>
-</div>
-```
-
-```
-/*JS*/
-
-var font = lord.node("font");
-font.color = "red";
-
-lord.wrap(lord.id("theSpan"), font);
-```
-
-```
-<!--HTML after-->
-
-<div class="parent">
-    <font color="red">
-        <span id="theSpan">som text</span>
-    </font>
-</div>
-```
-##### `lord.last(arr)`
-
-A shortcut for `arr.slice(-1)[0]`.
-
-**Note:** Do not use this function. It is very likely to be removed in the future releases (if not yet).
 
 ##### `lord.gently(obj, f, options)`
 
