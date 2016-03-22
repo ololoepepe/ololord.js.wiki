@@ -18,7 +18,6 @@
 * [[lord.forIn|V.5. Functions#lordforinobj-f]]
 * [[lord.mapIn|V.5. Functions#lordmapinobj-f]]
 * [[lord.filterIn|V.5. Functions#lordfilterinobj-f]]
-* [[lord.toArray|V.5. Functions#lordtoarrayobj]]
 * [[lord.removeChildren|V.5. Functions#lordremovechildrenel]]
 * [[lord.removeSelf|V.5. Functions#lordremoveselfel]]
 * [[lord.wrap|V.5. Functions#lordwrapel-wrapper]]
@@ -145,10 +144,6 @@ Creates an array from the object `obj` by applying the function `f` to each key-
 ##### `lord.filterIn(obj, f)`
 
 Creates a new object from the object `obj` by applying the function `f` to each key-value pair of the object `obj`, the value being the first argument, and the key being the second one. The new object is populated by those key-value pairs only, for which the function `f` returns a value which casts to `boolean` `true`. Returns the new object. **Warning:** Pay attention to that this function creates **an object**, unlike other functions from this group.
-
-##### `lord.toArray(obj)`
-
-Creates an array from the valuye of the object `obj`. Returns the array.
 
 ##### `lord.removeChildren(el)`
 
