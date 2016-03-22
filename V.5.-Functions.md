@@ -24,9 +24,6 @@
 * [[lord.queryOne|V.5. Functions#lordqueryonequery-parent]]
 * [[lord.name|V.5. Functions#lordnamename-parent]]
 * [[lord.nameOne|V.5. Functions#lordnameonename-parent]]
-* [[lord.addClass|V.5. Functions#lordaddclasselement-classnames]]
-* [[lord.hasClass|V.5. Functions#lordhasclasselement-classname]]
-* [[lord.removeClass|V.5. Functions#lordremoveclasselement-classnames]]
 * [[lord.node|V.5. Functions#lordnodetype-text]]
 * [[lord.toCenter|V.5. Functions#lordtocenterelement-sizehintx-sizehinty-border]]
 * [[lord.reloadPage|V.5. Functions#lordreloadpage]]
@@ -210,34 +207,6 @@ A shortcut for `lord.query("[name='" + name + "']")`.
 ##### `lord.nameOne(name[, parent])`
 
 A shortcut for `lord.queryOne("[name='" + name + "']")`.
-
-##### `lord.addClass(element, classNames)`
-
-Adds CSS class(es) `classNames` to the element `element`. `classNames` must be a `string`. Multiple classes are passes like so: `"class1 class2"`.
-
-Example:
-
-```
-var el = lord.id("theElement");
-lord.addClass(el, "coolElement"); //Adds .coolElement class
-lord.addClass(el, "even cooler element"); //Adds .even, .cool, and .element classes
-```
-
-##### `lord.hasClass(element, className)`
-
-Returns `true` if the element `element` has CSS class `className`. Otherwise returns `false`.
-
-##### `lord.removeClass(element, classNames)`
-
-Removes CSS class(es) `classNames` from the element `element`. `classNames` must be a `string`. Multiple classes are passes like so: `"class1 class2"`.
-
-Example:
-
-```
-var el = lord.id("theElement");
-lord.removeClass(el, "coolElement"); //Removss .coolElement class
-lord.removeClass(el, "even cooler element"); //Removes .even, .cool, and .element classes
-```
 
 ##### `lord.node(type[, text])`
 
