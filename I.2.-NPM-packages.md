@@ -8,7 +8,6 @@ You have to install the following packages:
 * `cute-localize` ^0.1.8
 * `ddos-express` ^0.1.1
 * `deep-equal` ^1.0.1
-* `device` ^0.3.6
 * `dot` ^1.0.3
 * `escape-html` ^1.0.3
 * `express` ^4.13.3
