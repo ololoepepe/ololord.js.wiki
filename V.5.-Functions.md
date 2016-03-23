@@ -16,9 +16,9 @@
 * [[lord.gently|V.5. Functions#lordgentlyobj-f-options]]
 * [[lord.regexp|V.5. Functions#lordregexps]]
 * [[lord.id|V.5. Functions#lordidid]]
-* [[lord.query|V.5. Functions#lordqueryquery-parent]]
+* [[lord.queryAll|V.5. Functions#lordqueryqueryall-parent]]
 * [[lord.queryOne|V.5. Functions#lordqueryonequery-parent]]
-* [[lord.name|V.5. Functions#lordnamename-parent]]
+* [[lord.nameAll|V.5. Functions#lordnamenameall-parent]]
 * [[lord.nameOne|V.5. Functions#lordnameonename-parent]]
 * [[lord.node|V.5. Functions#lordnodetype-text]]
 * [[lord.toCenter|V.5. Functions#lordtocenterelement-sizehintx-sizehinty-border]]
@@ -142,7 +142,7 @@ var rxNative = /^(test)\s(text)/gi;
 
 A shortcut for `document.getElementById(id)`.
 
-##### `lord.query(query[, parent])`
+##### `lord.queryAll(query[, parent])`
 
 A shortcut for `(parent || doucment).querySelectorAll(query)`. The only difference is that the result is always an instance of `Array`.
 
@@ -150,9 +150,9 @@ A shortcut for `(parent || doucment).querySelectorAll(query)`. The only differen
 
 A shortcut for `(parent || doucment).querySelectorAll(query)`.
 
-##### `lord.name(name[, parent])`
+##### `lord.nameAll(name[, parent])`
 
-A shortcut for `lord.query("[name='" + name + "']")`.
+A shortcut for `lord.queryAll("[name='" + name + "']")`.
 
 ##### `lord.nameOne(name[, parent])`
 
