@@ -71,7 +71,6 @@ Example:
         },
         ...
     ],
-    "deviceType": "desktop",
     "availableCodeLangs": [
         {
             "id": "accesslog",
