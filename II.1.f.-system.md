@@ -7,7 +7,7 @@
 * [[system.log.backups|II.1.f. system#systemlogbackups]]
 * [[system.log.maxSize|II.1.f. system#systemlogmaxsize]]
 * [[system.log.middleware.before|II.1.f. system#systemlogmiddlewarebefore]]
-* [[system.log.middleware.excludes|II.1.f. system#systemlogmiddlewareexcludes]]
+* [[system.log.middleware.exclude|II.1.f. system#systemlogmiddlewareexclude]]
 * [[system.log.middleware.verbosity|II.1.f. system#systemlogmiddlewareverbosity]]
 * [[system.log.targets|II.1.f. system#systemlogtargets]]
 * [[system.redis|II.1.f. system#systemredis]]
@@ -76,7 +76,7 @@ Possible values:
 * `"middleware"` Log after the request has passed static content serving middleware, and before other middlewares are reached (recommended if static content request logs pollute the log file too much).
 * `"request"` Log after the request has passed all middlewares, and before an Express handler is reached.
 
-##### `system.log.middleware.excludes`
+##### `system.log.middleware.exclude`
 
 An array of paths which must not be logged.
 
