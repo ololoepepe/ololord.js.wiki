@@ -16,6 +16,7 @@ You have to install the following packages:
 * `fluent-ffmpeg` ^2.0.1
 * `fs-ext` ^0.5.0
 * `highlight.js` ^8.9.1
+* `html-to-text` ^2.0.0
 * `imagemagick` ^0.1.3
 * `ioredis` ^1.15.1
 * `ip-address` ^5.0.2
