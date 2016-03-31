@@ -1,6 +1,6 @@
 #### Contents
 
-* [[system.elasticsearch|II.1.f. system#elasticsearch]]
+* [[system.elasticsearch|II.1.f. system#systemelasticsearch]]
 * [[system.embedScripts|II.1.f. system#systemembedscripts]]
 * [[system.embedStylesheets|II.1.f. system#systemembedstylesheets]]
 * [[system.fileDownloadProxy|II.1.f. system#systemfiledownloadproxy]]
