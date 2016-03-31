@@ -13,7 +13,6 @@
 * [[postExtraData|IV. Database schema#postextradata]]
 * [[fileInfos|IV. Database schema#fileinfos]]
 * [[fileHashes:hash|IV. Database schema#filehasheshash]]
-* [[postSearchIndex:token|IV. Database schema#postsearchindextoken]]
 * [[voteUsers:postNumber|IV. Database schema#voteuserspostnumber]]
 * [[voteVariantUsers:postNumber:ID|IV. Database schema#votevariantuserspostnumberid]]
 * [[postsPlannedForDeletion|IV. Database schema#postsplannedfordeletion]]
@@ -240,19 +239,6 @@ Values: Stringified JSON. Fields:
 * `boardName` The name of the board of the post this file is attached to.
 * `mimeType` MIME-type of the file.
 * `rating` The content rating. May be `"SFW"`, `"R-15"`, `"R-18"`, or `"R-18G"`.
-
-##### `postSearchIndex:<token>`
-
-A list of post search index token information.
-
-Type: multiple unordered sets. `<token>` is the additional part of the key.
-
-Values: Stringified JSONs. Fields:
-
-* `boardName` Name of the board of the post the token information is related to.
-* `postNumber` Number of the post the token information is related to.
-* `source` Part of the post the token is related to. Either `"rawText"` or `"subject"`.
-* `position` Position of the token in the post raw text or subject. `0`, `1`, and so on.
 
 ##### `voteUsers:<postNumber>`
 
