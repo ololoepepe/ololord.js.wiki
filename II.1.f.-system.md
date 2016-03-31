@@ -29,7 +29,7 @@ Default:
 {
     "host": "localhost:9200"
 }
-```.
+```
 
 ##### `system.embedScripts`
 
