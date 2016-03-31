@@ -8,6 +8,7 @@ You have to install the following packages:
 * `ddos-express` ^0.1.1
 * `deep-equal` ^1.0.1
 * `dot` ^1.0.3
+* `elasticsearch` ^10.1.3
 * `escape-html` ^1.0.3
 * `express` ^4.13.3
 * `express-cluster` 0.0.4
