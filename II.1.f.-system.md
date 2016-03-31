@@ -1,5 +1,6 @@
 #### Contents
 
+* [[system.elasticsearch|II.1.f. system#elasticsearch]]
 * [[system.embedScripts|II.1.f. system#systemembedscripts]]
 * [[system.embedStylesheets|II.1.f. system#systemembedstylesheets]]
 * [[system.fileDownloadProxy|II.1.f. system#systemfiledownloadproxy]]
@@ -17,6 +18,18 @@
 * [[system.workerCount|II.1.f. system#systemworkercount]]
 
 #### Options
+
+##### `system.elasticsearch`
+
+Elasticsearch configuration.
+
+Default:
+
+```
+{
+    "host": "localhost:9200"
+}
+```.
 
 ##### `system.embedScripts`
 
