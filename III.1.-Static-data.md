@@ -7,6 +7,7 @@ Static data is retrieved using HTTP `GET` method. No changes on the server side 
 * [[Get all boards description|III.1. Static data#get all boards description]]
 * [[Get UI translations|III.1. Static data#get UI translations]]
 * [[Get list of template partials|III.1. Static data#get list of template partials]]
+* [[Get statistics|III.1. Static data#get statistics]]
 
 #### Get base site description
 
@@ -273,4 +274,34 @@ Example:
     "postSubject",
     "setVotingOpenedForm"
 ]
+```
+
+#### Get statistics
+
+```
+/misc/statistics.json
+```
+
+Returns an object representing the statistics.
+
+Example:
+
+```
+{
+    "boards": [
+        {
+            "name": "3dpd",
+            "title": "3D pron",
+            "diskUsage": 614428432,
+            "postCount": 166,
+            "postingSpeed": "12.2 post(s)/month.",
+            "fileCount": 333
+        },
+        ...,
+    "total": {
+        "postCount": 31284,
+        "fileCount": 10706,
+        "diskUsage": 8330332399,
+        "postingSpeed": "3.2 post(s)/hour"
+    }
 ```
