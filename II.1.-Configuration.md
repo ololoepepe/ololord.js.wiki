@@ -119,6 +119,10 @@ Example:
             "postCount": 500,
             "ttl": 60
         },
+        "statistics": {
+            "enabled": true,
+            "ttl": 60
+        },
         "youtubeApiKey": ""
     },
     "site": {
