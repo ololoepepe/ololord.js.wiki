@@ -13,6 +13,8 @@
 * [[server.rss.enabled|II.1.d. server#serverrssenabled]]
 * [[server.rss.postCount|II.1.d. server#serverrsspostcount]]
 * [[server.rss.ttl|II.1.d. server#serverrssttl]]
+* [[server.statistics.enabled|II.1.d. server#serverstatisticsenabled]]
+* [[server.statistics.ttl|II.1.d. server#serverstatisticsttl]]
 * [[server.youtubeApiKey|II.1.d. server#serveryoutubeapikey]]
 
 #### Options
@@ -115,6 +117,18 @@ Default: `500`.
 ##### `server.rss.ttl`
 
 RSS feed time-to-live (in minutes). Every `server.rss.ttl` minutes the RSS feed is regenerated.
+
+Default: `60` (1 hour).
+
+##### `server.statistics.enabled`
+
+Determines if the total and board statistics are generated.
+
+By default statistics generation is enabled.
+
+##### `server.rss.ttl`
+
+Statistics time-to-live (in minutes). Every `server.statistics.ttl` minutes the statistics are regenerated.
 
 Default: `60` (1 hour).
 
