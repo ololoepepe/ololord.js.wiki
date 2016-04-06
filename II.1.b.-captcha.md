@@ -17,9 +17,6 @@
 * [[node-captcha.spacing|II.1.b. captcha#node-captchaspacing]]
 * [[node-captcha.ttl|II.1.b. captcha#node-captchattl]]
 * [[node-captcha.width|II.1.b. captcha#node-captchawidth]]
-* [[yandex-captcha-elatm.privateKey|II.1.b. captcha#yandex-captcha-elatmprivatekey]]
-* [[yandex-captcha-estd.privateKey|II.1.b. captcha#yandex-captcha-estdprivatekey]]
-* [[yandex-captcha-rus.privateKey|II.1.b. captcha#yandex-captcha-rusprivatekey]]
 
 #### Options
 
@@ -124,35 +121,3 @@ Default: `300000` (5 minutes).
 Image width.
 
 Default: `(node-captcha.height * node-captcha.size) / 1.8` (`200`).
-
-##### `yandex-captcha-elatm.privateKey`
-
-Yandex captcha service private key, `elatm` mode (Latin letters).
-
-Default: `""` (empty `string`).
-
-##### `yandex-captcha-estd.privateKey`
-
-Yandex captcha service private key, `estd` mode (numbers).
-
-Default: `""` (empty `string`).
-
-##### `yandex-captcha-rus.privateKey`
-
-Yandex captcha service private key, `rus` mode (Cyrillic letters).
-
-Default: `""` (empty `string`).
-
-#### Captcha private and public keys
-
-You have to specify captcha private and public keys for each captcha service. Private keys are used on the server only, and public keys appear on the site pages.
-
-Links:
-
-* [Google reCAPTCHA](https://developers.google.com/recaptcha/intro)
-* [Google reCAPTCHA v1](https://developers.google.com/recaptcha/old/intro)
-* [Codecha](http://codecha.org/howto)
-
-**Note:** By default, Codecha is the only available captcha for the /pr/ (Programming) board. You should provide the Codecha service keys, or enable other captcha engines for that board (see [[II.1. Configuration|II.1. Configuration]]).
-
-**Note 2:** Yandex captcha service is no longer available for registration. There is no official support for Yandex captcha anymore.
