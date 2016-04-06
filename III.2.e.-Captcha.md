@@ -21,11 +21,6 @@ See: [Developer's Guide](https://developers.google.com/recaptcha/intro) for more
 * `nodeCaptchaChallenge` The challenge.
 * `nodeCaptchaResponse` User response.
 
-##### Yandex captcha
-
-* `yandexCaptchaChallenge` The challenge.
-* `yandexCaptchaResponse` User response.
-
 ##### Codecha
 
 * `codecha_challenge_field` The challenge.
