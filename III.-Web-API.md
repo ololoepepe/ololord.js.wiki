@@ -6,6 +6,7 @@
  + [[Threads|III.2.b. Threads]]
  + [[Files|III.2.c. Files]]
  + [[Users|III.2.d. Users]]
+ + [[Captcha|III.2.e. Captcha]]
  + [[Superuser only content|III.2.f. Superuser only content]]
  + [[Other|III.2.g. Other]]
 * [[POST requests|III.3. POST requests]]
