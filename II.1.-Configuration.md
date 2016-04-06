@@ -64,15 +64,6 @@ Example:
             "privateKey": "Your Google reCAPTCHA v1 private key",
             "publicKey": "Your Google reCAPTCHA v1 public key"
         },
-        "yandex-captcha-elatm": {
-            "privateKey": "Your Yandex captcha private key"
-        },
-        "yandex-captcha-estd": {
-            "privateKey": "Your Yandex captcha private key"
-        },
-        "yandex-captcha-rus": {
-            "privateKey": "Your Yandex captcha private key"
-        },
         "codecha": {
             "privateKey": "Your Codecha private key",
             "publicKey": "Your Codecha public key"
