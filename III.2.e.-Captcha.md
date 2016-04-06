@@ -3,7 +3,6 @@
 * [[Captcha fields|III.2.e. Captcha#captcha-fields]]
 * [[Get captcha quota|III.2.e. Captcha#get-captcha-quota]]
 * [[Get Node captcha challenge|III.2.e. Captcha#get-node-captcha-challenge]]
-* [[Get Yandex captcha challenge|III.2.e. Captcha#get-yandex-captcha-challenge]]
 * [[Get Codecha challenge|III.2.e. Captcha#get-codecha-challenge]]
 
 #### Captcha fields
@@ -84,45 +83,6 @@ Example:
 ```
 
 On any error returns an error object.
-
-##### Get Yandex captcha challenge
-
-```
-api/yandexCaptchaImage.json?type=<type>
-```
-
-Supported types:
-
-* `elatm` Latin symbols.
-* `estd` Numbers.
-* `rus` Cyrillic symbols.
-
-Returns an object containing challenge and challenge URL.
-
-Example:
-
-```
-/api/yandexCaptchaImage.json?type=estd
-
-{
-    "challenge": "232E098Sq6UqARfoJde1SX3hzWWIhQSw",
-    "url": "i.captcha.yandex.net/image?key=232E098Sq6UqARfoJde1SX3hzWWIhQSw"
-}
-```
-
-On any error returns an error object.
-
-Example:
-
-```
-/api/yandexCaptchaImage.json?type=estddd
-
-{
-    "title": "Error",
-    "errorMessage": "Error",
-    "errorDescription": "Invalid captcha type"
-}
-```
 
 ##### Get Codecha challenge
 
