@@ -30,7 +30,11 @@ Example:
         "threadLimit": 200,
         "threadsPerPage": 20,
         "3dpd": {
-            "maxFileCount": 3
+            "maxFileCount": 3,
+            "group": "adult"
+        },
+        "h": {
+            "group": "adult"
         },
         "b": {
             "captchaQuota": 0
@@ -53,6 +57,11 @@ Example:
         "soc": {
             "hidden": true,
             "launchDate": "2015-02-16T20:00:00"
+        }
+    },
+    "boardGroups": {
+        "adult": {
+            "title": "For adults"
         }
     },
     "captcha": {
