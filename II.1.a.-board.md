@@ -261,3 +261,44 @@ Defaults to the title specified in board constructor.
 Determines if the default board set should be loaded.
 
 Default: `true`.
+
+#### `boardGroups`
+
+Used to group the boards.
+
+Fields:
+
+* `title` The title of the group.
+* `priority` Group priority used to order groups in the navigation bar. Optional.
+
+Example:
+
+```
+"boardGroups": {
+    "thematic": {
+        "title": "Thematic",
+        "prioority": 1
+    },
+    "adult": {
+        "title": "For adults",
+        "prioority": 2
+    }
+},
+"boards": {
+    "h": {
+        "groupName": "adult"
+    },
+    "3dpd": {
+        "groupName": "adult"
+    },
+    "a": {
+        "groupName": "thematic"
+    },
+    "vg": {
+        "groupName": "thematic"
+    },
+    "mlp": {
+        "groupName": "thematic"
+    }
+}
+```
