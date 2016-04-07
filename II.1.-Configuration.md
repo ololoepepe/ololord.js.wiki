@@ -3,6 +3,7 @@ Refer to [[I.4. Basic configuration|I.4. Basic configuration]] for instructions 
 #### Contents
 
 * [[board|II.1.a. board]]
+* [[boardGroups|II.1.a. board#boardGroups]]
 * [[captcha|II.1.b. captcha]]
 * [[permissions|II.1.c. permissions]]
 * [[server|II.1.d. server]]
