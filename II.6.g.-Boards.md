@@ -48,6 +48,8 @@ Constructor.
 * `title` Human-readable title. Either a string, or a result of `Tools.translate.noop` (translation object).
 * `options` Additional options:
  + `defaultUserName` The default user name used if not specified on post creation.
+ + `groupName` The board group this board belongs to.
+ + `priority` The priority of this board (uses to order boards in the navigation bar).
 
 Example:
 
