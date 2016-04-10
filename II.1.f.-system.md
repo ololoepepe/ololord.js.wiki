@@ -12,6 +12,7 @@
 * [[system.log.middleware.verbosity|II.1.f. system#systemlogmiddlewareverbosity]]
 * [[system.log.targets|II.1.f. system#systemlogtargets]]
 * [[system.redis|II.1.f. system#systemredis]]
+* [[system.regenerateArchive|II.1.f. system#systemregeneratearchive]]
 * [[system.regenerateCacheOnStartup|II.1.f. system#systemregeneratecacheonstartup]]
 * [[system.searchLimit|II.1.f. system#systemsearchlimit]]
 * [[system.tmpPath|II.1.f. system#systemtmppath]]
@@ -151,6 +152,14 @@ Default:
     "db": 0
 }
 ```
+
+##### `system.regenerateArchive`
+
+Specifis whether to regenerate archived threads when regenerating the cache on startup, or not.
+
+Defaults to `false`.
+
+Useful when developing and changing data frequently.
 
 ##### `system.regenerateCacheOnStartup`
 
