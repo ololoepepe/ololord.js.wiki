@@ -142,11 +142,13 @@ On any error, an error object is returned.
 /action/superuserRegenerateCache
 ```
 
-Regenerates the cach. Connection with the server is lost, manual page reload is required.
+Regenerates the cache. Connection with the server is lost, manual page reload is required.
 
 **Note:** Your access level must be `SUPERUSER`.
 
-No field is required.
+Optional fields:
+
+* `regenerateArchive` If the value is `"true"`, archived threads are regenerated, too.
 
 Example:
 
