@@ -15,7 +15,7 @@
 * [[reload-config|II.2. Server commands#reload-config]]
 * [[reload-templates|II.2. Server commands#reload-templates]]
 * [[rerender-posts|II.2. Server commands#rerender-posts-board]]
-* [[regenerate|II.2. Server commands#regenerate]]
+* [[regenerate|II.2. Server commands#regenerate--a--archive]]
 * [[rebuild-search-index|II.2. Server commands#rebuild-search-index]]
 
 #### Commands
@@ -197,9 +197,9 @@ Generating RSS, please, wait...
 OK
 ```
 
-##### `regenerate`
+##### `regenerate [-a|--archive]`
 
-Causes all worker processes to close existing connections and to stop listening for new connections, and rerenders all posts. After that, regenerates the cache. Then causes the workers to start listen for connections again. Useful when cache bugs are detected. It's easier to just restart the application, though.
+Causes all worker processes to close existing connections and to stop listening for new connections, and regenerates the cache. If `-a` of `--archive` option is passed, archived threads are also regenerated. Then causes the workers to start listen for connections again. Useful when cache bugs are detected. It's easier to just restart the application, though.
 
 Example:
 
