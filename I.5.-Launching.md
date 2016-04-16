@@ -35,6 +35,20 @@ q
 
 or press `Ctrl+C` (the latter is **not recommended**).
 
+#### Generating cache
+
+When you launch ololord.js for the first time, you will have to pass the `--regenerate` option to generate the HTML/JSON cache.
+
+```
+./app.js --regenerate
+```
+
+or
+
+```
+./app.js -r
+```
+
 #### Specifying configuration file
 
 By default, the `./config.json` configuration file is used. You may specify any other configuration file using the `-c` or `--config-file` command line options. The path may be relative:
