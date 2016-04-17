@@ -126,7 +126,7 @@ Determines if the total and board statistics are generated.
 
 By default statistics generation is enabled.
 
-##### `server.rss.ttl`
+##### `server.statistics.ttl`
 
 Statistics time-to-live (in minutes). Every `server.statistics.ttl` minutes the statistics are regenerated.
 
