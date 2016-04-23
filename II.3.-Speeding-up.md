@@ -1,6 +1,6 @@
 #### Serving static content with the help of an HTTP server
 
-Cnsider the following [nginx](http://nginx.org/) configuration example (assuming ololord.js runs at the port `8080`):
+Consider the following [nginx](http://nginx.org/) configuration example (assuming ololord.js runs at the port `8080`):
 
 ```
 # The following lines are the default. Skip them to the "server" directive.
