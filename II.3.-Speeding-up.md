@@ -14,13 +14,13 @@ ololord.js scales very well if you increase the number of CPU cores. By default,
 
 # RAM disk
 
-Another way to improve ololord.js performance is storing cache data on a RAM disk.
+Another way to improve ololord.js performance is storing temporary form parsing data on a RAM disk.
 
 To create a RAM disk on UNIX-like OS, type the following in the console:
 
 ```
 RAMDISK_MOUNT_PATH=/path/to/ramdisk # Something like "/mnt/ramdisk"
-RAMDISK_SIZE=300M # Or more/less (note the "M" - it means "Megabytes")
+RAMDISK_SIZE=100M # Or more/less (note the "M" - it means "Megabytes")
 
 mkdir $RAMDISK_MOUNT_PATH
 chmod 777 $RAMDISK_MOUNT_PATH
@@ -38,6 +38,4 @@ Now specify the cache path in `config.json`:
 }
 ```
 
-You will need approximately 8-10 KB or RAM per post (or about 100 MB per one board with 200 threads (default limit), each having 50 posts).
-
-For a small board with 1-2 posts/hour 300-400 MB will be pretty enough. For a large board with many boards and high posting speed you may need 4-16 GB ramdisk.
+For a small board with 1-2 posts/hour 100 MB will be pretty enough. For a large board with many boards and high posting speed you may need up to 1 GB of ramdisk space.
