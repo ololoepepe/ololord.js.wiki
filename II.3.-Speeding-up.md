@@ -1,4 +1,58 @@
-# Multiple CPU cores
+#### Serving static content with the help of a HTTP server
+
+Cnsider the following [nginx](http://nginx.org/) configuration example (assuming ololord.js runs at the port `8080`):
+
+```
+# The following lines are the default. Skip them to the "server" directive.
+user www-data;
+worker_processes  1;
+
+error_log  /var/log/nginx/error.log;
+pid        /var/run/nginx.pid;
+
+events {
+    worker_connections  1024;
+    # multi_accept on;
+}
+
+http {
+    include       /etc/nginx/mime.types;
+
+    access_log	/var/log/nginx/access.log;
+
+    sendfile        on;
+    #tcp_nopush     on;
+
+    #keepalive_timeout  0;
+    keepalive_timeout  65;
+    tcp_nodelay        on;
+
+    gzip  on;
+    gzip_disable "MSIE [1-6]\.(?!.*SV1)";
+
+    include /etc/nginx/conf.d/*.conf;
+    include /etc/nginx/sites-enabled/*;
+
+    # Here we go!
+
+    server {
+        listen 80;
+
+        location / {
+            root /path/to/ololord.js/public;
+            try_files $uri @ololord;
+        }
+
+        location @ololord {
+            proxy_pass http://127.0.0.1:8080;
+        }
+    }
+}
+```
+
+All static data (HTML pages, thread JSON data, etc.) will be served by nginx. Only API calls will be propagated to the ololord.js process.
+
+#### Multiple CPU cores
 
 ololord.js scales very well if you increase the number of CPU cores. By default, one [Node.js worker process](https://nodejs.org/api/cluster.html) is spawned per CPU core. You may specify the number of worker processes using the configuration option:
 
@@ -12,7 +66,7 @@ ololord.js scales very well if you increase the number of CPU cores. By default,
 
 **Note:** Each worker process uses RAM, so the total required RAM increases each time you increase the worker process count.
 
-# RAM disk
+#### RAM disk
 
 Another way to improve ololord.js performance is storing temporary form parsing data on a RAM disk.
 
