@@ -1,4 +1,4 @@
-#### Serving static content with the help of a HTTP server
+#### Serving static content with the help of an HTTP server
 
 Cnsider the following [nginx](http://nginx.org/) configuration example (assuming ololord.js runs at the port `8080`):
 
