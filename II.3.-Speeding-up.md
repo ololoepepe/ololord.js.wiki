@@ -3,9 +3,10 @@
 Consider the following [nginx](http://nginx.org/) configuration example (assuming ololord.js runs at the port `8080`):
 
 ```
-# The following 30 lines are the default. Skip them to the "server" directive.
+user www-data; # It is recommended to set an approptriate user name here.
 
-user www-data;
+# The following ~30 lines are the default. Skip them to the "server" directive.
+
 worker_processes  1;
 
 error_log  /var/log/nginx/error.log;
