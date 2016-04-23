@@ -177,7 +177,7 @@ Defaults to `100`.
 
 ##### `system.tmpPath`
 
-Path to a temporary directory. Cache and form parsing data is stored there. The path must be absolute.
+Path to a temporary directory. Form parsing data is stored there. The path must be absolute.
 
 Defaults to `./tmp` subdirectory.
 
