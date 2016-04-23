@@ -15,7 +15,6 @@ You have to install the following packages:
 * `express-cluster` 0.0.4
 * `fast-csv` ^0.6.0
 * `fluent-ffmpeg` ^2.0.1
-* `fs-ext` ^0.5.0
 * `highlight.js` ^8.9.1
 * `html-to-text` ^2.0.0
 * `imagemagick` ^0.1.3
