@@ -42,7 +42,7 @@ http {
 
         location / {
             root /path/to/ololord.js/public;
-            try_files $uri @ololord;
+            try_files $uri $uri/index.html @ololord;
         }
 
         location @ololord {
