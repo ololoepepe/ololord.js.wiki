@@ -46,6 +46,8 @@ http {
         }
 
         location @ololord {
+            # Important! If the following header is not set, IP address will always be 127.0.0.1.
+            proxy_set_header X-Client-IP $remote_addr;
             proxy_pass http://127.0.0.1:8080;
         }
     }
