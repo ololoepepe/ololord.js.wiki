@@ -144,7 +144,7 @@ Determines if pHash image hash generation is enabled.
 
 Defaults to `true`.
 
-pHash image hashes are used by client script to hide images similar to a specified hash. The similarity is calculated based on the hash generated with pHash.
+pHash image hashes are used by client script to hide images similar to an image specified. The similarity is calculated based on the hash generated with pHash.
 
 ##### `system.redis`
 
