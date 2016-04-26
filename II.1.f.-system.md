@@ -11,6 +11,7 @@
 * [[system.log.middleware.exclude|II.1.f. system#systemlogmiddlewareexclude]]
 * [[system.log.middleware.verbosity|II.1.f. system#systemlogmiddlewareverbosity]]
 * [[system.log.targets|II.1.f. system#systemlogtargets]]
+* [[system.phash.enabled|II.1.f. system#systemphashenabled]]
 * [[system.redis|II.1.f. system#systemredis]]
 * [[system.regenerateArchive|II.1.f. system#systemregeneratearchive]]
 * [[system.regenerateCacheOnStartup|II.1.f. system#systemregeneratecacheonstartup]]
@@ -136,6 +137,14 @@ Possible array values:
 * `"file"`
 
 `log4js` is used for logging. Log files are stored in the `logs` directory (`logs/ololord.log`).
+
+##### `system.phash.enabled`
+
+Determines if pHash image hash generation is enabled.
+
+Defaults to `true`.
+
+pHash image hashes are used by client script to hide images similar to a specified hash. The similarity is calculated based on the hash generated with pHash.
 
 ##### `system.redis`
 
