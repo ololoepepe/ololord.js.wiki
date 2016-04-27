@@ -22,6 +22,7 @@ You have to install the following packages:
 * `ip-address` ^5.0.2
 * `jdenticon` ^1.3.2
 * `log4js` ^0.6.29
+* `mathjax-node` ^0.5.1
 * `merge` ^1.2.0
 * `mkpath` ^1.0.0
 * `moment` ^2.10.6
