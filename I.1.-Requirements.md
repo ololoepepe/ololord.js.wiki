@@ -20,7 +20,7 @@ Node.js 5.0.0+. 4.2.x may be OK, but this is not tested. It is **strongly recomm
 * `sqlite3` (including the dev libs). [Official site](https://www.sqlite.org/).
 * `Cairo` (for the `canvas` package). Please, refer to [npmjs](https://www.npmjs.com/package/canvas#installation).
 * `ImageMagick` (for thumbnail creation). [Official site](http://www.imagemagick.org/script/index.php).
-* `CImg`, `pHash` and `ImageMagick` (for image hash generation using `phash-image` package). Please, refer to [npmjs](https://www.npmjs.com/package/phash-image#installation). See the sections [CImg](I.1.-Requirements#cimg) and [pHash](I.1.-Requirements#pHash) for details.
+* `CImg`, `pHash` and `ImageMagick` (for image hash generation using `phash-image` package). Please, refer to [npmjs](https://www.npmjs.com/package/phash-image#installation). See the sections [CImg](I.1.-Requirements#cimg) and [pHash](I.1.-Requirements#phash) for details.
 * `file` (should support `video/webm` MIME-type). You may get the source code [here](https://github.com/file/file). There may be some issues with `mp3` files, please, refer to [[II.5. 3rdparty related issues|II.5. 3rdparty related issues]].
 * `ffmpeg` (with support of `mp3`, `ogg`, `webm` and `png`). Please, refer to [this article](https://trac.ffmpeg.org/wiki/CompilationGuide/Centos) for example of how to build ffmpeg with all required formats support. [Another one](http://habrahabr.ru/post/132495/) (in Russian).
 
@@ -38,3 +38,17 @@ Unzip the downloaded archive and type:
 sudo cp /path/to/unzipped-cimg/CImg.h /usr/include
 sudo cp -r /path/to/unzipped-cimg/plugins /usr/include
 ```
+
+##### pHash
+
+The pHash package is typically called `libphash0-dev`. It may be missing on some distros. In that case, download it from [the official size](http://www.phash.org/download/) (click the "pHash 0.9.6 - Linux" link), and build it manually.
+
+Untar the downloaded archive and type:
+
+```
+./configure --prefix=/usr --enable-video-hash=no --enable-audio-hash=no
+make
+sudo make install
+```
+
+**Note:** If the build fails (it does on some distros), open the `./Makefile` file, find the line `SUBDIRS = src bindings examples` and replace it with `SUBDIRS = src bindings` (remove the `examples` target), then run `make` again.
