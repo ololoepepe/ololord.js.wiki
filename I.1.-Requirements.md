@@ -51,4 +51,12 @@ make
 sudo make install
 ```
 
-**Note:** If the build fails (it does on some distros), open the `./Makefile` file, find the line `SUBDIRS = src bindings examples` and replace it with `SUBDIRS = src bindings` (remove the `examples` target), then run `make` again.
+**Note:** If the build fails (it does on some distros), open the `./Makefile` file, find the line
+
+```SUBDIRS = src bindings examples```
+
+and replace it with
+
+```SUBDIRS = src bindings```
+
+(remove the `examples` target). Then run `make` again.
