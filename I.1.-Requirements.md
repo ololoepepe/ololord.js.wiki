@@ -1,27 +1,26 @@
-# Hardware
+#### Hardware
 
 * 2 GHz CPU is recommended. Though there is no actual limit, file processing may be annoyingly slow if your CPU is slow.
 * 1-1.5 GB of free RAM. Technically, 200-300 MB should be enough, but due to a strange Node.js or Express bug memory consumption sometimes increases up to 700-800 MB for some 0.5-1 seconds and then decreases back to normal value.
 
-# OS
+#### OS
 
 Linux x32/x64. Any UNIX-like system will be OK (in theory). Tested on Centos 7.1 x64.
 
-# Node.js
+#### Node.js
 
 Node.js 5.0.0+. 4.2.x may be OK, but this is not tested. It is **strongly recommended** to download Node.js form the [Node.js site](https://nodejs.org/en/), because the version in your OS repository is very likely to be outdated (`0.x` or something).
 
 **Important:** Make sure that Node.js is in your PATH (on a UNIX-like system, type: `which node`, on Windows run `node.exe`).
 
-# Libraries and tools
-
+#### Libraries and tools
 
 * `Redis` server. The default configuration should be OK. [Official site](http://redis.io/).
 * `Elasticsearch` server. The default configuration should be OK. [Official site](https://www.elastic.co/). **Note:** You will also have to install JRE/JDK.
 * `sqlite3` (including the dev libs). [Official site](https://www.sqlite.org/).
 * `Cairo` (for the `canvas` package). Please, refer to [npmjs](https://www.npmjs.com/package/canvas#installation).
 * `ImageMagick` (for thumbnail creation). [Official site](http://www.imagemagick.org/script/index.php).
-* `CImg`, `pHash` and `ImageMagick` (for image hash generation using `phash-image` package). Please, refer to [npmjs](https://www.npmjs.com/package/phash-image#installation).
+* `CImg`, `pHash` and `ImageMagick` (for image hash generation using `phash-image` package). Please, refer to [npmjs](https://www.npmjs.com/package/phash-image#installation). See the sections 
 * `file` (should support `video/webm` MIME-type). You may get the source code [here](https://github.com/file/file). There may be some issues with `mp3` files, please, refer to [[II.5. 3rdparty related issues|II.5. 3rdparty related issues]].
 * `ffmpeg` (with support of `mp3`, `ogg`, `webm` and `png`). Please, refer to [this article](https://trac.ffmpeg.org/wiki/CompilationGuide/Centos) for example of how to build ffmpeg with all required formats support. [Another one](http://habrahabr.ru/post/132495/) (in Russian).
 
