@@ -30,3 +30,11 @@ Node.js 5.0.0+. 4.2.x may be OK, but this is not tested. It is **strongly recomm
 
 ##### CImg
 
+The CImg package is typically called `cimg-dev`. It may be missing on some distros. In that case, download it from [the official site](http://cimg.eu/download.shtml) (click the "Standard package" button), and install manually. You should put the `CImg.h` file and `plugins` directory into your `/usr/include` dir.
+
+Unzip the downloaded archive and type:
+
+```
+sudo cp /path/to/unzipped-cimg/CImg.h /usr/include
+sudo cp -r /path/to/unzipped-cimg/plugins /usr/include
+```
