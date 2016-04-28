@@ -16,7 +16,7 @@ Node.js 5.0.0+. 4.2.x may be OK, but this is not tested. It is **strongly recomm
 #### Libraries and tools
 
 * `Redis` server. The default configuration should be OK. [Official site](http://redis.io/).
-* `Elasticsearch` server. The default configuration should be OK. [Official site](https://www.elastic.co/). **Note:** You will also have to install JRE/JDK.
+* `Elasticsearch` server. The default configuration should be OK. [Official site](https://www.elastic.co/). **Note:** You will also have to install JRE/JDK. See the [Elasticsearch](I.1.-Requirements#elasticsearch) section for detailes.
 * `sqlite3` (including the dev libs). [Official site](https://www.sqlite.org/).
 * `Cairo` (for the `canvas` package). Please, refer to [npmjs](https://www.npmjs.com/package/canvas#installation).
 * `ImageMagick` (for thumbnail creation). [Official site](http://www.imagemagick.org/script/index.php).
@@ -60,3 +60,5 @@ and replace it with
 ```SUBDIRS = src bindings```
 
 (remove the `examples` target). Then run `make` again.
+
+##### Elasticsearch
