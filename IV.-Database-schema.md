@@ -348,7 +348,7 @@ Banned user post number related to each ban.
 
 Type: Hash.
 
-Key: a key used for [userBans:IP:boardName`](IV. Database schema#userbansipboardname).
+Key: a key used for [userBans:IP:boardName](IV. Database schema#userbansipboardname).
 
 Value: Post number (a `Number`).
 
