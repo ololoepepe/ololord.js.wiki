@@ -24,6 +24,7 @@
 * [[userPostNumbers:IP:boardName|IV. Database schema#userpostnumbersipboardname]]
 * [[bannedUserIps|IV. Database schema#banneduserips]]
 * [[userBans:IP:boardName|IV. Database schema#userbansipboardname]]
+* [[userBanPostNumbers|IV. Database schema#userbanspostNumbers]]
 * [[chats:hash|IV. Database schema#chatshash]]
 * [[chat:boardName:postNumber|IV. Database schema#chatboardnamepostnumber]]
 * [[synchronizationData:key|IV. Database schema#synchronizationdatakey]]
@@ -340,6 +341,16 @@ Value: Stringified JSON. Fields:
 * `reason` The reason for which the ban was assigned.
 * `postNumber` The number of the post for which the ban was assigned. Either an integer `number` greater than zeor, or `null`.
 * `createdAt` Ban creation date and time in ISO format.
+
+##### `userBanPostNumbers`
+
+Banned user post number related to each ban.
+
+Type: Hash.
+
+Key: a key used for [userBans:IP:boardName`](IV. Database schema#userbansipboardname).
+
+Value: Post number (a `Number`).
 
 ##### `chats:<hash>`
 
