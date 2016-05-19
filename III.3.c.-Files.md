@@ -2,6 +2,7 @@
 
 * [[Add files to a post|III.3.c. Files#add-files-to-a-post]]
 * [[Delete a file|III.3.c. Files#delete-a-file]]
+* [[Edit file rating|III.3.c. Files#edit-file-rating]]
 * [[Edit audio tags of a file|III.3.c. Files#edit-audio-tags-of-a-file]]
 
 #### Requests
@@ -96,6 +97,49 @@ Example:
 
 ```
 /action/deleteFile { fileName=1456149490808.png }
+
+{
+    "title": "Error",
+    "errorMessage": "Error",
+    "errorDescription": "No such file"
+}
+```
+
+##### Edit file rating
+
+```
+/action/editFileRating
+```
+
+Changes the specified file's rating. Returns an object containing the post number, board name and thread number.
+
+The required fields are:
+
+* `fileName` The name of the target file.
+
+The optional fields are:
+
+* `rating` The new rating.
+* `password` The password that was specified when the post the file is attached to was created. Not required if the `hashpass` cookie is set.
+
+Example:
+
+```
+/action/editFileRating { fileName=1456102254423.mp3&rating=R-18 }
+
+{
+    "boardName": "b",
+    "postNumber": 12345,
+    "threadNumber": 9000
+}
+```
+
+On any error, an error object is returned.
+
+Example:
+
+```
+/action/editFileRating { fileName=1456080943512.jpg&rating=R-18 }
 
 {
     "title": "Error",
