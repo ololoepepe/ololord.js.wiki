@@ -162,6 +162,30 @@ Default:
 }
 ```
 
+If the `nodes` filed is present, and it is a non-empty array, then the [cluster mode](http://redis.io/topics/cluster-tutorial) will be enabled. In that case, the following additional options may be specified:
+
+* `clusterRetryStrategy` Default: `function(times) { return Math.min(100 + times * 2, 2000); })`.
+* `enableReadyCheck` Default: `false`.
+* `scaleReads` Default: `"master"`.
+* `maxRedirections` Default: `16`.
+* `retryDelayOnFailover` Default: `100`.
+* `retryDelayOnClusterDown` Default: `100`.
+* `retryDelayOnTryAgain` Default: `100`.
+
+The `nodes` field itself must contain an array like the following (just like the standard single-instance configuration):
+
+```
+"nodes": [
+    {
+        "port": 6379,
+        "host": "127.0.0.1",
+        "family": 4,
+        "password": "",
+        "db": 0
+    }
+]
+```
+
 ##### `system.regenerateArchive`
 
 Specifis whether to regenerate archived threads when regenerating the cache on startup, or not.
