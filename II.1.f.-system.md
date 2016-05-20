@@ -182,7 +182,15 @@ The `nodes` field itself must contain an array like the following (just like the
         "family": 4,
         "password": "",
         "db": 0
-    }
+    },
+    {
+        "port": 6380,
+        "host": "127.0.0.1",
+        "family": 4,
+        "password": "",
+        "db": 0
+    },
+    ...
 ]
 ```
 
