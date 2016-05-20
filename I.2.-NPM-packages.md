@@ -34,6 +34,7 @@ You have to install the following packages:
 * `q-io` ^1.13.1
 * `random-js` ^1.0.8
 * `read` ^1.0.7
+* `sockjs` ^0.3.17
 * `sqlite3` ^3.1.1
 * `uuid` ^2.0.1
 * `xml2js` ^0.4.15
