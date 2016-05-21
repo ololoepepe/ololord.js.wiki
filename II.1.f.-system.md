@@ -3,6 +3,7 @@
 * [[system.elasticsearch|II.1.f. system#systemelasticsearch]]
 * [[system.embedScripts|II.1.f. system#systemembedscripts]]
 * [[system.embedStylesheets|II.1.f. system#systemembedstylesheets]]
+* [[system.fastIPRetrieving|II.1.f. system#systemfastipretrieving]]
 * [[system.fileDownloadProxy|II.1.f. system#systemfiledownloadproxy]]
 * [[system.fileDownloadProxyAuth|II.1.f. system#systemfiledownloadproxyauth]]
 * [[system.log.backups|II.1.f. system#systemlogbackups]]
@@ -46,6 +47,14 @@ If `true`, stylesheets will be embedded into the pages. This should make pages l
 Default: `true`.
 
 **Note:** Some built-in stylesheets are not embedded into the page intentionally, because embedding breaks the dependencies (images specified with `url`).
+
+##### `system.fastIPRetrieving`
+
+Determines if IP addres of a connection is bound to the corresponding socket.
+
+**Note:** Do NOT use when nginx-to-backend keep-alive connections are enabled.
+
+By default, fat IP retrieving is disabled.
 
 ##### `system.fileDownloadProxy`
 
