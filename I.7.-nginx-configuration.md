@@ -1,4 +1,4 @@
-This is an example nginx configuration.
+This is an example [nginx](http://nginx.org/) configuration.
 
 ```
 user root; # It is recommended to set an approptriate user name here.
