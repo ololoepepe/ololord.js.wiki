@@ -13,6 +13,7 @@ ololord.js uses the following 3rdparty JavaScript libraries:
 * `Literally Canvas` Extensible, open source, HTML5 drawing widget. [Link](http://literallycanvas.com/). **Note:** Only available if drawing is enabled (the default).
 * `Underscore.js` A utility-belt library for JavaScript that provides support for the usual functional suspects without extending any core JavaScript objects. [Link](http://underscorejs.org/).
 * `mobile-detect.js` Device detection. A loose port of Mobile-Detect to JavaScript. [Link](https://github.com/hgoebl/mobile-detect.js).
+* `SockJS` A browser JavaScript library that provides a WebSocket-like object. [Link](https://github.com/sockjs/sockjs-client).
 * `jQuery` v1.11.3. Plus the following plugins:
  + `isInViewport` An ultra-light jQuery plugin that tells you if an element is in the viewport but with a twist. [Link](https://github.com/zeusdeux/isInViewport).
  + `jQuery UI` A curated set of user interface interactions, effects, widgets, and themes built on top of the jQuery. [Link](https://jqueryui.com/).
