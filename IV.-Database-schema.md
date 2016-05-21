@@ -380,7 +380,11 @@ A list of members of each chat.
 
 Type: multiple sets. `<boardName>` and `<postNumber>` are the additional parts of the key.
 
-Values: Hashes of members (either hashpass, or a SHA-1 hash of the IP address).
+Values: Stringified JSONs. Fields:
+
+* `ip` IP address of the member.
+* `hashpass` Hashpass of the member.
+* `hash` Hash of the member (either hashpass, or a SHA-1 hash of the IP address).
 
 ##### `synchronizationData:<key>`
 
