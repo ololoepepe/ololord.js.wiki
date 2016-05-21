@@ -27,6 +27,7 @@
 * [[userBanPostNumbers|IV. Database schema#userbanpostnumbers]]
 * [[chats:hash|IV. Database schema#chatshash]]
 * [[chat:boardName:postNumber|IV. Database schema#chatboardnamepostnumber]]
+* [[chatMembers:boardName:postNumber|IV. Database schema#chatmembersboardnamepostnumber]]
 * [[synchronizationData:key|IV. Database schema#synchronizationdatakey]]
 * [[deletedThreads|IV. Database schema#deletedthreads]]
 
@@ -372,6 +373,14 @@ Values: Stringified JSONs. Fields:
 * `date` The date and time the message was sent in ISO format.
 * `senderHash` Hash of the sender (either hashpass, or a SHA-1 hash of the IP address).
 * `receiverHash` Hash of the receiver (either hashpass, or a SHA-1 hash of the IP address).
+
+##### `chatMembers:<boardName>:<postNumber>`
+
+A list of members of each chat.
+
+Type: multiple sets. `<boardName>` and `<postNumber>` are the additional parts of the key.
+
+Values: Hashes of members (either hashpass, or a SHA-1 hash of the IP address).
 
 ##### `synchronizationData:<key>`
 
