@@ -1,11 +1,10 @@
 This is an example nginx configuration.
 
-Pay attention to the `proxy_http_version 1.1;` and `proxy_set_header Connection "";` lines: that lines are required to keep the connection between nginx and ololord.js alive, thus speeding up the application and making users online count statistics work.
-
-Also note, that static content is served by nginx (the `root /ololord.js/public;` and `try_files $uri $uri/index.html @ololord;` lines).
-
 ```
-user root;
+user root; # It is recommended to set an approptriate user name here.
+
+# The following dozen of lines are the default. Skip them to the "server" directive.
+
 worker_processes 1;
 error_log /var/log/nginx/error.log;
 pid /run/nginx.pid;
@@ -18,11 +17,12 @@ http {
     include             /etc/nginx/mime.types;
     default_type        application/octet-stream;
 
-    client_max_body_size 50m;
+    client_max_body_size 50m; # Limiting maximum request size
 
     upstream backend {
         server 127.0.0.1:8080;
-        keepalive 1024;
+        # You may add a backup server here. Please, refer to the nginx documentation
+        keepalive 1024; # Required to keep the connection between nginx and ololord.js alive
     }
 
     server {
@@ -32,13 +32,14 @@ http {
         keepalive_timeout 360;
 
         location / {
-            root /ololord.js/public;
-            try_files $uri $uri/index.html @ololord;
+            root /ololord.js/public; # nginx servers all static files
+            try_files $uri $uri/index.html @ololord; # API requests are passed to ololord.js
         }
 
 	location @ololord {
-            proxy_http_version 1.1;
-            proxy_set_header Connection "";
+            proxy_http_version 1.1; # Required to keep the connection between nginx and ololord.js alive
+            proxy_set_header Connection ""; # The same as the above
+            # Important! If the following header is not set, IP address will always be 127.0.0.1.
             proxy_set_header X-Client-IP $remote_addr;
             proxy_pass http://backend;
         }
