@@ -12,6 +12,7 @@
 * [[site.vkontakte.integrationEnabled|II.1.e. site#sitevkontakteintegrationenabled]]
 * [[site.vkontakte.appId|II.1.e. site#site.vkontakteappid]]
 * [[site.vkontakte.accessToken|II.1.e. site#sitevkontakteaccesstoken]]
+* [[site.ws.transports|II.1.e. site#sitewstransports]]
 
 #### Options
 
@@ -123,3 +124,9 @@ and then copy the token from the address line:
 ```
 https://oauth.vk.com/blank.html#access_token=ACCESS_TOKEN&expires_in=0&user_id=YOUR_VK_USER_ID
 ```
+
+##### `site.ws.transports`
+
+SockJS WebSocket emulation transports. See [official manual](https://github.com/sockjs/sockjs-client) for details.
+
+Default: `""` (an empty string; SockJS will try all protocols consequently).
