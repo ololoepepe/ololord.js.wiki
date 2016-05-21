@@ -111,7 +111,11 @@ Example:
                 }
             ],
             "static": false,
-            "weight": 1
+            "weight": 1,
+            "ws": {
+                "connectionLimit": 20,
+                "maxMessageLength": 20480
+            }
         },
         "port": 8080,
         "rss": {
@@ -146,6 +150,9 @@ Example:
             "integrationEnabled": false,
             "appId": "Your VK app ID",
             "accessToken": "Your VK access token"
+        },
+        "ws": {
+            "transports": "websocket"
         }
     },
     "system": {
