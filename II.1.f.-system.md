@@ -12,6 +12,7 @@
 * [[system.log.middleware.exclude|II.1.f. system#systemlogmiddlewareexclude]]
 * [[system.log.middleware.verbosity|II.1.f. system#systemlogmiddlewareverbosity]]
 * [[system.log.targets|II.1.f. system#systemlogtargets]]
+* [[system.onlineCounter.interval|II.1.f. system#systemonlinecounterinterval]]
 * [[system.phash.enabled|II.1.f. system#systemphashenabled]]
 * [[system.redis|II.1.f. system#systemredis]]
 * [[system.regenerateArchive|II.1.f. system#systemregeneratearchive]]
@@ -146,6 +147,12 @@ Possible array values:
 * `"file"`
 
 `log4js` is used for logging. Log files are stored in the `logs` directory (`logs/ololord.log`).
+
+##### `system.onlineCounter.interval`
+
+Online user count is checked every N milliseconds. This option specifies the interval.
+
+Defaults to `300000` (5 minutes).
 
 ##### `system.phash.enabled`
 
