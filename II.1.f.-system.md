@@ -152,7 +152,7 @@ Possible array values:
 
 Online user count is checked every N milliseconds. This option specifies the interval.
 
-Defaults to `300000` (5 minutes).
+Defaults to `60000` (1 minute).
 
 ##### `system.phash.enabled`
 
