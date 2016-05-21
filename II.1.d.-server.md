@@ -9,6 +9,8 @@
 * [[server.ddosProtection.rules|II.1.d. server#serverddosprotectionrules]]
 * [[server.ddosProtection.static|II.1.d. server#serverddosprotectionstatic]]
 * [[server.ddosProtection.weight|II.1.d. server#serverddosprotectionweight]]
+* [[server.ddosProtection.ws.connectionLimit|II.1.d. server#serverddosprotectionwsconnectionlimit]]
+* [[server.ddosProtection.ws.maxMessageLength|II.1.d. server#serverddosprotectionwsmaxmessagelength]]
 * [[server.port|II.1.d. server#serverport]]
 * [[server.rss.enabled|II.1.d. server#serverrssenabled]]
 * [[server.rss.postCount|II.1.d. server#serverrsspostcount]]
@@ -90,11 +92,24 @@ By default, the following rules are applied:
 Enable DDoS protection of static content.
 
 By default, static content is not DDoS-protected.
+
 ##### `server.ddosProtection.weight`
 
 Default request weight.
 
 Default: `1`.
+
+##### `server.ddosProtection.ws.connectionLimit`
+
+WebSocket connection limit per IP.
+
+Default: `10`.
+
+##### `server.ddosProtection.ws.maxMessageLength`
+
+Maximum WebSocket message length.
+
+Default: `20480`.
 
 ##### `server.port`
 
