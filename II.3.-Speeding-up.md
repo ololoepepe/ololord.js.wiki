@@ -1,60 +1,6 @@
 #### Serving static content with the help of an HTTP server
 
-Consider the following [nginx](http://nginx.org/) configuration example (assuming ololord.js runs at the port `8080`):
-
-```
-user www-data; # It is recommended to set an approptriate user name here.
-
-# The following ~30 lines are the default. Skip them to the "server" directive.
-
-worker_processes  1;
-
-error_log  /var/log/nginx/error.log;
-pid        /var/run/nginx.pid;
-
-events {
-    worker_connections  1024;
-    # multi_accept on;
-}
-
-http {
-    include       /etc/nginx/mime.types;
-
-    access_log	/var/log/nginx/access.log;
-
-    sendfile        on;
-    #tcp_nopush     on;
-
-    #keepalive_timeout  0;
-    keepalive_timeout  65;
-    tcp_nodelay        on;
-
-    gzip  on;
-    gzip_disable "MSIE [1-6]\.(?!.*SV1)";
-
-    include /etc/nginx/conf.d/*.conf;
-    include /etc/nginx/sites-enabled/*;
-
-    # Here we go!
-
-    server {
-        listen 80;
-
-        location / {
-            root /path/to/ololord.js/public;
-            try_files $uri $uri/index.html @ololord;
-        }
-
-        location @ololord {
-            # Important! If the following header is not set, IP address will always be 127.0.0.1.
-            proxy_set_header X-Client-IP $remote_addr;
-            proxy_pass http://127.0.0.1:8080;
-        }
-    }
-}
-```
-
-All static data (HTML pages, thread JSON data, etc.) will be served by nginx. Only API calls will be propagated to the ololord.js process.
+See [[I.7. nginx configuration|I.7. nginx configuration]] for an nginx configuration example.
 
 #### Multiple CPU cores
 
