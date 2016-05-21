@@ -13,6 +13,7 @@
 * [[system.log.middleware.verbosity|II.1.f. system#systemlogmiddlewareverbosity]]
 * [[system.log.targets|II.1.f. system#systemlogtargets]]
 * [[system.onlineCounter.interval|II.1.f. system#systemonlinecounterinterval]]
+* [[system.onlineCounter.quota|II.1.f. system#systemonlinecounterquota]]
 * [[system.phash.enabled|II.1.f. system#systemphashenabled]]
 * [[system.redis|II.1.f. system#systemredis]]
 * [[system.regenerateArchive|II.1.f. system#systemregeneratearchive]]
@@ -153,6 +154,12 @@ Possible array values:
 Online user count is checked every N milliseconds. This option specifies the interval.
 
 Defaults to `60000` (1 minute).
+
+##### `system.onlineCounter.quota`
+
+Specified for how mush time a user is considered to be online after accessing the site in any way.
+
+Defaults to `300000` (5 minutes).
 
 ##### `system.phash.enabled`
 
