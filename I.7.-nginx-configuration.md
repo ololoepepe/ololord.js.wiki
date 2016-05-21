@@ -29,7 +29,7 @@ http {
 	listen       80 default_server;
         server_name  allchan.su;
 
-        keepalive_timeout 360;
+        keepalive_timeout 360s; # Limiting keep-alive timeout to 6 minutes
 
         location / {
             root /ololord.js/public; # nginx servers all static files
