@@ -6,7 +6,7 @@ To start using the ololord.js imageboard engine, [download](https://github.com/o
 * [[Basic configuration|I.4. Basic configuration]]
 * [[Launching|I.5. Launching]]
 * [[Superuser account|I.6. Superuser account]]
-* [[nginx configuration|I.6. nginx configuration]]
+* [[nginx configuration|I.7. nginx configuration]]
 
 **Note:** See [[VI. Contacts|VI. Contacts]] if you have a question or need help.
 
