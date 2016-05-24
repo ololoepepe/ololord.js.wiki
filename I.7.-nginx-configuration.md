@@ -51,7 +51,7 @@ http {
     server {                            # The main server
         listen       80 default_server; # Listen for connections at the standard HTTP port 80.
         # listen       443 ssl;         # Uncomment this line to enable SSL (HTTPS).
-        server_name  allchan.su www.allchan.su;
+        server_name  yoursite.com www.yoursite.com;
 
         # Uncomment the following lines to enable SSL (HTTPS).
         # ssl_certificate     /etc/nginx/cert/yoursite.crt;             # Specify the path to your SSL certificate.
@@ -154,12 +154,22 @@ http {
 }
 ```
 
-# SSL (HTTPS)
+##### SSL (HTTPS)
 
-You may got to [https://www.startssl.com/](https://www.startssl.com/) to get a free SSL certificate. You will have to verify your site and then request a certificate.
+You may got to [https://www.startssl.com/](https://www.startssl.com/) to get a free SSL certificate. You will have to verify your site and then request a certificate. Don't forget to uncomment the corresponding lines in the config file.
 
 An unencrypted certificate key may be created from the encrypted on with the following command:
 
 ```
 openssl rsa -in /path/to/encrypted/key -out /path/to/new/unencrypted/key
+```
+
+##### Blocking individual IP addresses
+
+If yo used the above config template, create `/etc/nginx/blocked_ips.conf` file and uncomment the following line: `# include /etc/nginx/blocked_ips.conf;`. Now you may add blocking rules to the file like this:
+
+```
+if ( $remote_addr ~* "123.45.67.8" ) { return 403; } # Blocking a specific IP address.
+if ( $remote_addr ~* "123.45.67.*" ) { return 403; } # Blocking several IP addresses.
+if ( $http_x_forwarded_for ~* "123.45.67.*" ) { return 403; } # Blocking several IP addresses by the "X-Forwarded-For" header.
 ```
