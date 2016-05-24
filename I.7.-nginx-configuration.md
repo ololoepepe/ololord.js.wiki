@@ -173,3 +173,21 @@ if ( $remote_addr ~* "123.45.67.8" ) { return 403; } # Blocking a specific IP ad
 if ( $remote_addr ~* "123.45.67.*" ) { return 403; } # Blocking several IP addresses.
 if ( $http_x_forwarded_for ~* "123.45.67.*" ) { return 403; } # Blocking several IP addresses by the "X-Forwarded-For" header.
 ```
+
+##### Blocking Tor nodes
+
+If yo used the above config template, create `/etc/nginx/block_tor.conf` and `/etc/nginx/blocked_ips_tor.conf` files and uncomment the following line: `# include /etc/nginx/block_tor.conf;`.
+
+It is not recommended to block Tor nodes normally, so you may block them only when spamers uses them to access your site. So, you may use the following script to temporarily enable/disable Tor nodes blocking:
+
+```
+#!/bin/bash
+if [[ "1" == $1 ]]; then
+    echo "include /etc/nginx/blocked_ips_tor.conf;" > /etc/nginx/block_tor.conf
+else
+    echo " " > /etc/nginx/includeblock_tor.conf
+fi
+service nginx restart
+```
+
+Create a file `block-tor` with the above content in the `/usr/bin` directory, then use `chmod +x /usr/bin/block-tor` to make it executable. Now you may block Tor nodes with the `block-tor 1` command and unblock them with the `block-tor 0` command.
