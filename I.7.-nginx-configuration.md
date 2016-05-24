@@ -191,3 +191,21 @@ service nginx restart
 ```
 
 Create a file `block-tor` with the above content in the `/usr/bin` directory, then use `chmod +x /usr/bin/block-tor` to make it executable. Now you may block Tor nodes with the `block-tor 1` command and unblock them with the `block-tor 0` command.
+
+##### Maintainance
+
+If yo used the above config template, create `/etc/nginx/maintainance.conf` file and uncomment the following line: `# include /etc/nginx/maintainance.conf;`.
+
+Now, create a file `maintainance` (I prefer the short name `om`) in the `/usr/bin` directory with the following content:
+
+```
+#!/bin/bash
+echo "set \$maintainanceMode $1;" > /etc/nginx/maintainance.conf
+service nginx restart
+```
+
+Make the file executable withe the `chmod +x /usr/bin/maintainance` command.
+
+Don't forget to create the `503.html` file in the `ololord.js/public/error` directory.
+
+Now you may enable maintainance mode with the `maintainance 1` command and disable it with the `maintainance 0` command. When maintainance mode is enabled, all requests will be answered with the 503 error code and the custom 503 error page will be returned. You may enable maintainance mode when restarting the ololord.js app or performing other maintainance stuff.
