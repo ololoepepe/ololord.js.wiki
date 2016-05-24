@@ -1,3 +1,9 @@
+#### Contents
+
+* [[Enabling SSL (HTTPS)|I.7. nginx configuration#enabling-ssl-https]]
+* [[Blocking Tor nodes|I.7. nginx configuration#blocking-tor-nodes]]
+* [[Maintainance|I.7. nginx configuration#maintainance]]
+
 This is an example [nginx](http://nginx.org/) configuration.
 
 ```
@@ -154,7 +160,7 @@ http {
 }
 ```
 
-##### SSL (HTTPS)
+##### Enabling SSL (HTTPS)
 
 You may got to [https://www.startssl.com/](https://www.startssl.com/) to get a free SSL certificate. You will have to verify your site and then request a certificate. Don't forget to uncomment the corresponding lines in the config file.
 
