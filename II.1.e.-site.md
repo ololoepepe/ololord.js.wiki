@@ -36,6 +36,8 @@ An object-map of extra scripts (JavaScript), that will be inserted into the page
 * `{ fileName: theFileName }` The `src` attribute of a `script` tag will be set to `theFileName` prefixed by the site path prefix (see [[I.4. Basic configuration|I.4. Basic configuration]]) and the "js/" suffix.
 * `{ value: theValue }` The `value` will be used as a raw `script` tag content.
 
+**Note:** A special key `"_global"` is used to include scripts into all pages.
+
 Example:
 
 ```
