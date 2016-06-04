@@ -16,5 +16,6 @@
  + [[Users|III.3.d. Users]]
  + [[Superuser only content|III.3.e. Superuser only content]]
  + [[Other|III.3.f. Other]]
+* [[Other requests|III.4. Other requests]]
 
 **Important:** You should specify `hashpass` cookie (SHA-1 hash of your password) for the server to be able to identify you as a registered user/moder/admin. Example: `hashpass=fddebfd492adb4d664b6631ca8c61070c8aaf720`.
