@@ -30,7 +30,7 @@ Ban levels for each board are specified using the set of the following fields:
  + `READ_ONLY` The user will only be able to read threads/posts.
  + `NO_ACCESS` The user will not be able to create or read threads/posts.
 * `banExpires_BOARD` Time (in the `YYYY/MM/DD HH:mm` format) when the ban expires. **Optional.** The `BOARD` part of the field name must match the `BOARD` part of the field name of the `banBoard_BOARD` field.
-* banReason_BOARD` Ban reason. A `string`. **Optional.** The `BOARD` part of the field name must match the `BOARD` part of the field name of the `banBoard_BOARD` field.
+* `banReason_BOARD` Ban reason. A `string`. **Optional.** The `BOARD` part of the field name must match the `BOARD` part of the field name of the `banBoard_BOARD` field.
 * `banPostNumber_BOARD` Number of the post for which the user is to be banned. **Optional.** If specified, the corresponding mark will be added to the post. The `BOARD` part of the field name must match the `BOARD` part of the field name of the `banBoard_BOARD` field.
 
 Example:
